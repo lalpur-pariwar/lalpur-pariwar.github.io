@@ -1404,9 +1404,11 @@
   async function googleHiWord(w) {
     const k = w.toLowerCase();
     if (gCache.has(k)) return gCache.get(k);
-    const r = await fetch('https://inputtools.google.com/request?text=' + encodeURIComponent(w) + '&itc=hi-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage');
+    const r = await fetch('https://inputtools.google.com/request?text=' + encodeURIComponent(w) + '&itc=hi-t-i0-und&num=6&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage');
     const j = await r.json();
-    const v = (j && j[0] === 'SUCCESS' && j[1] && j[1][0] && j[1][0][1] && j[1][0][1][0]) || null;
+    // kabhi pehla suggestion maatra se shuru hota hai (jaise "aadvik" -> "ाद्विक"); aise ko chhodkar pehla sahi shabd lo
+    const cands = (j && j[0] === 'SUCCESS' && j[1] && j[1][0] && j[1][0][1]) || [];
+    const v = cands.find(c => /^[ऀ-ॿ]+$/.test(c) && !/^[ऀ-ःऺ-़ा-्ॢॣ]/.test(c)) || null;
     if (v && /^[ऀ-ॿ]+$/.test(v)) { gCache.set(k, v); return v; }
     return null;
   }
