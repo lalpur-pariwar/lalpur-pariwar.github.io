@@ -781,7 +781,7 @@
       if (c.action === 'update') {
         const cur = p ? { name_hi: nameHiOf(p), name_en: nameEnOf(p), parent_id: p.parent_id, birth_date: p.birth_date, is_deceased: !!p.is_deceased, death_date: p.death_date, phone: p.phone, email: p.email, address: p.address, spouse_name: p.spouse_name, gender: p.gender, notes: p.notes } : {};
         let any = false;
-        FLD.forEach(k => { const a = cur[k] ?? null, b = pl[k] ?? null; if ((a || null) !== (b || null) && !(k === 'is_deceased' && !!a === !!b)) { any = true; line(t('f_' + k) + ': ' + fieldVal(k, a) + ' → ' + fieldVal(k, b)); } });
+        FLD.forEach(k => { if (k === 'gender' && !(k in pl)) return; const a = cur[k] ?? null, b = pl[k] ?? null; if ((a || null) !== (b || null) && !(k === 'is_deceased' && !!a === !!b)) { any = true; line(t('f_' + k) + ': ' + fieldVal(k, a) + ' → ' + fieldVal(k, b)); } });
         if (pl.photo_url) { any = true; line(t('f_photo')); }
         if (!any) line(t('noDiff'));
       } else if (c.action === 'insert') {
