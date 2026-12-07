@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>लालपुर परिवार</title>
+<meta name="description" content="Lalpur Pariwar - family tree / वंशावली">
+<style>
+  :root {
+    --bg:#faf7f2; --card:#fff; --ink:#26231f; --muted:#5f5a52; --accent:#2f6f4f; --accent-d:#245a40;
+    --line:#d8cfbd; --danger:#b3261e; --hit:#fff3c4; --focus:#1a5fd0;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family: system-ui, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.4; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; border-radius:6px; }
+  header { padding:22px 16px 10px; text-align:center; position:relative; }
+  h1 { margin:0 0 4px; font-size:clamp(1.4rem,4vw,2rem); }
+  header p { margin:0; color:var(--muted); font-size:.95rem; }
+  main { max-width:860px; margin:0 auto; padding:0 12px 160px; }   /* neeche jagah: Netlify badge aakhri row na dhake */
+  main.wide { max-width:1200px; }
+
+  #bday { position:relative; margin:8px auto 0; max-width:900px; width:calc(100% - 24px); box-sizing:border-box; padding:12px 44px 12px 14px; border-radius:14px; background:linear-gradient(90deg,#ffe29a,#ffc3d8); color:#4a2300; border:2px solid #f2a65a; text-align:center; animation:bpulse 1.6s ease-in-out infinite; }
+  #bday[hidden] { display:none; }
+  #bday .bd + .bd { margin-top:8px; padding-top:8px; border-top:1px dashed #d98c3f; }
+  #bday .bt { font-weight:800; font-size:1.1rem; }
+  #bday .bs { font-size:.95rem; margin-top:2px; }
+  #bday a { color:#7a1c00; font-weight:800; white-space:nowrap; }
+  #bday .bx { position:absolute; right:6px; top:6px; width:36px; height:36px; border:0; border-radius:50%; background:rgba(255,255,255,.6); cursor:pointer; font-size:1rem; }
+  @keyframes bpulse { 0%,100% { box-shadow:0 0 0 0 rgba(242,166,90,.7); } 50% { box-shadow:0 0 0 10px rgba(242,166,90,0); } }
+  @media (prefers-reduced-motion:reduce) { #bday { animation:none; } }
+  .legend { margin:8px 0; padding:8px 12px; border-radius:10px; background:#f3efe4; color:var(--muted); font-size:.88rem; line-height:1.5; }
+  .hl { position:absolute; left:12px; top:10px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; z-index:2; }
+  .hrow { display:flex; gap:6px; }
+  .hinfo { font-size:.72rem; line-height:1.25; color:var(--muted); max-width:min(330px, calc(100vw - 140px)); text-align:left; }
+  .authbtn[hidden] { display:none; }
+  .hrow .authbtn { padding:0 10px; font-size:.8rem; }
+  .authbtn.mst { background:#fff3d6; border-color:#e0a94c; }
+  body.authed .authbtn.mst { background:var(--accent); }
+  .bellbtn { position:relative; padding:0 10px; font-size:1.05rem; }
+  .bellbtn[hidden] { display:none; }
+  .bellbtn .bn { position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; border-radius:10px; background:#c62828; color:#fff; font-size:.72rem; line-height:20px; text-align:center; padding:0 5px; box-sizing:border-box; }
+  .bellbtn .bn[hidden] { display:none; }
+  .bellbtn.ring { animation:bring 1.4s ease-in-out infinite; transform-origin:50% 10%; }
+  @keyframes bring { 0%,60%,100% { transform:rotate(0); } 10%,30% { transform:rotate(14deg); } 20%,40% { transform:rotate(-14deg); } 50% { transform:rotate(8deg); } }
+  @media (prefers-reduced-motion:reduce) { .bellbtn.ring { animation:none; } }
+  .fab { position:fixed; left:12px; bottom:16px; z-index:30; min-height:48px; padding:0 18px; border:0; border-radius:999px; background:#c62828; color:#fff; font-weight:800; font-size:1rem; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.35); }
+  .fab[hidden] { display:none; }
+  .fab.ring { animation:bpulse 1.6s ease-in-out infinite; }
+  #approvals { border:0; border-radius:14px; padding:16px; width:min(94vw,520px); max-height:85vh; box-shadow:0 10px 40px rgba(0,0,0,.3); }
+  #approvals::backdrop { background:rgba(0,0,0,.45); }
+  .aphd { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .aphd h2 { margin:0; font-size:1.1rem; }
+  .apt { display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:12px; border-radius:10px; background:#f3efe4; font-weight:600; cursor:pointer; }
+  .apt input { width:22px; height:22px; flex:none; }
+  .modenote { font-size:.82rem; margin-top:4px; }
+  body:not(.req-off) .modenote { color:var(--muted); }
+  body.req-off .modenote { color:#b26a00; font-weight:700; }
+  .apc { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; }
+  .aph { font-weight:700; }
+  .apb { margin:6px 0; font-size:.9rem; color:var(--muted); word-break:break-word; }
+  .apa { display:flex; gap:8px; }
+  .authbtn { min-height:40px; padding:0 12px; border:1px solid #bdb4a2; border-radius:10px; background:#fff; color:var(--ink); font-weight:700; cursor:pointer; font-size:.85rem; }
+  body.authed .authbtn { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #login { border:0; border-radius:14px; padding:20px; width:min(92vw,340px); box-shadow:0 10px 40px rgba(0,0,0,.3); }
+  #login::backdrop { background:rgba(0,0,0,.45); }
+  #login h2, #recover h2 { margin:0 0 12px; font-size:1.1rem; }
+  #recover { border:0; border-radius:14px; padding:20px; width:min(92vw,340px); box-shadow:0 10px 40px rgba(0,0,0,.3); }
+  #recover::backdrop { background:rgba(0,0,0,.45); }
+  #recover label { display:block; margin-bottom:10px; font-size:.9rem; }
+  #recover input { width:100%; min-height:44px; box-sizing:border-box; padding:0 10px; border:1px solid var(--line); border-radius:10px; font-size:1rem; margin-top:4px; }
+  .linkbtn { display:block; margin:12px auto 0; background:none; border:0; color:var(--accent-d); text-decoration:underline; cursor:pointer; font-size:.9rem; padding:6px; }
+  #login label { display:block; margin-bottom:10px; font-size:.9rem; }
+  #login input { width:100%; min-height:44px; box-sizing:border-box; padding:0 10px; border:1px solid var(--line); border-radius:10px; font-size:1rem; margin-top:4px; }
+  #lgMsg { color:#b00020; min-height:1.2em; font-size:.9rem; margin-bottom:8px; }
+  .lang { position:absolute; right:12px; top:12px; display:flex; border:1px solid #bdb4a2; border-radius:10px; overflow:hidden; background:#fff; }
+  .lang button { min-height:40px; min-width:46px; border:0; background:#fff; cursor:pointer; font-weight:700; color:var(--ink); }
+  .lang button[aria-pressed=true] { background:var(--accent); color:#fff; }
+
+  button, input, select, textarea { font:inherit; }
+  input, select, textarea { font-size:16px; padding:10px; border:1px solid #bdb4a2; border-radius:10px; color:var(--ink); background:#fff; width:100%; min-height:44px; }
+  textarea { min-height:70px; resize:vertical; }
+  .btn { background:var(--accent); color:#fff; border:0; padding:0 18px; min-height:44px; border-radius:10px; cursor:pointer; font-weight:600; }
+  .btn:hover { background:var(--accent-d); }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid #bdb4a2; font-weight:500; }
+  .btn.ghost:hover { background:#f2ede3; }
+
+  /* add / edit panel */
+  details.add { background:var(--card); border-radius:14px; box-shadow:0 1px 4px #0002; margin:8px 0 12px; }
+  details.add > summary { list-style:none; cursor:pointer; padding:14px 16px; font-weight:700; display:flex; align-items:center; gap:8px; min-height:48px; }
+  details.add > summary::-webkit-details-marker { display:none; }
+  details.add[open] > summary { border-bottom:1px solid var(--line); }
+  form#f { padding:14px 16px 16px; display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  label { display:flex; flex-direction:column; font-size:.85rem; color:var(--muted); gap:5px; font-weight:600; }
+  input[type=file] { padding:8px; }
+  .full { grid-column:1/-1; }
+  .note { color:var(--muted); font-size:.8rem; margin:-4px 0 0; }
+  #preview { width:64px; height:64px; border-radius:50%; object-fit:cover; display:none; margin-top:4px; border:2px solid var(--line); }
+  #msg { min-height:1.2em; font-size:.9rem; }
+  .err { color:var(--danger); } .ok { color:var(--accent-d); }
+
+  /* view tabs + toolbar */
+  .tabs { display:flex; gap:6px; margin:4px 0 0; flex-wrap:wrap; }
+  .tab { min-height:44px; padding:0 14px; border-radius:10px; border:1px solid #bdb4a2; background:#fff; cursor:pointer; font-weight:600; color:var(--ink); }
+  .tab[aria-selected=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #tools { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  #search { flex:1 1 200px; }
+  #count { color:var(--muted); font-size:.85rem; white-space:nowrap; }
+  .hint { color:var(--muted); font-size:.8rem; margin:2px 0 0; }
+  #state { text-align:center; color:var(--muted); padding:40px 0; }
+
+  /* shared bits */
+  .av { flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--line); background:#e8f2ec; color:var(--accent-d); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.05rem; padding:0; cursor:default; }
+  img.av { cursor:zoom-in; }
+  .info { flex:1; min-width:0; }
+  .nm { font-weight:700; overflow-wrap:anywhere; }
+  .meta { color:var(--muted); font-size:.85rem; overflow-wrap:anywhere; }
+  .acts { flex:none; display:flex; gap:4px; }
+  .ib { width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:1rem; color:var(--ink); padding:0; }
+  .ib:hover { background:#f2ede3; }
+  .ib.rm { color:var(--danger); }
+  .ib.rm:hover { background:#fdecea; border-color:#e8b4af; }
+  .badge { background:#ece5d4; border-radius:999px; padding:0 8px; font-size:.75rem; color:var(--muted); margin-left:6px; white-space:nowrap; }
+
+  /* list view */
+  ul.t { list-style:none; margin:0; padding:0; }
+  ul.t ul { list-style:none; margin:0 0 0 20px; padding:0 0 0 12px; border-left:2px solid var(--line); }
+  .row { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:12px; min-height:52px; }
+  .row:hover { background:#f1ebdd; }
+  .row.hit { background:var(--hit); }
+  .tg { flex:none; width:32px; height:32px; border:0; background:none; cursor:pointer; font-size:.95rem; color:var(--muted); border-radius:8px; }
+  .tg:hover { background:#e6dfcf; }
+  .tg.leaf { visibility:hidden; }
+
+  /* chart view */
+  .chartscroll { overflow-x:auto; padding:8px 0 30px; -webkit-overflow-scrolling:touch; }
+  .chartin { width:max-content; min-width:100%; display:flex; justify-content:center; }
+  ul.c, ul.c ul { display:flex; justify-content:center; padding:20px 0 0; margin:0; position:relative; list-style:none; }
+  ul.c { padding-top:0; }
+  ul.c li { text-align:center; position:relative; padding:20px 6px 0; list-style:none; }
+  ul.c > li { padding-top:0; }
+  ul.c li::before, ul.c li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:20px; border-top:2px solid var(--line); }
+  ul.c li::after { right:auto; left:50%; border-left:2px solid var(--line); }
+  ul.c li:only-child::before, ul.c li:only-child::after { display:none; }
+  ul.c li:only-child { padding-top:20px; }
+  ul.c > li:only-child { padding-top:0; }
+  ul.c li:first-child::before, ul.c li:last-child::after { border:0; }
+  ul.c li:last-child::before { border-right:2px solid var(--line); border-radius:0 6px 0 0; }
+  ul.c li:first-child::after { border-radius:6px 0 0 0; }
+  ul.c ul::before { content:""; position:absolute; top:0; left:50%; border-left:2px solid var(--line); height:20px; }
+  .cn { display:inline-block; background:var(--card); border:2px solid var(--line); border-radius:12px; padding:8px 10px; min-width:120px; max-width:180px; box-shadow:0 1px 3px #0002; }
+  .cn.hit { background:var(--hit); border-color:#e0a100; }
+  .cn .av { margin:0 auto 4px; }
+  .cn .nm { font-size:.95rem; }
+  .cn .acts { justify-content:center; margin-top:6px; }
+  .cn .ib { width:36px; height:36px; }
+  .cn .tg { width:auto; height:28px; padding:0 8px; }
+  ul.c ul.stack { flex-direction:column; align-items:center; }
+  ul.c ul.stack li { padding:10px 0 0; }
+  ul.c ul.stack li::before { display:block; content:""; position:absolute; top:0; left:50%; right:auto; width:0; height:10px; border:0; border-left:2px solid var(--line); border-radius:0; }
+  ul.c ul.stack li::after { display:none; }
+
+  /* cards view */
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; box-shadow:0 1px 3px #0001; }
+  .card.hit { border-color:#e0a100; background:#fffaf0; }
+  .card .head { display:flex; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--line); margin-bottom:6px; }
+  .card .kid { display:flex; align-items:center; gap:8px; padding:5px 2px; min-height:44px; }
+  .card .kid.hit { background:var(--hit); border-radius:8px; }
+  .card .kid .av { width:34px; height:34px; font-size:.9rem; }
+  .card .kid .ib { width:36px; height:36px; }
+  .card .empty { color:var(--muted); font-size:.85rem; padding:6px 2px; }
+
+  /* drag & drop order */
+  .dh { flex:none; width:24px; height:36px; border:0; background:none; color:var(--muted); cursor:grab; touch-action:pan-y; -webkit-touch-callout:none; font-size:1.15rem; line-height:1; border-radius:6px; padding:0; user-select:none; }
+  .dh:hover { background:#e6dfcf; color:var(--ink); }
+  .dh:active { cursor:grabbing; }
+  .cn .dh { display:block; width:40px; height:20px; margin:0 auto 2px; }
+  .card .kid .dh { height:34px; }
+  [data-sib].dragging { opacity:.45; }
+  body.dragging-now { user-select:none; -webkit-user-select:none; cursor:grabbing; }
+  [data-drop=before][data-axis=v] { box-shadow:0 -3px 0 var(--accent); }
+  [data-drop=after][data-axis=v]  { box-shadow:0 3px 0 var(--accent); }
+  [data-drop=before][data-axis=h] { box-shadow:-4px 0 0 var(--accent); }
+  [data-drop=after][data-axis=h]  { box-shadow:4px 0 0 var(--accent); }
+
+  dialog { border:0; border-radius:14px; padding:0; max-width:92vw; }
+  dialog::backdrop { background:#000a; }
+  dialog img { display:block; max-width:min(92vw,520px); max-height:80vh; }
+  dialog form { display:block; padding:0; }
+  dialog button { display:block; margin:8px auto; }
+
+  #toast { position:fixed; left:50%; bottom:70px; transform:translateX(-50%); background:#26231f; color:#fff; padding:10px 16px; border-radius:10px; font-size:.9rem; opacity:0; pointer-events:none; transition:opacity .2s; max-width:90vw; z-index:20; }
+  #toast.show { opacity:1; }
+
+  @media (max-width:520px) {
+    header { padding-top:96px; }
+    ul.t ul { margin-left:10px; padding-left:8px; }
+    .av { width:38px; height:38px; }
+    .row { gap:4px; padding:6px 2px; }
+    .row .ib { width:34px; height:34px; }
+    .row .tg { width:26px; }
+    .dh { width:20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hl">
+    <div class="hinfo" id="hInfo" data-i18n="loginInfo"></div>
+    <div class="hrow">
+      <button type="button" class="authbtn" id="famBtn" data-i18n="famBtn"></button>
+      <button type="button" class="authbtn mst" id="mstBtn" data-i18n="mstBtn"></button>
+      <button type="button" class="authbtn" id="authBtn" hidden></button>
+      <button type="button" class="authbtn bellbtn" id="bell" hidden>🔔<span id="bellN" class="bn" hidden>0</span></button>
+    </div>
+  </div>
+  <div class="lang" role="group" aria-label="Language / भाषा">
+    <button type="button" data-lang="hi">हिं</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <h1 data-i18n="h1">🌳 लालपुर परिवार</h1>
+  <p data-i18n="sub"></p>
+  <p id="modeNote" class="modenote"></p>
+</header>
+<button type="button" id="bellFab" class="fab" hidden></button>
+<dialog id="approvals" aria-labelledby="apTitle">
+  <div class="aphd"><h2 id="apTitle" data-i18n="bellTitle"></h2><button type="button" id="apClose" class="ib" aria-label="Close">✕</button></div>
+  <label class="apt"><input type="checkbox" id="reqAppr"><span id="reqApprTxt"></span></label>
+  <div id="apList"></div>
+</dialog>
+<div id="bday" role="status" aria-live="polite" hidden></div>
+<dialog id="login" aria-labelledby="lgTitle">
+  <form id="lgForm" method="dialog">
+    <h2 id="lgTitle" data-i18n="loginTitle"></h2>
+    <label><span data-i18n="loginUser"></span><input id="lgUser" autocomplete="username" autocapitalize="none" required></label>
+    <label><span data-i18n="loginPass"></span><input id="lgPass" type="password" autocomplete="current-password" required></label>
+    <div id="lgMsg" role="alert"></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="lgGo" type="submit" data-i18n="loginGo"></button><button class="btn ghost" id="lgCancel" type="button" data-i18n="btnCancel"></button></div>
+    <button type="button" id="lgForgot" class="linkbtn" data-i18n="forgot"></button>
+  </form>
+</dialog>
+<dialog id="recover" aria-labelledby="rcTitle">
+  <form id="rcForm" method="dialog">
+    <h2 id="rcTitle" data-i18n="resetTitle"></h2>
+    <label><span data-i18n="resetFor"></span>
+      <select id="rcAcct"><option value="family" data-i18n="optFamily"></option><option value="master" data-i18n="optMaster"></option></select>
+    </label>
+    <label><span data-i18n="resetNew"></span><input id="rcP1" type="password" autocomplete="new-password" minlength="6" required></label>
+    <label><span data-i18n="resetNew2"></span><input id="rcP2" type="password" autocomplete="new-password" minlength="6" required></label>
+    <div id="rcMsg" role="alert" style="color:#b00020;min-height:1.2em;font-size:.9rem;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="rcGo" type="submit" data-i18n="resetGo"></button><button class="btn ghost" id="rcCancel" type="button" data-i18n="btnCancel"></button></div>
+  </form>
+</dialog>
+<main>
+  <details class="add" id="addPanel">
+    <summary id="sum"></summary>
+    <form id="f">
+      <label><span data-i18n="lblNameHi"></span>
+        <input id="nameHi" maxlength="100" autocomplete="off" data-i18n-ph="phNameHi" lang="hi">
+      </label>
+      <label><span data-i18n="lblNameEn"></span>
+        <input id="nameEn" maxlength="100" autocomplete="off" data-i18n-ph="phNameEn" lang="en">
+      </label>
+      <p class="note full" data-i18n="nameHint"></p>
+      <label><span data-i18n="lblParent"></span>
+        <select id="parent"><option value="" data-i18n="optNoParent"></option></select>
+      </label>
+      <label><span data-i18n="lblDob"></span>
+        <input id="dob" type="date" min="1000-01-01">
+      </label>
+      <label style="flex-direction:row;align-items:center;gap:8px"><input id="dead" type="checkbox" style="width:auto;min-height:0"><span data-i18n="lblDead"></span></label>
+      <label id="deathWrap" hidden><span data-i18n="lblDeath"></span>
+        <input id="death" type="date" min="1000-01-01">
+      </label>
+      <label><span data-i18n="lblPhone"></span>
+        <input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="9876543210">
+      </label>
+      <label><span data-i18n="lblEmail"></span>
+        <input id="email" type="email" inputmode="email" maxlength="120" autocomplete="off" autocapitalize="none" placeholder="name@example.com">
+      </label>
+      <label class="full"><span data-i18n="lblAddress"></span>
+        <textarea id="address" rows="2" maxlength="300"></textarea>
+      </label>
+      <label><span data-i18n="lblSpouse"></span>
+        <input id="spouse" maxlength="100" autocomplete="off">
+      </label>
+      <label><span data-i18n="lblPhoto"></span>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <img id="preview" alt="">
+      </label>
+      <label class="full"><span data-i18n="lblNotes"></span>
+        <textarea id="notes" rows="2" maxlength="500"></textarea>
+      </label>
+      <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="btn" class="btn" type="submit"></button>
+        <button id="cancelEdit" class="btn ghost" type="button" hidden data-i18n="btnCancel"></button>
+      </div>
+      <div class="full" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </details>
+
+  <div class="legend"><div data-i18n="legAdd"></div><div data-i18n="legEdit"></div></div>
+
+  <div class="tabs" role="tablist" data-i18n-aria="tabsAria">
+    <button class="tab" role="tab" data-view="list" type="button" data-i18n="tabList"></button>
+    <button class="tab" role="tab" data-view="chart" type="button" data-i18n="tabChart"></button>
+    <button class="tab" role="tab" data-view="cards" type="button" data-i18n="tabCards"></button>
+  </div>
+
+  <div id="tools">
+    <input id="search" type="search" data-i18n-ph="phSearch" data-i18n-aria="phSearch">
+    <button class="btn ghost" id="expAll" type="button" data-i18n="expAll"></button>
+    <button class="btn ghost" id="colAll" type="button" data-i18n="colAll"></button>
+    <span id="count" aria-live="polite"></span>
+  </div>
+
+  <div id="treeWrap"><div id="state"></div></div>
+</main>
+
+<dialog id="lb"><form method="dialog"><img id="lbImg" alt=""><button class="btn" type="submit" data-i18n="lbClose"></button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+
+  /* ================= i18n ================= */
+  const I18N = {
+    en: {
+      title:'Lalpur Pariwar', h1:'🌳 Lalpur Pariwar',
+      sub:'Family tree — everyone can view; login is needed to add, edit or remove.',
+      modeOn:'🔔 Changes by family logins go live after Master approval.', modeOff:'⚡ Approval is OFF — changes by family logins go live immediately.',
+      toggleOn:'Approval required for family changes (ON)', toggleOff:'Approval NOT required — family changes apply directly (OFF)',
+      toggledOn:'Approval is now ON', toggledOff:'Approval is now OFF — changes will apply directly', appliedDirect:'✅ Saved (no approval needed right now)',
+      forgot:'Forgot password?', resetSent:'A reset link has been emailed to the registered owner email.',
+      resetFor:'Which login?', optFamily:'Family login', optMaster:'Master login',
+      resetTitle:'Set a new password', resetNew:'New password', resetNew2:'Confirm new password', resetGo:'Save password',
+      resetShort:'Password must be at least 6 characters.', resetMismatch:'Passwords do not match.', resetDone:'✅ Password changed. Please login with the new password.',
+      fabText:'🔔 {n} waiting for approval',
+      bellTitle:'🔔 Pending approvals', bellEmpty:'No pending changes. 🎉', byUser:'by {u}',
+      act_insert:'Add', act_update:'Edit', act_delete:'Delete', act_reorder:'Reorder',
+      btnApprove:'✅ Approve', btnReject:'❌ Reject', sentApproval:'📨 Sent to Master for approval — it will show after approval.',
+      loginOkEditor:'✅ Logged in', loginOkMaster:'✅ Master login — changes apply directly',
+      errApprove:'Could not complete: {m}', approvedOk:'✅ Approved and applied', rejectedOk:'Rejected',
+      yes:'Yes', no:'No', noDiff:'No visible change.', delKids:'Delete this person (its {n} children will move one level up).', delPlain:'Delete this person.',
+      sumReorder:'children of {name}', rootName:'top level',
+      f_name_hi:'Hindi name', f_name_en:'English name', f_parent_id:'Parent', f_birth_date:'Date of birth', f_is_deceased:'Deceased', f_death_date:'Date of death',
+      f_phone:'Mobile', f_email:'Email', f_address:'Address', f_spouse_name:'Spouse', f_notes:'Notes', f_photo:'New photo added',
+      loginInfo:'ℹ️ Family login: add / edit (goes for approval). Master login: approves changes.',
+      famBtn:'👨‍👩‍👧 Family login', mstBtn:'👑 Master login', loginFamily:'Family login', loginMaster:'Master login',
+      loginNotMaster:'This is not the Master account.', roleMaster:'Master', roleFamily:'Family',
+      btnLogin:'🔒 Login to edit', btnLogout:'🔓 Logout', loginTitle:'Login to make changes', loginUser:'Username', loginPass:'Password',
+      loginGo:'Login', loginBad:'Wrong username or password.', loginOk:'✅ Logged in', logoutOk:'Logged out', loginNeed:'Login is required to change anything.',
+      sumAdd:'➕ Add a new name', sumEdit:'✎ Edit name',
+      lblNameHi:'Name in Hindi', lblNameEn:'Name in English',
+      phNameHi:'e.g. रमेश कुमार', phNameEn:'e.g. Ramesh Kumar',
+      nameHint:'Fill either one — the other is suggested automatically (please correct it if needed).',
+      lblParent:'Parent (whose child)', optNoParent:'— None (new root) —',
+      bdayToday:"Today is {name}'s birthday!", bdayAge:'turns {n}', bdayWish:'Wish them!', bdayClose:'Close',
+      legAdd:'＋  adds a child under that person.', legEdit:'✎  edits that person’s name and details (photo, date of birth, phone, etc.).',
+      lblEmail:'✉️ Email (optional, visible to everyone)', lblAddress:'🏠 Address (optional, visible to everyone)', errEmail:'Enter a valid email address.',
+      lblPhone:'📞 Mobile number (optional, visible to everyone)', errPhone:'Enter a valid mobile number (digits, + - ( ) only, 6–20 chars).',
+      lblDead:'🕊️ Deceased (passed away)', lblDeath:'Date of death (optional)', deceased:'Deceased',
+      lblDob:'Date of birth', lblSpouse:'Spouse (optional)', lblPhoto:'Photo (optional, max 2MB)', lblNotes:'Notes (optional)',
+      btnAdd:'Add', btnSave:'Save changes', btnCancel:'Cancel',
+      tabsAria:'Choose view', tabList:'📋 List', tabChart:'🌳 Tree chart', tabCards:'🗂 Cards',
+      phSearch:'🔍 Search name', expAll:'Expand all', colAll:'Collapse all',
+      cnt:'{n} people', cntFound:'{m} found / {n}', kid1:'1 child',
+      loading:'Loading…', empty:'No names yet. Add the first one above!', noMatch:'No name found.',
+      kids:'{n} children', cardsEmpty:'No children added yet',
+      actAddChild:'Add a child of {name}', actRemove:'Remove {name}', actEdit:'Edit {name}',
+      actDrag:'Drag to reorder (or use ↑ ↓ keys)', actDragAria:'Reorder {name}: drag, or press arrow keys',
+      tgOpen:'Expand: {name}', tgClose:'Collapse: {name}',
+      confirmRm:'Remove "{name}"?', confirmRmKids:'\n\n(Its {n} children will move one level up.)',
+      toastRemoved:'"{name}" removed', toastAdded:'✅ "{name}" added', toastSaved:'✅ Changes saved for "{name}"',
+      saving:'Saving…',
+      errGeneric:'Error: {m}', errLoad:'Load error: {m}', errRemove:'Remove error: {m}', errOrder:'Could not save the order: {m}',
+      errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
+      errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
+      lbClose:'Close', hintChart:'← → scroll to see the whole tree', photoAlt:'Photo preview',
+      cfgMissing:'Add the Supabase URL and key in config.js.'
+    },
+    hi: {
+      title:'लालपुर परिवार', h1:'🌳 लालपुर परिवार',
+      sub:'वंशावली — सब देख सकते हैं; जोड़ने, बदलने या हटाने के लिए लॉगिन ज़रूरी है।',
+      modeOn:'🔔 फ़ैमिली लॉगिन के बदलाव मास्टर की मंज़ूरी के बाद लागू होते हैं।', modeOff:'⚡ मंज़ूरी बंद है — फ़ैमिली लॉगिन के बदलाव तुरंत लागू होते हैं।',
+      toggleOn:'फ़ैमिली बदलावों के लिए मंज़ूरी ज़रूरी (चालू)', toggleOff:'मंज़ूरी ज़रूरी नहीं — फ़ैमिली बदलाव सीधे लागू (बंद)',
+      toggledOn:'मंज़ूरी अब चालू है', toggledOff:'मंज़ूरी अब बंद है — बदलाव सीधे लागू होंगे', appliedDirect:'✅ सहेज लिया गया (अभी मंज़ूरी की ज़रूरत नहीं)',
+      forgot:'पासवर्ड भूल गए?', resetSent:'रजिस्टर्ड मालिक के ईमेल पर रीसेट लिंक भेज दिया गया है।',
+      resetFor:'कौन सा लॉगिन?', optFamily:'फ़ैमिली लॉगिन', optMaster:'मास्टर लॉगिन',
+      resetTitle:'नया पासवर्ड रखें', resetNew:'नया पासवर्ड', resetNew2:'नया पासवर्ड दोबारा', resetGo:'पासवर्ड सहेजें',
+      resetShort:'पासवर्ड कम से कम 6 अक्षर का हो।', resetMismatch:'दोनों पासवर्ड एक जैसे नहीं हैं।', resetDone:'✅ पासवर्ड बदल गया। अब नए पासवर्ड से लॉगिन करें।',
+      fabText:'🔔 {n} मंज़ूरी के लिए बाकी',
+      bellTitle:'🔔 मंज़ूरी के लिए बाकी', bellEmpty:'कोई बदलाव बाकी नहीं। 🎉', byUser:'{u} द्वारा',
+      act_insert:'जोड़ना', act_update:'बदलाव', act_delete:'हटाना', act_reorder:'क्रम बदलना',
+      btnApprove:'✅ मंज़ूर करें', btnReject:'❌ अस्वीकार करें', sentApproval:'📨 मास्टर को मंज़ूरी के लिए भेज दिया — मंज़ूरी के बाद दिखेगा।',
+      loginOkEditor:'✅ लॉगिन हो गया', loginOkMaster:'✅ मास्टर लॉगिन — बदलाव सीधे लागू होंगे',
+      errApprove:'पूरा नहीं हो सका: {m}', approvedOk:'✅ मंज़ूर होकर लागू हो गया', rejectedOk:'अस्वीकार किया गया',
+      yes:'हाँ', no:'नहीं', noDiff:'कोई दिखने वाला बदलाव नहीं।', delKids:'इस व्यक्ति को हटाना (इसके {n} बच्चे एक स्तर ऊपर चले जाएँगे)।', delPlain:'इस व्यक्ति को हटाना।',
+      sumReorder:'{name} के बच्चे', rootName:'सबसे ऊपर का स्तर',
+      f_name_hi:'हिंदी नाम', f_name_en:'अंग्रेज़ी नाम', f_parent_id:'माता/पिता', f_birth_date:'जन्म तिथि', f_is_deceased:'मृत', f_death_date:'मृत्यु तिथि',
+      f_phone:'मोबाइल', f_email:'ईमेल', f_address:'पता', f_spouse_name:'जीवनसाथी', f_notes:'टिप्पणी', f_photo:'नई फ़ोटो जोड़ी गई',
+      loginInfo:'ℹ️ फ़ैमिली लॉगिन: जोड़ें / बदलें (मंज़ूरी के लिए जाएगा)। मास्टर लॉगिन: बदलाव मंज़ूर करता है।',
+      famBtn:'👨‍👩‍👧 फ़ैमिली लॉगिन', mstBtn:'👑 मास्टर लॉगिन', loginFamily:'फ़ैमिली लॉगिन', loginMaster:'मास्टर लॉगिन',
+      loginNotMaster:'यह मास्टर खाता नहीं है।', roleMaster:'मास्टर', roleFamily:'फ़ैमिली',
+      btnLogin:'🔒 बदलाव के लिए लॉगिन', btnLogout:'🔓 लॉगआउट', loginTitle:'बदलाव करने के लिए लॉगिन करें', loginUser:'यूज़रनेम', loginPass:'पासवर्ड',
+      loginGo:'लॉगिन', loginBad:'यूज़रनेम या पासवर्ड गलत है।', loginOk:'✅ लॉगिन हो गया', logoutOk:'लॉगआउट हो गया', loginNeed:'कुछ भी बदलने के लिए लॉगिन ज़रूरी है।',
+      sumAdd:'➕ नया नाम जोड़ें', sumEdit:'✎ नाम बदलें',
+      lblNameHi:'नाम (हिंदी में)', lblNameEn:'नाम (अंग्रेज़ी में)',
+      phNameHi:'जैसे रमेश कुमार', phNameEn:'जैसे Ramesh Kumar',
+      nameHint:'कोई एक भरें — दूसरा अपने आप सुझाया जाएगा (ज़रूरत हो तो सुधार लें)।',
+      lblParent:'माता/पिता (किसकी संतान)', optNoParent:'— कोई नहीं (नया मूल) —',
+      bdayToday:'आज {name} का जन्मदिन है!', bdayAge:'{n} वर्ष के हुए', bdayWish:'शुभकामनाएँ दें!', bdayClose:'बंद करें',
+      legAdd:'＋  दबाने से उस व्यक्ति के नीचे नया बच्चा जुड़ता है।', legEdit:'✎  दबाने से उस व्यक्ति का नाम और जानकारी (फ़ोटो, जन्म तिथि, फ़ोन आदि) बदल सकते हैं।',
+      lblEmail:'✉️ ईमेल (वैकल्पिक, सबको दिखेगा)', lblAddress:'🏠 पता (वैकल्पिक, सबको दिखेगा)', errEmail:'सही ईमेल पता डालें।',
+      lblPhone:'📞 मोबाइल नंबर (वैकल्पिक, सबको दिखेगा)', errPhone:'सही मोबाइल नंबर डालें (सिर्फ़ अंक, + - ( ), 6–20 अक्षर)।',
+      lblDead:'🕊️ मृत (स्वर्गवासी)', lblDeath:'मृत्यु तिथि (वैकल्पिक)', deceased:'मृत',
+      lblDob:'जन्म तिथि', lblSpouse:'जीवनसाथी (वैकल्पिक)', lblPhoto:'फ़ोटो (वैकल्पिक, अधिकतम 2MB)', lblNotes:'टिप्पणी (वैकल्पिक)',
+      btnAdd:'जोड़ें', btnSave:'बदलाव सहेजें', btnCancel:'रद्द करें',
+      tabsAria:'दृश्य चुनें', tabList:'📋 सूची', tabChart:'🌳 वृक्ष', tabCards:'🗂 कार्ड',
+      phSearch:'🔍 नाम खोजें', expAll:'सब खोलें', colAll:'सब बंद करें',
+      cnt:'{n} लोग', cntFound:'{m} मिले / {n}',
+      loading:'लोड हो रहा है…', empty:'अभी कोई नाम नहीं। ऊपर से पहला नाम जोड़ें!', noMatch:'कोई नाम नहीं मिला।',
+      kids:'{n} संतान', cardsEmpty:'अभी कोई संतान नहीं जोड़ी गई',
+      actAddChild:'{name} की संतान जोड़ें', actRemove:'{name} को हटाएं', actEdit:'{name} को बदलें',
+      actDrag:'क्रम बदलने के लिए खींचें (या ↑ ↓ कुंजियां दबाएं)', actDragAria:'{name} का क्रम बदलें: खींचें, या तीर वाली कुंजियां दबाएं',
+      tgOpen:'खोलें: {name}', tgClose:'बंद करें: {name}',
+      confirmRm:'"{name}" को हटाना है?', confirmRmKids:'\n\n(इसकी {n} संतान एक स्तर ऊपर चली जाएगी।)',
+      toastRemoved:'"{name}" हटा दिया गया', toastAdded:'✅ "{name}" जोड़ दिया गया', toastSaved:'✅ "{name}" में बदलाव सहेजे गए',
+      saving:'सहेजा जा रहा है…',
+      errGeneric:'त्रुटि: {m}', errLoad:'लोड में त्रुटि: {m}', errRemove:'हटाने में त्रुटि: {m}', errOrder:'क्रम सहेजा नहीं जा सका: {m}',
+      errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
+      errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
+      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', photoAlt:'फ़ोटो पूर्वावलोकन',
+      cfgMissing:'config.js में Supabase URL और key डालें।'
+    }
+  };
+  let lang = 'hi';
+  try { const l = localStorage.getItem('lang'); if (l === 'en' || l === 'hi') lang = l; } catch (e) {}
+  const t = (k, v) => {
+    let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? k;
+    if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+    return s;
+  };
+
+  /* ================= naam (Hindi <-> English) ================= */
+  const hasDev = s => /[ऀ-ॿ]/.test(s || '');
+  const nameHiOf = p => p.name_hi || (hasDev(p.name) ? p.name : '') || '';
+  const nameEnOf = p => p.name_en || (!hasDev(p.name) ? p.name : '') || '';
+  const dn = p => lang === 'en'
+    ? (nameEnOf(p) || nameHiOf(p) || p.name)
+    : (nameHiOf(p) || nameEnOf(p) || p.name);
+
+  // --- Devanagari -> Latin ---
+  const D_V = { 'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o' };
+  const D_M = { 'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o' };
+  const D_C = { 'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l' };
+  const D_N = { 'ड':'r','ढ':'rh','क':'q','ख':'kh','ग':'g','ज':'z','फ':'f' };
+  function dev2latWord(w) {
+    const ch = [...w.normalize('NFC').replace(/ज्ञ/g, 'ग्य')], toks = [];
+    for (let i = 0; i < ch.length; i++) {
+      const c = ch[i];
+      if (D_C[c]) { let r = D_C[c]; if (ch[i + 1] === '़') { r = D_N[c] || r; i++; } toks.push({ k:'c', r, v:null, h:false }); }
+      else if (D_M[c]) { const l = toks[toks.length - 1]; if (l && l.k === 'c' && l.v === null && !l.h) l.v = D_M[c]; else toks.push({ k:'l', r:D_M[c] }); }
+      else if (c === '्') { const l = toks[toks.length - 1]; if (l && l.k === 'c') l.h = true; }
+      else if (c === 'ं' || c === 'ँ') toks.push({ k:'n' });
+      else if (c === 'ः') toks.push({ k:'l', r:'h' });
+      else if (D_V[c]) toks.push({ k:'l', r:D_V[c] });
+      else if (c === '़') { /* ignore */ }
+      else toks.push({ k:'l', r:c });
+    }
+    let out = '';
+    toks.forEach((tk, i) => {
+      if (tk.k === 'c') {
+        let v = tk.v;
+        if (v === null) {
+          if (tk.h) v = '';
+          else { const last = i === toks.length - 1, prevH = i > 0 && toks[i - 1].k === 'c' && toks[i - 1].h; v = (last && !prevH) ? '' : 'a'; }
+        }
+        out += tk.r + v;
+      } else if (tk.k === 'n') {
+        const nx = toks[i + 1]; out += (nx && nx.k === 'c' && /^(p|b|m)/.test(nx.r)) ? 'm' : 'n';
+      } else out += tk.r;
+    });
+    return out ? out[0].toUpperCase() + out.slice(1) : out;
+  }
+
+  // --- Latin -> Devanagari (andaaza; user sudhaar sakta hai) ---
+  const L_C3 = [['chh','छ'],['ksh','क्ष']];
+  const L_C2 = [['kh','ख'],['gh','घ'],['ch','च'],['jh','झ'],['th','थ'],['dh','ध'],['ph','फ'],['bh','भ'],['sh','श']];
+  const L_C1 = { k:'क',g:'ग',c:'क',j:'ज',t:'त',d:'द',n:'न',p:'प',b:'ब',m:'म',y:'य',r:'र',l:'ल',v:'व',w:'व',s:'स',h:'ह',f:'फ',z:'ज',q:'क',x:'क्ष' };
+  const L_V2 = [['aa','आ','ा'],['ai','ऐ','ै'],['au','औ','ौ'],['ee','ई','ी'],['ii','ई','ी'],['oo','ऊ','ू']];
+  const L_V1 = { a:['अ',''], e:['ए','े'], i:['इ','ि'], o:['ओ','ो'], u:['उ','ु'] };
+  function lat2devWord(w) {
+    w = w.toLowerCase();
+    const toks = []; let i = 0;
+    while (i < w.length) {
+      const s3 = w.substr(i, 3), s2 = w.substr(i, 2), c = w[i];
+      let m;
+      if ((m = L_C3.find(x => x[0] === s3))) { toks.push({ t:'c', d:m[1] }); i += 3; }
+      else if ((m = L_C2.find(x => x[0] === s2))) { toks.push({ t:'c', d:m[1] }); i += 2; }
+      else if ((m = L_V2.find(x => x[0] === s2))) { toks.push({ t:'v', ind:m[1], mat:m[2], a:false }); i += 2; }
+      else if (L_V1[c]) { toks.push({ t:'v', ind:L_V1[c][0], mat:L_V1[c][1], a:c === 'a' }); i++; }
+      else if (L_C1[c]) { toks.push({ t:'c', d:L_C1[c] }); i++; }
+      else { toks.push({ t:'o', s:c }); i++; }
+    }
+    let out = '';
+    toks.forEach((tk, k) => {
+      const prev = toks[k - 1], nx = toks[k + 1];
+      if (tk.t === 'c') {
+        const isNasal = tk.d === 'न' || tk.d === 'म';
+        if (isNasal && prev && prev.t === 'v' && nx && nx.t === 'c' && nx.d !== 'न' && nx.d !== 'म') { out += 'ं'; return; }
+        out += tk.d;
+        if (nx && nx.t === 'c') out += '्';
+      } else if (tk.t === 'v') {
+        if (prev && prev.t === 'c') {
+          if (tk.a) {
+            const isLast = k === toks.length - 1;
+            const afterCluster = k >= 2 && toks[k - 2].t === 'c';
+            const beforeFinalC = nx && nx.t === 'c' && k + 2 === toks.length;
+            if (isLast) { if (!(afterCluster && prev.d === 'र')) out += 'ा'; }
+            else if (beforeFinalC) out += 'ा';
+          } else out += tk.mat;
+        } else out += tk.ind;
+      } else out += tk.s;
+    });
+    return out;
+  }
+
+  // jo jodi DB me pehle se hai, wahi shabd dobara use karo (jaise "Kumar" <-> "कुमार")
+  let wmEn2Hi = new Map(), wmHi2En = new Map();
+  function buildWordMaps() {
+    wmEn2Hi = new Map(); wmHi2En = new Map();
+    people.forEach(p => {
+      const hi = nameHiOf(p).trim(), en = nameEnOf(p).trim();
+      if (!hi || !en) return;
+      const a = hi.split(/\s+/), b = en.split(/\s+/);
+      if (a.length !== b.length) return;
+      a.forEach((w, i) => { wmEn2Hi.set(b[i].toLowerCase(), w); if (!wmHi2En.has(w)) wmHi2En.set(w, b[i]); });
+    });
+  }
+  function translit(text, to) {
+    return text.split(/(\s+)/).map(w => {
+      if (!w || /^\s+$/.test(w)) return w;
+      if (to === 'lat') return hasDev(w) ? (wmHi2En.get(w) || dev2latWord(w)) : w;
+      return hasDev(w) ? w : (wmEn2Hi.get(w.toLowerCase()) || lat2devWord(w));
+    }).join('');
+  }
+
+  /* ================= app state ================= */
+  let toastT;
+  const toast = m => { const e = $('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 2600); };
+  const msg = (m, cls) => { $('msg').textContent = m; $('msg').className = 'full ' + (cls || ''); };
+
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+    $('preview').alt = t('photoAlt');
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    setEditUI(editingId != null);
+    if (window.__authRefresh) window.__authRefresh();
+    if (window.__applyMode) window.__applyMode();
+  }
+
+  if (!window.SUPABASE_URL || window.SUPABASE_URL.includes('YOUR-PROJECT')) {
+    applyStatic(); $('state').textContent = t('cfgMissing');
+    return;
+  }
+  const sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+  const PHOTO_PREFIX = window.SUPABASE_URL + '/storage/v1/object/public/photos/';
+  let people = [];
+  const collapsed = new Set();
+  let view = 'list';
+  let chartScrollLeft = null;
+  let editingId = null;
+  let drag = null;
+
+  /* ================= login (sirf Lala badal sakta hai; asli rok Supabase RLS me hai) ================= */
+  let recovering = /type=recovery/.test(location.hash);   // email ke reset link se aaye hain
+  let authed = false, afterLogin = null, role = null, curSession = null;   // role: 'master' (seedha likhta + approve) | 'editor' (changes approval ke liye jaate hain)
+  const setAuth = s => {
+    if (recovering) return;
+    curSession = s || null; authed = !!(s && s.user);
+    role = !authed ? null : ((s.user.email || '') === 'lalahead@lalpur-pariwar.app' ? 'master' : 'editor');
+    document.body.classList.toggle('authed', authed); document.body.classList.toggle('is-master', role === 'master');
+    $('authBtn').hidden = !authed; $('famBtn').hidden = authed; $('mstBtn').hidden = authed; $('hInfo').hidden = authed;
+    $('authBtn').textContent = t('btnLogout') + (authed ? ' · ' + t(role === 'master' ? 'roleMaster' : 'roleFamily') : '');
+    $('bell').hidden = role !== 'master';
+    if (role === 'master') loadPending(); else { pending_list = []; updateBell(); }
+  };
+  window.__authRefresh = () => setAuth(curSession);
+  sb.auth.getSession().then(({ data }) => setAuth(data.session));
+  sb.auth.onAuthStateChange((e, s) => {
+    if (e === 'PASSWORD_RECOVERY') { recovering = true; openRecover(); return; }
+    if ((s && s.user && s.user.id) !== (curSession && curSession.user && curSession.user.id)) setAuth(s);
+  });
+  function openRecover() { try { $('rcAcct').value = localStorage.getItem('resetFor') === 'master' ? 'master' : 'family'; } catch (e) {} $('rcMsg').textContent = ''; $('rcP1').value = $('rcP2').value = ''; if (!$('recover').open) $('recover').showModal(); }
+  async function endRecover() { recovering = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} await sb.auth.signOut(); setAuth(null); }
+  $('rcCancel').onclick = async () => { $('recover').close(); await endRecover(); };
+  $('rcForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = $('rcP1').value, b = $('rcP2').value;
+    if (a.length < 6) { $('rcMsg').textContent = t('resetShort'); return; }
+    if (a !== b) { $('rcMsg').textContent = t('resetMismatch'); return; }
+    $('rcGo').disabled = true;
+    const { error } = await sb.rpc('set_account_password', { p_account: $('rcAcct').value, p_new: a });
+    $('rcGo').disabled = false;
+    if (error) { $('rcMsg').textContent = t('errGeneric', { m: error.message }); return; }
+    $('recover').close(); await endRecover(); toast(t('resetDone'));
+  });
+  $('lgForgot').onclick = async () => {
+    $('lgForgot').disabled = true; $('lgMsg').textContent = '';
+    try { localStorage.setItem('resetFor', loginMode || 'family'); } catch (e) {}
+    const { error } = await sb.rpc('request_master_reset');
+    $('lgForgot').disabled = false;
+    $('lgMsg').style.color = error ? '#b00020' : '#2e7d32';
+    $('lgMsg').textContent = error ? t('errGeneric', { m: error.message }) : t('resetSent');
+  };
+  let loginMode = null;   // 'family' | 'master' | null (kisi bhi login se)
+  function needLogin(fn, mode) {
+    if (authed) { if (fn) fn(); return true; }
+    mode = mode || 'family';       // change karne par hamesha Family login ka pop-up; Master ke liye upar ka alag button
+    loginMode = mode;
+    $('lgTitle').textContent = t(mode === 'master' ? 'loginMaster' : 'loginFamily');
+    $('lgForgot').hidden = false;
+    afterLogin = fn || null; $('lgMsg').textContent = ''; $('lgMsg').style.color = ''; $('lgPass').value = '';
+    if (!$('login').open) $('login').showModal();
+    setTimeout(() => $('lgUser').focus(), 50);
+    return false;
+  }
+  $('lgForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const u = $('lgUser').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    $('lgGo').disabled = true; $('lgMsg').textContent = ''; $('lgMsg').style.color = '';
+    const { data, error } = await sb.auth.signInWithPassword({ email: u + '@lalpur-pariwar.app', password: $('lgPass').value });
+    $('lgGo').disabled = false;
+    if (error || !data.session) { $('lgMsg').textContent = t('loginBad'); return; }
+    setAuth(data.session);
+    if (loginMode === 'master' && role !== 'master') { await sb.auth.signOut(); setAuth(null); $('lgMsg').textContent = t('loginNotMaster'); return; }
+    $('login').close(); $('lgPass').value = ''; toast(t(role === 'master' ? 'loginOkMaster' : 'loginOkEditor'));
+    const f = afterLogin; afterLogin = null; if (f) f();
+  });
+  $('lgCancel').onclick = () => { afterLogin = null; $('login').close(); };
+  $('authBtn').onclick = async () => { if (authed) { await sb.auth.signOut(); setAuth(null); cancelEdit(); toast(t('logoutOk')); } else needLogin(null); };
+  $('famBtn').onclick = () => needLogin(null, 'family');
+  $('mstBtn').onclick = () => needLogin(null, 'master');
+
+  /* ================= approval: editor ke changes pending_changes me jaate hain, master approve/reject karta hai ================= */
+  let pending_list = [], requireApproval = true;
+  const queuedMsg = () => t(requireApproval ? 'sentApproval' : 'appliedDirect');
+  function applyMode() {
+    document.body.classList.toggle('req-off', !requireApproval);
+    $('modeNote').textContent = t(requireApproval ? 'modeOn' : 'modeOff');
+    $('reqAppr').checked = requireApproval;
+    $('reqApprTxt').textContent = t(requireApproval ? 'toggleOn' : 'toggleOff');
+  }
+  window.__applyMode = applyMode;
+  async function loadSetting() {
+    const { data } = await sb.from('app_settings').select('value').eq('key', 'require_approval').maybeSingle();
+    if (data) requireApproval = data.value !== false;
+    applyMode();
+  }
+  $('reqAppr').addEventListener('change', async () => {
+    const want = $('reqAppr').checked;
+    const { error } = await sb.rpc('set_require_approval', { p_on: want });
+    if (error) { toast(t('errApprove', { m: error.message })); $('reqAppr').checked = requireApproval; return; }
+    requireApproval = want; applyMode(); toast(t(want ? 'toggledOn' : 'toggledOff'));
+  });
+  async function submitChange(action, personId, payload, summary) {
+    const { error } = await sb.rpc('submit_change', { p_action: action, p_person: personId, p_payload: payload || {}, p_summary: summary });
+    if (error) throw new Error(error.message);
+  }
+  function updateBell() {
+    const n = pending_list.length, b = $('bell');
+    $('bellN').textContent = n; $('bellN').hidden = !n;
+    b.classList.toggle('ring', n > 0);
+    const f = $('bellFab'); f.hidden = !(role === 'master' && n > 0); f.textContent = t('fabText', { n }); f.classList.add('ring');
+    b.setAttribute('aria-label', t('bellTitle') + ' (' + n + ')');
+  }
+  async function loadPending() {
+    if (role !== 'master') return;
+    const { data, error } = await sb.from('pending_changes').select('*').eq('status', 'pending').order('id');
+    if (error) return;
+    pending_list = data; updateBell();
+    if ($('approvals').open) renderApprovals();
+  }
+  const FLD = ['name_hi', 'name_en', 'parent_id', 'birth_date', 'is_deceased', 'death_date', 'phone', 'email', 'address', 'spouse_name', 'notes'];
+  function fieldVal(k, v) {
+    if (k === 'parent_id') { const pp = people.find(x => x.id === v); return pp ? dn(pp) : '—'; }
+    if (k === 'is_deceased') return v ? t('yes') : t('no');
+    return (v === null || v === undefined || v === '') ? '—' : String(v);
+  }
+  function renderApprovals() {
+    const list = $('apList'); list.textContent = '';
+    if (!pending_list.length) { const e = document.createElement('p'); e.className = 'note'; e.textContent = t('bellEmpty'); list.appendChild(e); return; }
+    pending_list.forEach(c => {
+      const card = document.createElement('div'); card.className = 'apc';
+      const p = people.find(x => x.id === c.person_id), pl = c.payload || {};
+      const head = document.createElement('div'); head.className = 'aph';
+      const nm = c.action === 'insert' ? (pl.name_hi || pl.name_en || pl.name) : (p ? dn(p) : (c.summary || '?'));
+      head.textContent = t('act_' + c.action) + ': ' + (c.action === 'reorder' ? (c.summary || '') : nm);
+      const by = document.createElement('span'); by.className = 'badge'; by.textContent = t('byUser', { u: c.submitted_by || '?' });
+      head.appendChild(by); card.appendChild(head);
+      const body = document.createElement('div'); body.className = 'apb';
+      const line = txt => { const d = document.createElement('div'); d.textContent = txt; body.appendChild(d); };
+      if (c.action === 'update') {
+        const cur = p ? { name_hi: nameHiOf(p), name_en: nameEnOf(p), parent_id: p.parent_id, birth_date: p.birth_date, is_deceased: !!p.is_deceased, death_date: p.death_date, phone: p.phone, email: p.email, address: p.address, spouse_name: p.spouse_name, notes: p.notes } : {};
+        let any = false;
+        FLD.forEach(k => { const a = cur[k] ?? null, b = pl[k] ?? null; if ((a || null) !== (b || null) && !(k === 'is_deceased' && !!a === !!b)) { any = true; line(t('f_' + k) + ': ' + fieldVal(k, a) + ' → ' + fieldVal(k, b)); } });
+        if (pl.photo_url) { any = true; line(t('f_photo')); }
+        if (!any) line(t('noDiff'));
+      } else if (c.action === 'insert') {
+        FLD.forEach(k => { if (pl[k] !== null && pl[k] !== undefined && pl[k] !== '' && pl[k] !== false) line(t('f_' + k) + ': ' + fieldVal(k, pl[k])); });
+        if (pl.photo_url) line(t('f_photo'));
+      } else if (c.action === 'delete') {
+        const n = p ? people.filter(x => x.parent_id === p.id).length : 0;
+        line(n ? t('delKids', { n }) : t('delPlain'));
+      } else if (c.action === 'reorder') {
+        line((pl.ids || []).map(id => { const q = people.find(x => x.id === id); return q ? dn(q) : '?'; }).join(' → '));
+      }
+      card.appendChild(body);
+      const act = document.createElement('div'); act.className = 'apa';
+      const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn'; ok.textContent = t('btnApprove');
+      const no = document.createElement('button'); no.type = 'button'; no.className = 'btn ghost'; no.textContent = t('btnReject');
+      const decide = async fn => {
+        ok.disabled = no.disabled = true;
+        const { error } = await sb.rpc(fn, { p_id: c.id });
+        if (error) { toast(t('errApprove', { m: error.message })); ok.disabled = no.disabled = false; return; }
+        toast(t(fn === 'approve_change' ? 'approvedOk' : 'rejectedOk'));
+        await loadPending(); await load();
+      };
+      ok.onclick = () => decide('approve_change'); no.onclick = () => decide('reject_change');
+      act.append(ok, no); card.appendChild(act);
+      list.appendChild(card);
+    });
+  }
+  $('bellFab').onclick = () => $('bell').click();
+  $('bell').onclick = () => { renderApprovals(); if (!$('approvals').open) $('approvals').showModal(); };
+  $('apClose').onclick = () => $('approvals').close();
+  $('addPanel').querySelector('summary').addEventListener('click', e => { if (!authed) { e.preventDefault(); needLogin(() => openAdd(null)); } });
+  try { const v = localStorage.getItem('view'); if (['list', 'chart', 'cards'].includes(v)) view = v; } catch (e) {}
+
+  const fmtDate = d => { const [y, m, day] = d.split('-'); return day + '/' + m + '/' + y; };
+  const safePhoto = u => (u && u.startsWith(PHOTO_PREFIX)) ? u : null;
+
+  async function load() {
+    const { data, error } = await sb.from('people').select('*').order('id');
+    if (error) { toast(t('errLoad', { m: error.message })); return; }
+    people = data;
+    render();
+  }
+
+  /* ================= render ================= */
+  /* ================= aaj ka birthday banner ================= */
+  function renderBday() {
+    const box = $('bday'); box.textContent = '';
+    const now = new Date(), mmdd = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    const todays = people.filter(p => p.birth_date && !p.is_deceased && p.birth_date.slice(5) === mmdd);
+    let hidden = false; try { hidden = sessionStorage.getItem('bdayHide') === now.toDateString(); } catch (e) {}
+    if (!todays.length || hidden) { box.hidden = true; return; }
+    box.hidden = false;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'bx'; x.textContent = '✕'; x.setAttribute('aria-label', t('bdayClose'));
+    x.onclick = () => { box.hidden = true; try { sessionStorage.setItem('bdayHide', now.toDateString()); } catch (e) {} };
+    box.appendChild(x);
+    todays.forEach(p => {
+      const row = document.createElement('div'); row.className = 'bd';
+      const age = now.getFullYear() - Number(p.birth_date.slice(0, 4));
+      const h = document.createElement('div'); h.className = 'bt';
+      h.textContent = '🎂 ' + t('bdayToday', { name: dn(p) }) + (age > 0 && age < 130 ? ' (' + t('bdayAge', { n: age }) + ')' : '') + ' 🎉';
+      row.appendChild(h);
+      const s = document.createElement('div'); s.className = 'bs'; s.textContent = t('bdayWish') + ' ';
+      if (p.phone) {
+        const a = document.createElement('a'); a.href = 'tel:' + p.phone.replace(/[^0-9+]/g, ''); a.textContent = '📞 ' + p.phone;
+        s.appendChild(a);
+      }
+      row.appendChild(s); box.appendChild(row);
+    });
+  }
+
+  function render() {
+    renderBday();
+    buildWordMaps();
+
+    // parent dropdown (edit me khud aur apne descendants nahi)
+    const blocked = new Set();
+    if (editingId != null) {
+      blocked.add(editingId);
+      let grew = true;
+      while (grew) { grew = false; people.forEach(p => { if (p.parent_id && blocked.has(p.parent_id) && !blocked.has(p.id)) { blocked.add(p.id); grew = true; } }); }
+    }
+    const sel = $('parent'), cur = sel.value;
+    sel.length = 1;
+    sel.options[0].textContent = t('optNoParent');
+    const loc = lang === 'hi' ? 'hi' : 'en';
+    [...people].filter(p => !blocked.has(p.id)).sort((a, b) => dn(a).localeCompare(dn(b), loc)).forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = dn(p) + (p.birth_date ? ' (' + p.birth_date.slice(0, 4) + ')' : '');
+      sel.appendChild(o);
+    });
+    sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+
+    const byId = new Map(people.map(p => [p.id, p]));
+    const kids = new Map();
+    people.forEach(p => {
+      const k = (p.parent_id && byId.has(p.parent_id)) ? p.parent_id : 0;
+      if (!kids.has(k)) kids.set(k, []);
+      kids.get(k).push(p);
+    });
+    // bhai-behen ka order: sort_order, phir id (edit se kabhi nahi badalta)
+    kids.forEach(a => a.sort((x, y) => (x.sort_order ?? 1e9) - (y.sort_order ?? 1e9) || x.id - y.id));
+
+    // search: dono bhasha ke naam + spouse
+    const q = $('search').value.trim().toLowerCase();
+    let visible = null; const matches = new Set();
+    if (q) {
+      visible = new Set();
+      people.forEach(p => {
+        const hay = [p.name, p.name_hi, p.name_en, p.spouse_name].join('\u0001').toLowerCase();
+        if (hay.includes(q)) {
+          matches.add(p.id);
+          let c = p, g = 0;
+          while (c && g++ < 100) { visible.add(c.id); c = byId.get(c.parent_id); }
+        }
+      });
+    }
+    $('count').textContent = q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
+
+    const wrap = $('treeWrap');
+    wrap.innerHTML = '';
+    $('expAll').hidden = $('colAll').hidden = (view === 'cards');
+    document.querySelector('main').classList.toggle('wide', view === 'chart');
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
+    if (!people.length) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('empty'); return; }
+    if (q && !matches.size) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
+
+    // ---------- shared builders ----------
+    const mkAv = p => {
+      const ph = safePhoto(p.photo_url); let av;
+      if (ph) {
+        av = document.createElement('img'); av.className = 'av'; av.src = ph; av.alt = dn(p); av.loading = 'lazy';
+        av.onclick = () => { $('lbImg').src = ph; $('lbImg').alt = dn(p); $('lb').showModal(); };
+      } else {
+        av = document.createElement('div'); av.className = 'av'; av.textContent = [...dn(p)][0] || '?'; av.setAttribute('aria-hidden', 'true');
+      }
+      return av;
+    };
+    const mkMeta = p => {
+      const bits = [];
+      if (p.birth_date) bits.push('🎂 ' + fmtDate(p.birth_date));
+      if (p.is_deceased) bits.push('🕊️ ' + t('deceased') + (p.death_date ? ' ' + fmtDate(p.death_date) : ''));
+      if (p.phone) bits.push('📞 ' + p.phone);
+      if (p.email) bits.push('✉️ ' + p.email);
+      if (p.address) bits.push('🏠 ' + p.address);
+      if (p.spouse_name) bits.push('💍 ' + p.spouse_name);
+      if (!bits.length) return null;
+      const m = document.createElement('div'); m.className = 'meta'; m.textContent = bits.join(' · '); return m;
+    };
+    const mkActs = p => {
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const add = document.createElement('button');
+      add.type = 'button'; add.className = 'ib'; add.textContent = '＋'; add.title = t('actAddChild', { name: dn(p) }); add.setAttribute('aria-label', add.title);
+      add.onclick = () => openAdd(p.id);
+      const rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'ib rm'; rm.textContent = '✕'; rm.title = t('actRemove', { name: dn(p) }); rm.setAttribute('aria-label', rm.title);
+      rm.onclick = () => removePerson(p);
+      acts.append(mkEdit(p), add, rm);
+      return acts;
+    };
+    const nameWithBadge = (p, n) => {
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p);
+      if (n) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = (n === 1 && I18N[lang].kid1) ? t('kid1') : t('kids', { n }); nm.appendChild(b); }
+      return nm;
+    };
+    const tagSib = (el, p) => { el.dataset.sib = '1'; el.dataset.id = p.id; el.dataset.parent = p.parent_id || 0; };
+
+    // ---------- List view ----------
+    const build = (list, seen) => {
+      const ul = document.createElement('ul'); ul.className = 't';
+      list.forEach(p => {
+        if (seen.has(p.id) || (visible && !visible.has(p.id))) return;
+        const nseen = new Set(seen).add(p.id);
+        const children = kids.get(p.id) || [];
+        const isOpen = q ? true : !collapsed.has(p.id);
+        const li = document.createElement('li'); tagSib(li, p);
+        const row = document.createElement('div'); row.className = 'row' + (matches.has(p.id) ? ' hit' : '');
+        if (!q && list.length > 1) row.appendChild(mkHandle(p));
+        const tg = document.createElement('button');
+        tg.type = 'button'; tg.className = 'tg' + (children.length ? '' : ' leaf'); tg.textContent = isOpen ? '▾' : '▸';
+        if (children.length) {
+          tg.setAttribute('aria-expanded', String(isOpen));
+          tg.setAttribute('aria-label', t(isOpen ? 'tgClose' : 'tgOpen', { name: dn(p) }));
+          tg.onclick = () => { collapsed.has(p.id) ? collapsed.delete(p.id) : collapsed.add(p.id); render(); };
+        } else { tg.tabIndex = -1; tg.setAttribute('aria-hidden', 'true'); }
+        row.appendChild(tg);
+        row.appendChild(mkAv(p));
+        const info = document.createElement('div'); info.className = 'info';
+        info.appendChild(nameWithBadge(p, children.length));
+        const m = mkMeta(p); if (m) info.appendChild(m);
+        if (p.notes) { const nt = document.createElement('div'); nt.className = 'meta'; nt.textContent = p.notes; info.appendChild(nt); }
+        row.appendChild(info);
+        row.appendChild(mkActs(p));
+        li.appendChild(row);
+        if (children.length && isOpen) li.appendChild(build(children, nseen));
+        ul.appendChild(li);
+      });
+      return ul;
+    };
+
+    // ---------- Tree chart view ----------
+    const buildChart = (list, seen) => {
+      const ul = document.createElement('ul'); ul.className = 'c';
+      list.forEach(p => {
+        if (seen.has(p.id) || (visible && !visible.has(p.id))) return;
+        const nseen = new Set(seen).add(p.id);
+        const children = kids.get(p.id) || [];
+        const isOpen = q ? true : !collapsed.has(p.id);
+        const li = document.createElement('li'); tagSib(li, p);
+        const box = document.createElement('div'); box.className = 'cn' + (matches.has(p.id) ? ' hit' : '');
+        if (!q && list.length > 1) box.appendChild(mkHandle(p));
+        box.appendChild(mkAv(p));
+        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); box.appendChild(nm);
+        const m = mkMeta(p); if (m) box.appendChild(m);
+        box.appendChild(mkActs(p));
+        if (children.length) {
+          const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'tg';
+          tg.textContent = (isOpen ? '▾ ' : '▸ ') + children.length;
+          tg.setAttribute('aria-expanded', String(isOpen));
+          tg.setAttribute('aria-label', t(isOpen ? 'tgClose' : 'tgOpen', { name: dn(p) }));
+          tg.onclick = () => { collapsed.has(p.id) ? collapsed.delete(p.id) : collapsed.add(p.id); render(); };
+          box.appendChild(tg);
+        }
+        li.appendChild(box);
+        if (children.length && isOpen) {
+          const sub = buildChart(children, nseen);
+          if (children.every(c => !(kids.get(c.id) || []).length)) sub.classList.add('stack');
+          li.appendChild(sub);
+        }
+        ul.appendChild(li);
+      });
+      return ul;
+    };
+
+    // ---------- Cards view ----------
+    // cards bhi wahi tree-order (sort_order) follow karte hain jo List view me hai
+    const dfs = new Map(); let ctr = 0;
+    const walk = pid => (kids.get(pid) || []).forEach(p => { if (dfs.has(p.id)) return; dfs.set(p.id, ctr++); walk(p.id); });
+    walk(0);
+    const buildCards = () => {
+      const grid = document.createElement('div'); grid.className = 'cards';
+      const heads = people
+        .filter(p => (kids.get(p.id) || []).length || !byId.has(p.parent_id))
+        .filter(p => !visible || visible.has(p.id))
+        .sort((a, b) => (dfs.get(a.id) ?? 1e9) - (dfs.get(b.id) ?? 1e9));
+      heads.forEach(p => {
+        const card = document.createElement('section'); card.className = 'card' + (matches.has(p.id) ? ' hit' : '');
+        const head = document.createElement('div'); head.className = 'head';
+        head.appendChild(mkAv(p));
+        const info = document.createElement('div'); info.className = 'info';
+        info.appendChild(nameWithBadge(p, 0));
+        const m = mkMeta(p); if (m) info.appendChild(m);
+        head.appendChild(info); head.appendChild(mkActs(p));
+        card.appendChild(head);
+        const ch = kids.get(p.id) || [];
+        if (!ch.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t('cardsEmpty'); card.appendChild(e); }
+        ch.forEach(c => {
+          const k = document.createElement('div'); k.className = 'kid' + (matches.has(c.id) ? ' hit' : ''); tagSib(k, c);
+          if (!q && ch.length > 1) k.appendChild(mkHandle(c));
+          k.appendChild(mkAv(c));
+          const ci = document.createElement('div'); ci.className = 'info';
+          ci.appendChild(nameWithBadge(c, (kids.get(c.id) || []).length));
+          const cm = mkMeta(c); if (cm) ci.appendChild(cm);
+          k.appendChild(ci);
+          const ke = mkEdit(c); ke.style.width = '36px'; ke.style.height = '36px';
+          const rm = document.createElement('button');
+          rm.type = 'button'; rm.className = 'ib rm'; rm.textContent = '✕'; rm.title = t('actRemove', { name: dn(c) }); rm.setAttribute('aria-label', rm.title);
+          rm.onclick = () => removePerson(c);
+          k.append(ke, rm);
+          card.appendChild(k);
+        });
+        grid.appendChild(card);
+      });
+      return grid;
+    };
+
+    if (view === 'list') {
+      wrap.appendChild(build(kids.get(0) || [], new Set()));
+    } else if (view === 'chart') {
+      const sc = document.createElement('div'); sc.className = 'chartscroll';
+      const inn = document.createElement('div'); inn.className = 'chartin';
+      inn.appendChild(buildChart(kids.get(0) || [], new Set()));
+      sc.appendChild(inn);
+      const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = t('hintChart');
+      wrap.append(hint, sc);
+      sc.scrollLeft = (chartScrollLeft == null) ? Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2) : chartScrollLeft;
+      sc.addEventListener('scroll', () => { chartScrollLeft = sc.scrollLeft; }, { passive: true });
+    } else {
+      wrap.appendChild(buildCards());
+    }
+  }
+
+  /* ================= drag & drop (mouse + touch) aur keyboard se order ================= */
+  function mkHandle(p) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dh'; b.textContent = '⠿';
+    b.title = t('actDrag'); b.setAttribute('aria-label', t('actDragAria', { name: dn(p) }));
+    return b;
+  }
+  const sibsOf = item => [...item.parentElement.children].filter(el => el.dataset && el.dataset.sib);
+  const headOf = el => el.classList.contains('kid') ? el : el.firstElementChild;
+  const axisOf = sibs => {
+    if (sibs.length < 2) return 'v';
+    const a = headOf(sibs[0]).getBoundingClientRect(), b = headOf(sibs[1]).getBoundingClientRect();
+    return Math.abs(b.top - a.top) >= Math.abs(b.left - a.left) ? 'v' : 'h';
+  };
+  function clearDrop() { document.querySelectorAll('[data-drop]').forEach(e => { delete e.dataset.drop; delete e.dataset.axis; }); }
+  function dropIndex(sibs, item, axis, x, y) {
+    const others = sibs.filter(s => s !== item);
+    const pos = axis === 'v' ? y : x;
+    let idx = 0;
+    others.forEach(s => {
+      const r = headOf(s).getBoundingClientRect();
+      const mid = axis === 'v' ? r.top + r.height / 2 : r.left + r.width / 2;
+      if (mid < pos) idx++;
+    });
+    return { idx, others };
+  }
+  function showDrop(d) {
+    clearDrop();
+    const { idx, others } = dropIndex(d.sibs, d.item, d.axis, d.x, d.y);
+    if (!others.length) return;
+    const before = idx < others.length;
+    const h = headOf(before ? others[idx] : others[others.length - 1]);
+    h.dataset.drop = before ? 'before' : 'after'; h.dataset.axis = d.axis;
+  }
+  function autoScroll() {
+    if (!drag) return;
+    if (drag.y < 70) window.scrollBy(0, -16); else if (drag.y > innerHeight - 70) window.scrollBy(0, 16);
+    const sc = drag.item.closest('.chartscroll');
+    if (sc && drag.axis === 'h') {
+      const r = sc.getBoundingClientRect();
+      if (drag.x < r.left + 60) sc.scrollLeft -= 18; else if (drag.x > r.right - 60) sc.scrollLeft += 18;
+    }
+  }
+  async function applyOrder(ids, focusId) {
+    if (role !== 'master') {          // editor: order badalne ki request master ko jaati hai, list tab tak waisi hi rehti hai
+      try {
+        const first = people.find(x => x.id === ids[0]), par = first && people.find(x => x.id === first.parent_id);
+        await submitChange('reorder', null, { ids }, t('sumReorder', { name: par ? dn(par) : t('rootName') }));
+        toast(queuedMsg());
+        if (!requireApproval) load();
+      } catch (e) { toast(t('errOrder', { m: e.message })); }
+      return;
+    }
+    ids.forEach((id, i) => { const p = people.find(x => x.id === id); if (p) p.sort_order = i + 1; });
+    render();
+    if (focusId != null) {
+      const el = document.querySelector('[data-sib][data-id="' + focusId + '"] .dh');
+      if (el) el.focus({ preventScroll: true });
+    }
+    const { error } = await sb.rpc('reorder_children', { ids });
+    if (error) { toast(t('errOrder', { m: error.message })); load(); }
+  }
+  function endDrag(e, commit) {
+    if (!drag) return;
+    const d = drag; drag = null; clearInterval(d.timer);
+    d.item.classList.remove('dragging'); document.body.classList.remove('dragging-now'); clearDrop();
+    if (!commit) return;
+    const { idx, others } = dropIndex(d.sibs, d.item, d.axis, e.clientX, e.clientY);
+    const ids = others.map(s => Number(s.dataset.id));
+    ids.splice(idx, 0, Number(d.item.dataset.id));
+    const old = d.sibs.map(s => Number(s.dataset.id));
+    if (ids.join() !== old.join()) applyOrder(ids, Number(d.item.dataset.id));
+  }
+  let pending = null;   // touch par long-press ka intezaar
+  const startDrag = (item, x, y) => {
+    const sibs = sibsOf(item);
+    drag = { item, sibs, axis: axisOf(sibs), x, y, timer: setInterval(autoScroll, 30) };
+    item.classList.add('dragging'); document.body.classList.add('dragging-now');
+    if (navigator.vibrate) navigator.vibrate(15);
+  };
+  const cancelPending = () => { if (pending) { clearTimeout(pending.t); pending = null; } };
+  document.addEventListener('pointerdown', e => {
+    const h = e.target.closest && e.target.closest('.dh');
+    if (!h || (e.button != null && e.button > 0)) return;
+    if (!authed) { if (e.pointerType !== 'touch') e.preventDefault(); needLogin(null); return; }
+    const item = h.closest('[data-sib]'); if (!item) return;
+    if (e.pointerType === 'touch') {            // touch: pehle long-press, warna normal scroll chalta rahe
+      cancelPending();
+      pending = { x: e.clientX, y: e.clientY, t: setTimeout(() => { const p = pending; pending = null; if (p) startDrag(item, p.x, p.y); }, 280) };
+    } else { e.preventDefault(); startDrag(item, e.clientX, e.clientY); }
+  });
+  document.addEventListener('pointermove', e => {
+    if (pending && Math.hypot(e.clientX - pending.x, e.clientY - pending.y) > 10) cancelPending();   // swipe = scroll
+    if (!drag) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(e, false); return; }               // mouse bahar chhoot gaya
+    drag.x = e.clientX; drag.y = e.clientY; showDrop(drag);
+  });
+  document.addEventListener('pointerup', e => { cancelPending(); endDrag(e, true); });
+  document.addEventListener('pointercancel', e => { cancelPending(); endDrag(e, false); });
+  window.addEventListener('blur', () => { cancelPending(); if (drag) endDrag({ clientX: 0, clientY: 0 }, false); });
+  document.addEventListener('touchmove', e => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.dh')) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drag) { endDrag(e, false); return; }
+    const h = e.target.closest && e.target.closest('.dh'); if (!h) return;
+    const dirs = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 };
+    if (!(e.key in dirs)) return;
+    e.preventDefault();
+    if (!authed) { needLogin(null); return; }
+    const item = h.closest('[data-sib]'), sibs = sibsOf(item);
+    const i = sibs.indexOf(item), j = i + dirs[e.key];
+    if (j < 0 || j >= sibs.length) return;
+    const ids = sibs.map(s => Number(s.dataset.id));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    applyOrder(ids, Number(item.dataset.id));
+  });
+
+  /* ================= add / edit / remove ================= */
+  const touched = { hi: false, en: false };
+  function setEditUI(on) {
+    $('sum').textContent = t(on ? 'sumEdit' : 'sumAdd');
+    $('btn').textContent = t(on ? 'btnSave' : 'btnAdd');
+    $('cancelEdit').hidden = !on;
+  }
+  function resetForm() {
+    ['nameHi', 'nameEn', 'spouse', 'phone', 'email', 'address', 'dob', 'death', 'notes', 'photo'].forEach(i => $(i).value = '');
+    $('dead').checked = false; $('deathWrap').hidden = true;
+    $('preview').style.display = 'none';
+    touched.hi = touched.en = false;
+  }
+  function cancelEdit() { editingId = null; setEditUI(false); resetForm(); msg(''); render(); }
+  function mkEdit(p) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ib'; b.textContent = '✎';
+    b.title = t('actEdit', { name: dn(p) }); b.setAttribute('aria-label', b.title);
+    b.onclick = () => openEdit(p);
+    return b;
+  }
+  function openEdit(p) {
+    if (!authed) { needLogin(() => openEdit(p)); return; }
+    editingId = p.id; setEditUI(true); msg('');
+    render();
+    $('nameHi').value = nameHiOf(p); $('nameEn').value = nameEnOf(p);
+    touched.hi = touched.en = true;
+    $('parent').value = p.parent_id ? String(p.parent_id) : '';
+    $('dob').value = p.birth_date || '';
+    $('phone').value = p.phone || ''; $('email').value = p.email || ''; $('address').value = p.address || '';
+    $('dead').checked = !!p.is_deceased; $('deathWrap').hidden = !p.is_deceased; $('death').value = p.death_date || '';
+    $('spouse').value = p.spouse_name || '';
+    $('notes').value = p.notes || '';
+    $('photo').value = '';
+    const ph = safePhoto(p.photo_url), pv = $('preview');
+    if (ph) { pv.src = ph; pv.style.display = 'block'; } else { pv.style.display = 'none'; }
+    $('addPanel').open = true;
+    $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $(lang === 'en' ? 'nameEn' : 'nameHi').focus({ preventScroll: true }), 250);
+  }
+  function openAdd(parentId) {
+    if (!authed) { needLogin(() => openAdd(parentId)); return; }
+    if (editingId != null) cancelEdit();
+    $('addPanel').open = true;
+    $('parent').value = parentId == null ? '' : String(parentId);
+    $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $(lang === 'en' ? 'nameEn' : 'nameHi').focus({ preventScroll: true }), 250);
+  }
+  async function removePerson(p) {
+    if (!authed) { needLogin(() => removePerson(p)); return; }
+    const n = people.filter(x => x.parent_id === p.id).length;
+    const name = dn(p);
+    if (!confirm(t('confirmRm', { name }) + (n ? t('confirmRmKids', { n }) : ''))) return;
+    if (role !== 'master') {
+      try { await submitChange('delete', p.id, {}, name); toast(queuedMsg()); if (!requireApproval) load(); }
+      catch (e) { toast(t('errRemove', { m: e.message })); }
+      return;
+    }
+    const { error } = await sb.from('people').delete().eq('id', p.id);
+    if (error) { toast(t('errRemove', { m: error.message })); return; }
+    toast(t('toastRemoved', { name }));
+    load();
+  }
+
+  // photo ko browser me chhota karke (max 400px) JPEG banate hain
+  function shrink(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, 400 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => b ? resolve(b) : reject(new Error(t('errPhotoProc'))), 'image/jpeg', 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(t('errPhotoOpen'))); };
+      img.src = url;
+    });
+  }
+
+  $('photo').addEventListener('change', () => {
+    const f = $('photo').files[0], pv = $('preview');
+    if (!f) { pv.style.display = 'none'; return; }
+    pv.src = URL.createObjectURL(f); pv.style.display = 'block';
+  });
+  // ek bhasha me likho, doosri apne aap suggest ho (jab tak user ne usse khud na badla ho)
+  $('nameHi').addEventListener('input', () => { touched.hi = true; if (!touched.en) $('nameEn').value = translit($('nameHi').value, 'lat'); });
+  $('nameEn').addEventListener('input', () => { touched.en = true; if (!touched.hi) $('nameHi').value = translit($('nameEn').value, 'dev'); });
+
+  document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => {
+    view = tb.dataset.view; chartScrollLeft = null;
+    try { localStorage.setItem('view', view); } catch (e) {}
+    render();
+  }));
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    applyStatic(); render();
+  }));
+  $('dead').addEventListener('change', () => { $('deathWrap').hidden = !$('dead').checked; if (!$('dead').checked) $('death').value = ''; });
+  $('search').addEventListener('input', render);
+  $('cancelEdit').onclick = cancelEdit;
+  $('expAll').onclick = () => { collapsed.clear(); render(); };
+  $('colAll').onclick = () => { new Set(people.map(p => p.parent_id).filter(Boolean)).forEach(id => collapsed.add(id)); render(); };
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!authed) { needLogin(null); return; }
+    const hi = $('nameHi').value.trim(), en = $('nameEn').value.trim();
+    if (!hi && !en) { msg(t('errNeedName'), 'err'); return; }
+    const ph = $('phone').value.trim();
+    if (ph && !/^[0-9+() -]{6,20}$/.test(ph)) { msg(t('errPhone'), 'err'); return; }
+    const em = $('email').value.trim();
+    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg(t('errEmail'), 'err'); return; }
+    $('btn').disabled = true; msg(t('saving'));
+    try {
+      let photo_url = null;
+      const f = $('photo').files[0];
+      if (f) {
+        if (f.size > 20 * 1024 * 1024) throw new Error(t('errPhotoBig'));
+        const blob = await shrink(f);
+        const path = crypto.randomUUID() + '.jpg';
+        const up = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
+        if (up.error) throw new Error(t('errPhotoUp', { m: up.error.message }));
+        photo_url = sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+      }
+      const parentId = $('parent').value ? Number($('parent').value) : null;
+      const payload = {
+        name: hi || en, name_hi: hi || null, name_en: en || null,
+        parent_id: parentId,
+        spouse_name: $('spouse').value.trim() || null,
+        birth_date: $('dob').value || null,
+        phone: $('phone').value.trim() || null,
+        email: $('email').value.trim() || null,
+        address: $('address').value.trim() || null,
+        is_deceased: $('dead').checked,
+        death_date: $('dead').checked ? ($('death').value || null) : null,
+        notes: $('notes').value.trim() || null
+      };
+      const shown = lang === 'en' ? (en || hi) : (hi || en);
+      let error;
+      const queued = role !== 'master';
+      if (editingId != null) {
+        if (photo_url) payload.photo_url = photo_url;
+        if (queued) await submitChange('update', editingId, payload, shown);
+        else ({ error } = await sb.from('people').update(payload).eq('id', editingId));
+      } else {
+        payload.photo_url = photo_url;
+        if (queued) await submitChange('insert', null, payload, shown);
+        else ({ error } = await sb.from('people').insert(payload));
+      }
+      if (error) throw new Error(error.message);
+      msg('');
+      toast(queued ? queuedMsg() : t(editingId != null ? 'toastSaved' : 'toastAdded', { name: shown }));
+      if (editingId != null) { editingId = null; setEditUI(false); }
+      resetForm();
+      if (parentId) collapsed.delete(parentId);
+      await load();
+      $(lang === 'en' ? 'nameEn' : 'nameHi').focus({ preventScroll: true });
+    } catch (err) {
+      msg(t('errGeneric', { m: err.message }), 'err');
+    } finally {
+      $('btn').disabled = false;
+    }
+  });
+
+  // live updates jab koi aur kuch badle (reorder me kai events aate hain, isliye debounce)
+  sb.channel('settings-changes')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, () => loadSetting())
+    .subscribe();
+  sb.channel('pending-changes')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'pending_changes' }, () => { if (role === 'master') loadPending(); })
+    .subscribe();
+  sb.channel('people-changes')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'people' }, () => {
+      clearTimeout(window.__reloadT);
+      window.__reloadT = setTimeout(() => { if (!drag) load(); }, 300);
+    })
+    .subscribe();
+
+  applyStatic();
+  $('state').textContent = t('loading');
+  load(); loadSetting();
+})();
+</script>
+</body>
+</html>
