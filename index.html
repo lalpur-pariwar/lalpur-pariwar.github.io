@@ -587,6 +587,7 @@
       if (!hi || !en) return;
       const a = hi.split(/\s+/), b = en.split(/\s+/);
       if (a.length !== b.length) return;
+      if (a.some(w => /^[ऀ-ःऺ-़ा-्ॢॣ]/.test(w))) return;   // galat (maatra se shuru) Hindi ko mat seekho
       a.forEach((w, i) => { wmEn2Hi.set(b[i].toLowerCase(), w); if (!wmHi2En.has(w)) wmHi2En.set(w, b[i]); });
     });
   }
