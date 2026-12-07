@@ -178,7 +178,18 @@
   .chartin > ul.c { position:relative; z-index:1; }
   .gband { position:absolute; left:0; right:0; z-index:0; background:rgba(60,40,10,.05); border-top:1px dashed rgba(60,40,10,.14); border-bottom:1px dashed rgba(60,40,10,.14); pointer-events:none; }
   .gband.alt { background:rgba(60,40,10,.1); }
-  .gband span { position:absolute; left:8px; top:3px; font-size:.72rem; font-weight:700; color:rgba(60,40,10,.6); }
+  .gs { margin-left:5px; font-weight:800; font-size:1.05em; }
+  .gs.m { color:#1565c0; }
+  .gs.f { color:#d81b79; }
+  /* peedhi ka label alag chaudi patti (gutter) me hai: cards uske baad shuru hote hain, isliye overlap nahi hota; scroll karne par bhi baayein chipka rehta hai */
+  .gutter { position:sticky; left:0; flex:0 0 74px; width:74px; z-index:3; align-self:stretch; pointer-events:none; }
+  .glbl { position:absolute; left:4px; width:66px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:.72rem; font-weight:800; line-height:1.2; color:#5a4720; background:rgba(255,250,235,.92); border:1px solid rgba(60,40,10,.25); border-radius:8px; padding:3px 2px; box-sizing:border-box; }
+  .glbl b { font-size:1.15rem; }
+  .gentools { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin:4px 0 8px; }
+  .gentools button, .gentools select { min-height:38px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .gentools button:disabled { opacity:.45; cursor:default; }
+  .gentools .gfull { background:#e8f5e9; border-color:#2e7d32; }
+  .gentools .gnow { font-size:.85rem; color:var(--muted); }
   .cn .av { margin:0 auto 4px; }
   .cn .nm { font-size:.95rem; }
   .cn .acts { justify-content:center; margin-top:6px; }
@@ -313,6 +324,9 @@
       <label class="full"><span data-i18n="lblAddress"></span>
         <textarea id="address" rows="2" maxlength="300"></textarea>
       </label>
+      <label><span data-i18n="lblGender"></span>
+        <select id="gender"><option value="" data-i18n="gNone"></option><option value="M" data-i18n="gM"></option><option value="F" data-i18n="gF"></option></select>
+      </label>
       <label><span data-i18n="lblSpouse"></span>
         <input id="spouse" maxlength="100" autocomplete="off">
       </label>
@@ -395,6 +409,7 @@
       lblEmail:'✉️ Email (optional, visible to everyone)', lblAddress:'🏠 Address (optional, visible to everyone)', errEmail:'Enter a valid email address.',
       lblPhone:'📞 Mobile number (optional, visible to everyone)', errPhone:'Enter a valid mobile number (digits, + - ( ) only, 6–20 chars).',
       lblDead:'🕊️ Deceased (passed away)', lblDeath:'Date of death (optional)', deceased:'Deceased',
+      lblGender:'Gender', gNone:'— not set —', gM:'♂ Male', gF:'♀ Female', f_gender:'Gender',
       lblDob:'Date of birth', lblSpouse:'Spouse (optional)', lblPhoto:'Photo (optional, max 2MB)', lblNotes:'Notes (optional)',
       btnAdd:'Add', btnSave:'Save changes', btnCancel:'Cancel',
       tabsAria:'Choose view', tabList:'📋 List', tabChart:'🌳 Tree chart', tabCards:'🗂 Cards',
@@ -411,7 +426,7 @@
       errGeneric:'Error: {m}', errLoad:'Load error: {m}', errRemove:'Remove error: {m}', errOrder:'Could not save the order: {m}',
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
-      lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
+      lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.'
     },
     hi: {
@@ -449,6 +464,7 @@
       lblEmail:'✉️ ईमेल (वैकल्पिक, सबको दिखेगा)', lblAddress:'🏠 पता (वैकल्पिक, सबको दिखेगा)', errEmail:'सही ईमेल पता डालें।',
       lblPhone:'📞 मोबाइल नंबर (वैकल्पिक, सबको दिखेगा)', errPhone:'सही मोबाइल नंबर डालें (सिर्फ़ अंक, + - ( ), 6–20 अक्षर)।',
       lblDead:'🕊️ मृत (स्वर्गवासी)', lblDeath:'मृत्यु तिथि (वैकल्पिक)', deceased:'मृत',
+      lblGender:'लिंग', gNone:'— चुना नहीं —', gM:'♂ पुरुष', gF:'♀ महिला', f_gender:'लिंग',
       lblDob:'जन्म तिथि', lblSpouse:'जीवनसाथी (वैकल्पिक)', lblPhoto:'फ़ोटो (वैकल्पिक, अधिकतम 2MB)', lblNotes:'टिप्पणी (वैकल्पिक)',
       btnAdd:'जोड़ें', btnSave:'बदलाव सहेजें', btnCancel:'रद्द करें',
       tabsAria:'दृश्य चुनें', tabList:'📋 सूची', tabChart:'🌳 वृक्ष', tabCards:'🗂 कार्ड',
@@ -465,7 +481,7 @@
       errGeneric:'त्रुटि: {m}', errLoad:'लोड में त्रुटि: {m}', errRemove:'हटाने में त्रुटि: {m}', errOrder:'क्रम सहेजा नहीं जा सका: {m}',
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
-      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
+      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।'
     }
   };
@@ -741,10 +757,11 @@
     pending_list = data; updateBell();
     if ($('approvals').open) renderApprovals();
   }
-  const FLD = ['name_hi', 'name_en', 'parent_id', 'birth_date', 'is_deceased', 'death_date', 'phone', 'email', 'address', 'spouse_name', 'notes'];
+  const FLD = ['name_hi', 'name_en', 'parent_id', 'birth_date', 'is_deceased', 'death_date', 'phone', 'email', 'address', 'spouse_name', 'gender', 'notes'];
   function fieldVal(k, v) {
     if (k === 'parent_id') { const pp = people.find(x => x.id === v); return pp ? dn(pp) : '—'; }
     if (k === 'is_deceased') return v ? t('yes') : t('no');
+    if (k === 'gender') return v === 'M' ? '♂' : v === 'F' ? '♀' : '—';
     return (v === null || v === undefined || v === '') ? '—' : String(v);
   }
   function renderApprovals() {
@@ -761,7 +778,7 @@
       const body = document.createElement('div'); body.className = 'apb';
       const line = txt => { const d = document.createElement('div'); d.textContent = txt; body.appendChild(d); };
       if (c.action === 'update') {
-        const cur = p ? { name_hi: nameHiOf(p), name_en: nameEnOf(p), parent_id: p.parent_id, birth_date: p.birth_date, is_deceased: !!p.is_deceased, death_date: p.death_date, phone: p.phone, email: p.email, address: p.address, spouse_name: p.spouse_name, notes: p.notes } : {};
+        const cur = p ? { name_hi: nameHiOf(p), name_en: nameEnOf(p), parent_id: p.parent_id, birth_date: p.birth_date, is_deceased: !!p.is_deceased, death_date: p.death_date, phone: p.phone, email: p.email, address: p.address, spouse_name: p.spouse_name, gender: p.gender, notes: p.notes } : {};
         let any = false;
         FLD.forEach(k => { const a = cur[k] ?? null, b = pl[k] ?? null; if ((a || null) !== (b || null) && !(k === 'is_deceased' && !!a === !!b)) { any = true; line(t('f_' + k) + ': ' + fieldVal(k, a) + ' → ' + fieldVal(k, b)); } });
         if (pl.photo_url) { any = true; line(t('f_photo')); }
@@ -800,7 +817,7 @@
   const fmtDate = d => { const [y, m, day] = d.split('-'); return day + '/' + m + '/' + y; };
   const safePhoto = u => (u && u.startsWith(PHOTO_PREFIX)) ? u : null;
 
-  const PUBLIC_COLS = 'id,name,parent_id,spouse_name,photo_url,sort_order,name_hi,name_en,is_deceased,created_at';
+  const PUBLIC_COLS = 'id,name,parent_id,spouse_name,photo_url,sort_order,name_hi,name_en,is_deceased,gender,created_at';
   let loadSeq = 0, lastAuthed = null;
   async function load() {
     // bina login: sirf naam, spouse, deceased, photo (baaki columns DB me anon ke liye band hain)
@@ -930,8 +947,13 @@
       acts.append(mkEdit(p), add, rm);
       return acts;
     };
+    const addGs = (el, p) => {   // naam ke saamne ♂ / ♀
+      if (p.gender !== 'M' && p.gender !== 'F') return;
+      const s = document.createElement('span'); s.className = 'gs ' + (p.gender === 'M' ? 'm' : 'f'); s.textContent = p.gender === 'M' ? '♂' : '♀';
+      s.title = t(p.gender === 'M' ? 'gM' : 'gF'); s.setAttribute('aria-label', s.title); el.appendChild(s);
+    };
     const nameWithBadge = (p, n) => {
-      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p);
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p);
       if (n) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = (n === 1 && I18N[lang].kid1) ? t('kid1') : t('kids', { n }); nm.appendChild(b); }
       return nm;
     };
@@ -954,6 +976,31 @@
       if (c) { el.style.setProperty('--bc', c); el.classList.add('lin'); }
       return c;
     };
+    // ---------- peedhi (generation) controls: dropdown, ek peedhi upar/neeche, poora tree ----------
+    const N = depthOf.size ? Math.max(...depthOf.values()) + 1 : 1;
+    if (N > 1 && view !== 'cards') {
+      let shown = 1; const sn = new Set();
+      const scan = (list, d) => list.forEach(p => {
+        if (sn.has(p.id) || (visible && !visible.has(p.id))) return; sn.add(p.id);
+        shown = Math.max(shown, d + 1);
+        if (q || !collapsed.has(p.id)) scan(kids.get(p.id) || [], d + 1);
+      });
+      scan(rootsL, 0);
+      const setLimit = k => {   // k peedhiyan dikhao, usse neeche wali band
+        collapsed.clear();
+        if (k < N) people.forEach(p => { if ((depthOf.get(p.id) || 0) + 1 >= k && (kids.get(p.id) || []).length) collapsed.add(p.id); });
+        render();
+      };
+      const gt = document.createElement('div'); gt.className = 'gentools';
+      const sel = document.createElement('select'); sel.setAttribute('aria-label', t('genPick'));
+      for (let k = 1; k <= N; k++) { const o = document.createElement('option'); o.value = String(k); o.textContent = t('genUpTo', { n: k }); if (k === shown) o.selected = true; sel.appendChild(o); }
+      sel.onchange = () => setLimit(Number(sel.value));
+      const up = document.createElement('button'); up.type = 'button'; up.textContent = t('genUp'); up.disabled = shown <= 1; up.onclick = () => setLimit(shown - 1);
+      const dn2 = document.createElement('button'); dn2.type = 'button'; dn2.textContent = t('genDown'); dn2.disabled = shown >= N; dn2.onclick = () => setLimit(shown + 1);
+      const full = document.createElement('button'); full.type = 'button'; full.className = 'gfull'; full.textContent = t('genFull'); full.onclick = () => setLimit(N);
+      const now = document.createElement('span'); now.className = 'gnow'; now.textContent = t('genNow', { k: shown, N });
+      gt.append(sel, up, dn2, full, now); wrap.appendChild(gt);
+    }
     if (brHeads.length > 1) {
       const lg = document.createElement('div'); lg.className = 'lin-legend';
       const lt = document.createElement('span'); lt.textContent = t('linTitle'); lg.appendChild(lt);
@@ -1016,7 +1063,7 @@
         { const lc = tagLin(box, p); if (lc) li.style.setProperty('--lc', lc); }
         if (!q && list.length > 1) box.appendChild(mkHandle(p));
         box.appendChild(mkAv(p));
-        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); box.appendChild(nm);
+        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p); box.appendChild(nm);
         const m = mkMeta(p); if (m) box.appendChild(m);
         box.appendChild(mkActs(p));
         if (children.length) {
@@ -1086,6 +1133,7 @@
     } else if (view === 'chart') {
       const sc = document.createElement('div'); sc.className = 'chartscroll';
       const inn = document.createElement('div'); inn.className = 'chartin';
+      const gutEl = document.createElement('div'); gutEl.className = 'gutter'; inn.appendChild(gutEl);
       inn.appendChild(buildChart(kids.get(0) || [], new Set()));
       sc.appendChild(inn);
       const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = t('hintChart');
@@ -1110,6 +1158,7 @@
   // chart me har peedhi (generation) ki halki dark patti + "पीढ़ी N" label; stack (leaf) wale bachhe bhi apni peedhi ke hisse me gine jaate hain
   function drawBands(inn) {
     inn.querySelectorAll('.gband').forEach(e => e.remove());
+    const gut = inn.querySelector('.gutter'); if (gut) gut.textContent = '';
     const z = parseFloat(inn.style.zoom) || 1, ir = inn.getBoundingClientRect(), byD = new Map();
     inn.querySelectorAll('.cn').forEach(c => {
       const li = c.parentElement, firstRow = !li.previousElementSibling || !li.parentElement.classList.contains('stack');
@@ -1121,8 +1170,13 @@
       const o = byD.get(d), el = document.createElement('div');
       el.className = 'gband' + (d % 2 ? ' alt' : '');
       el.style.top = ((o.t - ir.top) / z - 14) + 'px'; el.style.height = ((o.b - o.t) / z + 28) + 'px';
-      const sp = document.createElement('span'); sp.textContent = t('genLbl', { n: d + 1 }); el.appendChild(sp);
       inn.insertBefore(el, inn.firstChild);
+      if (gut) {   // label gutter me, band ki jagah par (cards ke upar nahi)
+        const lb = document.createElement('div'); lb.className = 'glbl'; lb.title = t('genLbl', { n: d + 1 });
+        lb.style.top = el.style.top; lb.style.height = el.style.height;
+        const w = document.createElement('span'); w.textContent = t('genWord'); const nn = document.createElement('b'); nn.textContent = String(d + 1);
+        lb.append(w, nn); gut.appendChild(lb);
+      }
     });
   }
   let bandT = 0;
@@ -1264,7 +1318,7 @@
     $('cancelEdit').hidden = !on;
   }
   function resetForm() {
-    ['nameHi', 'nameEn', 'spouse', 'phone', 'email', 'address', 'dob', 'death', 'notes', 'photo'].forEach(i => $(i).value = '');
+    ['nameHi', 'nameEn', 'gender', 'spouse', 'phone', 'email', 'address', 'dob', 'death', 'notes', 'photo'].forEach(i => $(i).value = '');
     $('dead').checked = false; $('deathWrap').hidden = true;
     $('preview').style.display = 'none';
     touched.hi = touched.en = false;
@@ -1287,7 +1341,7 @@
     $('dob').value = p.birth_date || '';
     $('phone').value = p.phone || ''; $('email').value = p.email || ''; $('address').value = p.address || '';
     $('dead').checked = !!p.is_deceased; $('deathWrap').hidden = !p.is_deceased; $('death').value = p.death_date || '';
-    $('spouse').value = p.spouse_name || '';
+    $('spouse').value = p.spouse_name || ''; $('gender').value = p.gender || '';
     $('notes').value = p.notes || '';
     $('photo').value = '';
     const ph = safePhoto(p.photo_url), pv = $('preview');
@@ -1415,6 +1469,7 @@
         name: hi || en, name_hi: hi || null, name_en: en || null,
         parent_id: parentId,
         spouse_name: $('spouse').value.trim() || null,
+        gender: $('gender').value || null,
         birth_date: $('dob').value || null,
         phone: $('phone').value.trim() || null,
         email: $('email').value.trim() || null,

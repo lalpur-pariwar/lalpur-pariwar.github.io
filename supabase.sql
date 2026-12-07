@@ -309,3 +309,10 @@ create or replace function public.bump_ping() returns trigger language plpgsql s
 create trigger people_ping after insert or update or delete on public.people for each statement execute function public.bump_ping();
 alter publication supabase_realtime add table public.data_ping;
 alter publication supabase_realtime drop table public.people;
+
+-- ===== v16: gender (M/F) =====
+-- people.gender 'M'|'F' (anon ko select, authenticated ko update); _apply_change me insert/update me gender (update me sirf jab payload me 'gender' key ho).
+alter table public.people add column if not exists gender text check (gender is null or gender in ('M','F'));
+grant select (gender) on public.people to anon;
+grant update (gender) on public.people to authenticated;
+-- (_apply_change ko regexp_replace se patch kiya gaya: insert column list + values + update set me gender)
