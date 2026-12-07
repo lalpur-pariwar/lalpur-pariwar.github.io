@@ -150,17 +150,35 @@
   ul.c { padding-top:0; }
   ul.c li { text-align:center; position:relative; padding:20px 6px 0; list-style:none; }
   ul.c > li { padding-top:0; }
-  ul.c li::before, ul.c li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:20px; border-top:2px solid var(--line); }
-  ul.c li::after { right:auto; left:50%; border-left:2px solid var(--line); }
+  ul.c li::before, ul.c li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:20px; border-top:2px solid var(--lc, #c9b98f); }
+  ul.c li::after { right:auto; left:50%; border-left:2px solid var(--lc, #c9b98f); }
   ul.c li:only-child::before, ul.c li:only-child::after { display:none; }
   ul.c li:only-child { padding-top:20px; }
   ul.c > li:only-child { padding-top:0; }
   ul.c li:first-child::before, ul.c li:last-child::after { border:0; }
-  ul.c li:last-child::before { border-right:2px solid var(--line); border-radius:0 6px 0 0; }
+  ul.c li:last-child::before { border-right:2px solid var(--lc, #c9b98f); border-radius:0 6px 0 0; }
   ul.c li:first-child::after { border-radius:6px 0 0 0; }
-  ul.c ul::before { content:""; position:absolute; top:0; left:50%; border-left:2px solid var(--line); height:20px; }
+  ul.c ul::before { content:""; position:absolute; top:0; left:50%; border-left:2px solid var(--lc, #c9b98f); height:20px; }
   .cn { display:inline-block; background:var(--card); border:2px solid var(--line); border-radius:12px; padding:8px 10px; min-width:120px; max-width:180px; box-shadow:0 1px 3px #0002; }
   .cn.hit { background:var(--hit); border-color:#e0a100; }
+  /* lineage: har shakha (branch) ka apna rang, aur har peedhi ki halki dark patti */
+  .lin-legend { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin:6px 0 10px; font-size:.85rem; color:var(--muted); }
+  .lin-chip { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; border:2px solid var(--bc); background:color-mix(in srgb, var(--bc) 12%, #fff); color:var(--ink); cursor:pointer; font:inherit; font-weight:600; min-height:34px; }
+  .lin-chip::before { content:""; width:11px; height:11px; border-radius:50%; background:var(--bc); }
+  .lin-chip[aria-pressed="true"] { background:var(--bc); color:#fff; }
+  .lin-chip[aria-pressed="true"]::before { background:#fff; }
+  .dim { opacity:.2; transition:opacity .2s; }
+  .cn.lin { border-color:var(--bc); border-top-width:6px; background:color-mix(in srgb, var(--bc) 9%, var(--card)); }
+  .cn.lin.hit { background:var(--hit); border-color:#e0a100; }
+  .row.lin { border-left:6px solid var(--bc); }
+  .row.gd { background:rgba(60,40,10,.045); }
+  .row.gd.hit { background:var(--hit); }
+  .card.lin { border-top:6px solid var(--bc); }
+  .chartin { position:relative; }
+  .chartin > ul.c { position:relative; z-index:1; }
+  .gband { position:absolute; left:0; right:0; z-index:0; background:rgba(60,40,10,.05); border-top:1px dashed rgba(60,40,10,.14); border-bottom:1px dashed rgba(60,40,10,.14); pointer-events:none; }
+  .gband.alt { background:rgba(60,40,10,.1); }
+  .gband span { position:absolute; left:8px; top:3px; font-size:.72rem; font-weight:700; color:rgba(60,40,10,.6); }
   .cn .av { margin:0 auto 4px; }
   .cn .nm { font-size:.95rem; }
   .cn .acts { justify-content:center; margin-top:6px; }
@@ -168,7 +186,7 @@
   .cn .tg { width:auto; height:28px; padding:0 8px; }
   ul.c ul.stack { flex-direction:column; align-items:center; }
   ul.c ul.stack li { padding:10px 0 0; }
-  ul.c ul.stack li::before { display:block; content:""; position:absolute; top:0; left:50%; right:auto; width:0; height:10px; border:0; border-left:2px solid var(--line); border-radius:0; }
+  ul.c ul.stack li::before { display:block; content:""; position:absolute; top:0; left:50%; right:auto; width:0; height:10px; border:0; border-left:2px solid var(--lc, #c9b98f); border-radius:0; }
   ul.c ul.stack li::after { display:none; }
 
   /* cards view */
@@ -393,7 +411,7 @@
       errGeneric:'Error: {m}', errLoad:'Load error: {m}', errRemove:'Remove error: {m}', errOrder:'Could not save the order: {m}',
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
-      lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
+      lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.'
     },
     hi: {
@@ -447,7 +465,7 @@
       errGeneric:'त्रुटि: {m}', errLoad:'लोड में त्रुटि: {m}', errRemove:'हटाने में त्रुटि: {m}', errOrder:'क्रम सहेजा नहीं जा सका: {m}',
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
-      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
+      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।'
     }
   };
@@ -591,6 +609,7 @@
   const collapsed = new Set();
   let view = 'list';
   let chartScrollLeft = null;
+  let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
   let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
   let drag = null;
@@ -918,6 +937,38 @@
     };
     const tagSib = (el, p) => { el.dataset.sib = '1'; el.dataset.id = p.id; el.dataset.parent = p.parent_id || 0; };
 
+    // ---------- lineage: shakha (branch) ka rang + peedhi (generation) ----------
+    // jahan tree pehli baar kai shakhaon me batta hai (jaise Girja Prasad ke bete), wahi shakha-sir hain; unke sab descendants ko wahi rang
+    const BR_COL = ['#1e88e5', '#e53935', '#2e9e4a', '#f08a00', '#8e24aa', '#00897b', '#d81b60', '#6d4c41', '#3949ab', '#7cb342', '#00acc1', '#c0a000'];
+    const depthOf = new Map(), branchOf = new Map();
+    const rootsL = kids.get(0) || [];
+    let brHeads = rootsL;
+    { let lvl = rootsL; while (lvl.length === 1) { const ch = kids.get(lvl[0].id) || []; if (!ch.length) break; lvl = ch; } if (lvl.length > 1) brHeads = lvl; }
+    const bIdx = new Map(brHeads.map((p, i) => [p.id, i]));
+    const walkL = (list, d, b) => list.forEach(p => { if (depthOf.has(p.id)) return; depthOf.set(p.id, d); const nb = bIdx.has(p.id) ? bIdx.get(p.id) : b; branchOf.set(p.id, nb); walkL(kids.get(p.id) || [], d + 1, nb); });
+    walkL(rootsL, 0, -1);
+    const brCol = b => (b == null || b < 0) ? null : BR_COL[b % BR_COL.length];
+    const tagLin = (el, p) => {   // element par rang (--bc), shakha (data-b) aur peedhi (data-d) lagao
+      const b = branchOf.has(p.id) ? branchOf.get(p.id) : -1, c = brCol(b);
+      el.dataset.b = String(b); el.dataset.d = String(depthOf.get(p.id) || 0);
+      if (c) { el.style.setProperty('--bc', c); el.classList.add('lin'); }
+      return c;
+    };
+    if (brHeads.length > 1) {
+      const lg = document.createElement('div'); lg.className = 'lin-legend';
+      const lt = document.createElement('span'); lt.textContent = t('linTitle'); lg.appendChild(lt);
+      brHeads.forEach((p, i) => {
+        if (visible && !visible.has(p.id)) return;
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'lin-chip';
+        chip.style.setProperty('--bc', brCol(i)); chip.textContent = t('linBranch', { name: dn(p) });
+        chip.setAttribute('aria-pressed', String(hiBranch === i));
+        chip.onclick = () => { hiBranch = (hiBranch === i) ? null : i; render(); };
+        lg.appendChild(chip);
+      });
+      wrap.appendChild(lg);
+    }
+    const applyHi = () => wrap.querySelectorAll('[data-b]').forEach(el => el.classList.toggle('dim', hiBranch != null && el.dataset.b !== '-1' && el.dataset.b !== String(hiBranch)));
+
     // ---------- List view ----------
     const build = (list, seen) => {
       const ul = document.createElement('ul'); ul.className = 't';
@@ -928,6 +979,7 @@
         const isOpen = q ? true : !collapsed.has(p.id);
         const li = document.createElement('li'); tagSib(li, p);
         const row = document.createElement('div'); row.className = 'row' + (matches.has(p.id) ? ' hit' : '');
+        tagLin(row, p); if ((depthOf.get(p.id) || 0) % 2) row.classList.add('gd');
         if (!q && list.length > 1) row.appendChild(mkHandle(p));
         const tg = document.createElement('button');
         tg.type = 'button'; tg.className = 'tg' + (children.length ? '' : ' leaf'); tg.textContent = isOpen ? '▾' : '▸';
@@ -961,6 +1013,7 @@
         const isOpen = q ? true : !collapsed.has(p.id);
         const li = document.createElement('li'); tagSib(li, p);
         const box = document.createElement('div'); box.className = 'cn' + (matches.has(p.id) ? ' hit' : '');
+        { const lc = tagLin(box, p); if (lc) li.style.setProperty('--lc', lc); }
         if (!q && list.length > 1) box.appendChild(mkHandle(p));
         box.appendChild(mkAv(p));
         const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); box.appendChild(nm);
@@ -998,6 +1051,7 @@
         .sort((a, b) => (dfs.get(a.id) ?? 1e9) - (dfs.get(b.id) ?? 1e9));
       heads.forEach(p => {
         const card = document.createElement('section'); card.className = 'card' + (matches.has(p.id) ? ' hit' : '');
+        tagLin(card, p);
         const head = document.createElement('div'); head.className = 'head';
         head.appendChild(mkAv(p));
         const info = document.createElement('div'); info.className = 'info';
@@ -1008,7 +1062,7 @@
         const ch = kids.get(p.id) || [];
         if (!ch.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t('cardsEmpty'); card.appendChild(e); }
         ch.forEach(c => {
-          const k = document.createElement('div'); k.className = 'kid' + (matches.has(c.id) ? ' hit' : ''); tagSib(k, c);
+          const k = document.createElement('div'); k.className = 'kid' + (matches.has(c.id) ? ' hit' : ''); tagSib(k, c); tagLin(k, c);
           if (!q && ch.length > 1) k.appendChild(mkHandle(c));
           k.appendChild(mkAv(c));
           const ci = document.createElement('div'); ci.className = 'info';
@@ -1041,15 +1095,38 @@
         if (chartFit) { const z = (sc.clientWidth - 8) / inn.scrollWidth; if (z < 1) inn.style.zoom = String(Math.max(z, 0.12)); }
         fit.setAttribute('aria-pressed', String(chartFit));
       };
-      fit.onclick = () => { chartFit = !chartFit; try { localStorage.setItem('chartFit', chartFit ? '1' : '0'); } catch (e) {} chartScrollLeft = null; applyFit(); sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2); };
+      fit.onclick = () => { chartFit = !chartFit; try { localStorage.setItem('chartFit', chartFit ? '1' : '0'); } catch (e) {} chartScrollLeft = null; applyFit(); drawBands(inn); sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2); };
       wrap.append(hint, fit, sc);
       applyFit();
+      drawBands(inn);
       sc.scrollLeft = (chartScrollLeft == null) ? Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2) : chartScrollLeft;
       sc.addEventListener('scroll', () => { chartScrollLeft = sc.scrollLeft; }, { passive: true });
     } else {
       wrap.appendChild(buildCards());
     }
+    applyHi();
   }
+
+  // chart me har peedhi (generation) ki halki dark patti + "पीढ़ी N" label; stack (leaf) wale bachhe bhi apni peedhi ke hisse me gine jaate hain
+  function drawBands(inn) {
+    inn.querySelectorAll('.gband').forEach(e => e.remove());
+    const z = parseFloat(inn.style.zoom) || 1, ir = inn.getBoundingClientRect(), byD = new Map();
+    inn.querySelectorAll('.cn').forEach(c => {
+      const li = c.parentElement, firstRow = !li.previousElementSibling || !li.parentElement.classList.contains('stack');
+      if (!firstRow) return;
+      const r = c.getBoundingClientRect(), d = Number(c.dataset.d || 0), o = byD.get(d) || { t: 1e9, b: -1e9 };
+      o.t = Math.min(o.t, r.top); o.b = Math.max(o.b, r.bottom); byD.set(d, o);
+    });
+    [...byD.keys()].sort((a, b) => b - a).forEach(d => {   // gehre peedhi pehle, taaki upar wale bands uske upar na aayein
+      const o = byD.get(d), el = document.createElement('div');
+      el.className = 'gband' + (d % 2 ? ' alt' : '');
+      el.style.top = ((o.t - ir.top) / z - 14) + 'px'; el.style.height = ((o.b - o.t) / z + 28) + 'px';
+      const sp = document.createElement('span'); sp.textContent = t('genLbl', { n: d + 1 }); el.appendChild(sp);
+      inn.insertBefore(el, inn.firstChild);
+    });
+  }
+  let bandT = 0;
+  window.addEventListener('resize', () => { clearTimeout(bandT); bandT = setTimeout(() => { const i = document.querySelector('.chartin'); if (i) drawBands(i); }, 250); });
 
   /* ================= drag & drop (mouse + touch) aur keyboard se order ================= */
   function mkHandle(p) {
