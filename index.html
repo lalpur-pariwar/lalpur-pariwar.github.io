@@ -18,7 +18,7 @@
   h1 { margin:0 0 4px; font-size:clamp(1.4rem,4vw,2rem); }
   header p { margin:0; color:var(--muted); font-size:.95rem; }
   main { max-width:860px; margin:0 auto; padding:0 12px 160px; }   /* neeche jagah: Netlify badge aakhri row na dhake */
-  main.wide { max-width:1200px; }
+  main.wide { max-width:none; }   /* chart view: poori screen chaudai, taaki zoom-out par pura tree dikhe */
 
   #bday { position:relative; margin:8px auto 0; max-width:900px; width:calc(100% - 24px); box-sizing:border-box; padding:12px 44px 12px 14px; border-radius:14px; background:linear-gradient(90deg,#ffe29a,#ffc3d8); color:#4a2300; border:2px solid #f2a65a; text-align:center; animation:bpulse 1.6s ease-in-out infinite; }
   #bday[hidden] { display:none; }
@@ -90,6 +90,10 @@
   details.add { background:var(--card); border-radius:14px; box-shadow:0 1px 4px #0002; margin:8px 0 12px; }
   details.add > summary { list-style:none; cursor:pointer; padding:14px 16px; font-weight:700; display:flex; align-items:center; gap:8px; min-height:48px; }
   details.add > summary::-webkit-details-marker { display:none; }
+  .treebtn { margin-left:auto; min-height:40px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-weight:700; cursor:pointer; white-space:nowrap; }
+  body.tree-min .legend, body.tree-min .tabs, body.tree-min #tools, body.tree-min #treeWrap { display:none; }
+  .fitbtn { min-height:36px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-weight:700; cursor:pointer; margin:0 0 8px; }
+  .fitbtn[aria-pressed="true"] { background:var(--hit); border-color:#e0a100; }
   details.add[open] > summary { border-bottom:1px solid var(--line); }
   form#f { padding:14px 16px 16px; display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
   label { display:flex; flex-direction:column; font-size:.85rem; color:var(--muted); gap:5px; font-weight:600; }
@@ -255,7 +259,7 @@
 </dialog>
 <main>
   <details class="add" id="addPanel">
-    <summary id="sum"></summary>
+    <summary><span id="sum"></span><button type="button" id="treeToggle" class="treebtn"></button></summary>
     <form id="f">
       <label><span data-i18n="lblNameEn"></span>
         <input id="nameEn" maxlength="100" autocomplete="off" data-i18n-ph="phNameEn" lang="en">
@@ -381,7 +385,7 @@
       errGeneric:'Error: {m}', errLoad:'Load error: {m}', errRemove:'Remove error: {m}', errOrder:'Could not save the order: {m}',
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
-      lbClose:'Close', hintChart:'← → scroll to see the whole tree', photoAlt:'Photo preview',
+      lbClose:'Close', hintChart:'← → scroll to see the whole tree', chartFit:'🔍 Fit to screen', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.'
     },
     hi: {
@@ -435,7 +439,7 @@
       errGeneric:'त्रुटि: {m}', errLoad:'लोड में त्रुटि: {m}', errRemove:'हटाने में त्रुटि: {m}', errOrder:'क्रम सहेजा नहीं जा सका: {m}',
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
-      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', photoAlt:'फ़ोटो पूर्वावलोकन',
+      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', chartFit:'🔍 स्क्रीन में फ़िट करें', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।'
     }
   };
@@ -579,6 +583,7 @@
   const collapsed = new Set();
   let view = 'list';
   let chartScrollLeft = null;
+  let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
   let drag = null;
 
@@ -1006,7 +1011,15 @@
       inn.appendChild(buildChart(kids.get(0) || [], new Set()));
       sc.appendChild(inn);
       const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = t('hintChart');
-      wrap.append(hint, sc);
+      const fit = document.createElement('button'); fit.type = 'button'; fit.className = 'fitbtn'; fit.textContent = t('chartFit');
+      const applyFit = () => {   // pura tree screen ki chaudai me samaane ke liye chhota karo (CSS zoom)
+        inn.style.zoom = '';
+        if (chartFit) { const z = (sc.clientWidth - 8) / inn.scrollWidth; if (z < 1) inn.style.zoom = String(Math.max(z, 0.12)); }
+        fit.setAttribute('aria-pressed', String(chartFit));
+      };
+      fit.onclick = () => { chartFit = !chartFit; try { localStorage.setItem('chartFit', chartFit ? '1' : '0'); } catch (e) {} chartScrollLeft = null; applyFit(); sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2); };
+      wrap.append(hint, fit, sc);
+      applyFit();
       sc.scrollLeft = (chartScrollLeft == null) ? Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2) : chartScrollLeft;
       sc.addEventListener('scroll', () => { chartScrollLeft = sc.scrollLeft; }, { passive: true });
     } else {
@@ -1133,7 +1146,10 @@
 
   /* ================= add / edit / remove ================= */
   const touched = { hi: false, en: false };
+  const updTreeBtn = () => { $('treeToggle').textContent = t(document.body.classList.contains('tree-min') ? 'treeShow' : 'treeHide'); };
+  $('treeToggle').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); document.body.classList.toggle('tree-min'); updTreeBtn(); });   // summary ka open/close na chale
   function setEditUI(on) {
+    updTreeBtn();
     $('sum').textContent = t(on ? 'sumEdit' : 'sumAdd');
     $('btn').textContent = t(on ? 'btnSave' : 'btnAdd');
     $('cancelEdit').hidden = !on;
