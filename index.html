@@ -71,6 +71,11 @@
   #recover input { width:100%; min-height:44px; box-sizing:border-box; padding:0 10px; border:1px solid var(--line); border-radius:10px; font-size:1rem; margin-top:4px; }
   .linkbtn { display:block; margin:12px auto 0; background:none; border:0; color:var(--accent-d); text-decoration:underline; cursor:pointer; font-size:.9rem; padding:6px; }
   #login label { display:block; margin-bottom:10px; font-size:.9rem; }
+  .lgnote { margin:0 0 14px; padding:12px 14px 12px 16px; border-radius:12px; border-left:5px solid #e0a100; background:linear-gradient(135deg,#fff8e1,#ffeef3); box-shadow:0 1px 4px rgba(224,161,0,.18); color:#4a3200; }
+  .lgnote[hidden] { display:none; }
+  .lgnote.ok { border-left-color:#2e7d32; background:linear-gradient(135deg,#eaf7ec,#f3fbf4); box-shadow:0 1px 4px rgba(46,125,50,.18); color:#1b4d20; }
+  .lgn-t { font-weight:800; font-size:.95rem; margin-bottom:4px; }
+  .lgn-b { font-size:.88rem; line-height:1.5; }
   #login input { width:100%; min-height:44px; box-sizing:border-box; padding:0 10px; border:1px solid var(--line); border-radius:10px; font-size:1rem; margin-top:4px; }
   #lgMsg { color:#b00020; min-height:1.2em; font-size:.9rem; margin-bottom:8px; }
   .lang { position:absolute; right:12px; top:12px; display:flex; border:1px solid #bdb4a2; border-radius:10px; overflow:hidden; background:#fff; }
@@ -239,6 +244,7 @@
 <dialog id="login" aria-labelledby="lgTitle">
   <form id="lgForm" method="dialog">
     <h2 id="lgTitle" data-i18n="loginTitle"></h2>
+    <div id="lgNote" class="lgnote" hidden><div class="lgn-t" id="lgNoteT"></div><div class="lgn-b" id="lgNoteB"></div></div>
     <label><span data-i18n="loginUser"></span><input id="lgUser" autocomplete="username" autocapitalize="none" required></label>
     <label><span data-i18n="loginPass"></span><input id="lgPass" type="password" autocomplete="current-password" required></label>
     <div id="lgMsg" role="alert"></div>
@@ -386,7 +392,7 @@
       errGeneric:'Error: {m}', errLoad:'Load error: {m}', errRemove:'Remove error: {m}', errOrder:'Could not save the order: {m}',
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
-      lbClose:'Close', hintChart:'← → scroll to see the whole tree', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
+      lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.'
     },
     hi: {
@@ -440,7 +446,7 @@
       errGeneric:'त्रुटि: {m}', errLoad:'लोड में त्रुटि: {m}', errRemove:'हटाने में त्रुटि: {m}', errOrder:'क्रम सहेजा नहीं जा सका: {m}',
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
-      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
+      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।'
     }
   };
@@ -632,12 +638,19 @@
     $('lgMsg').textContent = error ? t('errGeneric', { m: error.message }) : t('resetSent');
   };
   let loginMode = null;   // 'family' | 'master' | null (kisi bhi login se)
+  function setLgNote() {   // Family login par: change tabhi dikhega jab Master approve kare (agar approval ON hai)
+    const n = $('lgNote');
+    if (loginMode !== 'family') { n.hidden = true; return; }
+    n.hidden = false; n.classList.toggle('ok', !requireApproval);
+    $('lgNoteT').textContent = t(requireApproval ? 'lgNoteTitle' : 'lgNoteTitleOff');
+    $('lgNoteB').textContent = t(requireApproval ? 'lgNoteBody' : 'lgNoteBodyOff');
+  }
   function needLogin(fn, mode) {
     if (authed) { if (fn) fn(); return true; }
     mode = mode || 'family';       // change karne par hamesha Family login ka pop-up; Master ke liye upar ka alag button
     loginMode = mode;
     $('lgTitle').textContent = t(mode === 'master' ? 'loginMaster' : 'loginFamily');
-    $('lgForgot').hidden = false;
+    $('lgForgot').hidden = false; setLgNote();
     afterLogin = fn || null; $('lgMsg').textContent = ''; $('lgMsg').style.color = ''; $('lgPass').value = '';
     if (!$('login').open) $('login').showModal();
     setTimeout(() => $('lgUser').focus(), 50);
@@ -668,6 +681,7 @@
     $('modeNote').textContent = t(requireApproval ? 'modeOn' : 'modeOff');
     $('reqAppr').checked = requireApproval;
     $('reqApprTxt').textContent = t(requireApproval ? 'toggleOn' : 'toggleOff');
+    if ($('login').open) setLgNote();
   }
   window.__applyMode = applyMode;
   async function loadSetting() {
