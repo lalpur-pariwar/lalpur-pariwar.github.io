@@ -243,6 +243,46 @@
     .row .tg { width:26px; }
     .dh { width:20px; }
   }
+
+  /* naye features: filters, lineage, occasions, print */
+  #tools2 { display:flex; gap:6px 8px; flex-wrap:wrap; align-items:center; margin:2px 0 8px; }
+  #tools2 select { width:auto; min-width:120px; flex:0 0 auto; min-height:38px; }
+  #tools2 .btn { min-height:38px; padding:0 12px; }
+  #tools2 .fl { font-size:.8rem; color:var(--muted); }
+  body.tree-min #tools2, body.tree-min #linBar { display:none; }
+  .ib.lnb { font-size:1rem; }
+  #linBar { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:4px 0 8px; padding:8px 12px; border-radius:12px; background:#fff6dd; border:2px solid #e0a100; font-size:.92rem; }
+  #linBar b { font-weight:800; }
+  #linBar button { min-height:34px; padding:0 12px; border:1px solid #c58a00; border-radius:999px; background:#fff; cursor:pointer; font-weight:700; }
+  .linon { outline:3px solid #e0a100; outline-offset:2px; }
+  #dupNote { margin:-4px 0 6px; font-size:.88rem; border-radius:10px; padding:8px 10px; }
+  #dupNote.warn { background:#fdecea; color:#8a1c12; border:1px solid #e57373; }
+  #dupNote.info { background:#fff6dd; color:#6b4a00; border:1px solid #e0b34a; }
+  #dupNote[hidden] { display:none; }
+  #occ { width:min(94vw,520px); }
+  #occ .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+  #occ select { margin:0 14px 8px; width:calc(100% - 28px); }
+  #occList { padding:0 14px 14px; max-height:60vh; overflow:auto; }
+  .oc { display:flex; gap:10px; align-items:center; padding:8px 4px; border-bottom:1px dashed var(--line); }
+  .oc .od { flex:none; min-width:58px; text-align:center; font-weight:800; border-radius:10px; padding:4px 6px; background:#f4eee0; }
+  .oc.today .od { background:#ffd54f; }
+  .oc.dead .od { background:#e8e8ee; }
+  .oc .ot { flex:1; }
+  .oc .oi { font-size:.8rem; color:var(--muted); }
+  #printHead { display:none; }
+  @media print {
+    html, body { background:#fff !important; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    header, #tools, #tools2, .tabs, .legend, #bday, .fab, #toast, #addPanel, dialog, .acts, .dh, .tg, .gentools, .fitbtn, .hint, .modenote, #linBar button, #bellFab { display:none !important; }
+    #printHead { display:block; padding:6px 4px 10px; border-bottom:2px solid #8a6d1d; margin-bottom:8px; }
+    #printHead h1 { margin:0; font-size:20px; }
+    #printHead p { margin:2px 0 0; font-size:12px; color:#555; }
+    main { max-width:none !important; width:auto !important; padding:0 8px !important; margin:0 !important; }
+    .chartscroll { overflow:visible !important; max-height:none !important; height:auto !important; }
+    .row, .card, .kid { break-inside:avoid; }
+    .cards { grid-template-columns:repeat(2,1fr); }
+    .dim { opacity:.18 !important; }
+  }
 </style>
 </head>
 <body>
@@ -271,6 +311,12 @@
   <div id="apList"></div>
 </dialog>
 <div id="bday" role="status" aria-live="polite" hidden></div>
+<dialog id="occ" aria-labelledby="occTitle">
+  <div class="aphd"><h2 id="occTitle"></h2><button type="button" id="occClose" class="ib" aria-label="Close">✕</button></div>
+  <select id="occSel" aria-label=""></select>
+  <div id="occList"></div>
+</dialog>
+<div id="printHead"></div>
 <dialog id="login" aria-labelledby="lgTitle">
   <form id="lgForm" method="dialog">
     <h2 id="lgTitle" data-i18n="loginTitle"></h2>
@@ -306,6 +352,7 @@
         <input id="nameHi" maxlength="100" autocomplete="off" data-i18n-ph="phNameHi" lang="hi">
       </label>
       <p class="note full" data-i18n="nameHint"></p>
+      <div id="dupNote" class="full" role="status" aria-live="polite" hidden></div>
       <label><span data-i18n="lblParent"></span>
         <select id="parent"><option value="" data-i18n="optNoParent"></option></select>
       </label>
@@ -359,6 +406,16 @@
     <button class="btn ghost" id="expAll" type="button" data-i18n="expAll"></button>
     <button class="btn ghost" id="colAll" type="button" data-i18n="colAll"></button>
     <span id="count" aria-live="polite"></span>
+  </div>
+
+  <div id="tools2">
+    <span class="fl" data-i18n="fltTitle"></span>
+    <select id="fGender" data-i18n-aria="fltGender"></select>
+    <select id="fStatus" data-i18n-aria="fltStatus"></select>
+    <select id="fGen" data-i18n-aria="fltGen"></select>
+    <button class="btn ghost" id="fClear" type="button" data-i18n="fltClear" hidden></button>
+    <button class="btn ghost" id="occBtn" type="button" data-i18n="occBtn"></button>
+    <button class="btn" id="prtBtn" type="button" data-i18n="prtBtn"></button>
   </div>
 
   <div id="treeWrap"><div id="state"></div></div>
@@ -428,7 +485,15 @@
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
-      cfgMissing:'Add the Supabase URL and key in config.js.'
+      cfgMissing:'Add the Supabase URL and key in config.js.',
+      fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}',
+      linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
+      occBtn:'🎂 Birthdays & Barsi', occTitle:'🎂 Birthdays & 🕊️ Barsi', occNext:'Next 30 days', occNone:'Nothing in this period.',
+      occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
+      occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days', prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}',
+      prtTip:'In the print window choose "Save as PDF" as the printer.', prtLin:'Direct lineage of {name}', prtFilt:'Filter applied',
+      dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?'
     },
     hi: {
       title:'लालपुर परिवार', h1:'🌳 लालपुर परिवार',
@@ -483,7 +548,15 @@
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
-      cfgMissing:'config.js में Supabase URL और key डालें।'
+      cfgMissing:'config.js में Supabase URL और key डालें।',
+      fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}',
+      linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
+      occBtn:'🎂 जन्मदिन व बरसी', occTitle:'🎂 जन्मदिन और 🕊️ बरसी', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।',
+      occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
+      occToday:'आज', occTom:'कल', occIn:'{n} दिन में', prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}',
+      prtTip:'प्रिंट विंडो में प्रिंटर की जगह "Save as PDF" चुनें।', prtLin:'{name} की सीधी वंश-रेखा', prtFilt:'फ़िल्टर लगा है',
+      dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?'
     }
   };
   let lang = 'en';   // default English; user toggle se Hindi chunne par yaad rehta hai
@@ -627,6 +700,7 @@
   const collapsed = new Set();
   let view = 'list';
   let chartScrollLeft = null;
+  let linId = null, linJump = false;   // 🧬 seedhi lineage: chuna hua insaan
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
   let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
@@ -895,26 +969,55 @@
     // search: dono bhasha ke naam + spouse
     const q = $('search').value.trim().toLowerCase();
     let visible = null; const matches = new Set();
-    if (q) {
+    // filters: gender / jivit-swargvasi / peedhi (shehar wala nahi)
+    const depthQ = p => { let d = 0, c = p, g = 0; while (c && c.parent_id && byId.has(c.parent_id) && g++ < 100) { c = byId.get(c.parent_id); d++; } return d; };
+    const maxDepth = people.reduce((m, p) => Math.max(m, depthQ(p)), 0) + 1;
+    { const fg = $('fGen'), keep = fg.value; fg.textContent = '';
+      const o0 = document.createElement('option'); o0.value = ''; o0.textContent = t('fAllGen'); fg.appendChild(o0);
+      for (let k = 1; k <= maxDepth; k++) { const o = document.createElement('option'); o.value = String(k); o.textContent = t('fGenN', { n: k }); fg.appendChild(o); }
+      fg.value = [...fg.options].some(o => o.value === keep) ? keep : ''; }
+    const fG = $('fGender').value, fS = $('fStatus').value, fD = $('fGen').value;
+    const filt = !!(fG || fS || fD);
+    $('fClear').hidden = !filt;
+    const act = !!(q || filt);
+    if (act) {
       visible = new Set();
       people.forEach(p => {
         const hay = [p.name, p.name_hi, p.name_en, p.spouse_name].join('\u0001').toLowerCase();
-        if (hay.includes(q)) {
+        const okF = (!fG || p.gender === fG) && (!fS || (fS === 'dead' ? !!p.is_deceased : !p.is_deceased)) && (!fD || depthQ(p) + 1 === Number(fD));
+        if (okF && (!q || hay.includes(q))) {
           matches.add(p.id);
           let c = p, g = 0;
           while (c && g++ < 100) { visible.add(c.id); c = byId.get(c.parent_id); }
         }
       });
     }
-    $('count').textContent = q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
+    $('count').textContent = filt ? t('cntFilt', { m: matches.size, n: people.length }) : q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
 
+    // 🧬 seedhi lineage: dada-pardada tak ka raasta (chain) + us insaan ke sab vanshaj
+    let linChain = null, linSet = null;
+    if (linId != null && !byId.has(linId)) linId = null;
+    if (linId != null) {
+      linChain = new Set(); const order = [];
+      for (let c = byId.get(linId), g = 0; c && g++ < 100; c = byId.get(c.parent_id)) { linChain.add(c.id); order.unshift(c); }
+      linSet = new Set(linChain);
+      const st = [linId]; while (st.length) { const x = st.pop(); (kids.get(x) || []).forEach(c => { if (!linSet.has(c.id)) { linSet.add(c.id); st.push(c.id); } }); }
+      window.__linNames = order.map(dn);
+    }
     const wrap = $('treeWrap');
     wrap.innerHTML = '';
+    if (linSet) {
+      const lb = document.createElement('div'); lb.id = 'linBar';
+      const tt = document.createElement('b'); tt.textContent = '🧬 ' + t('linBarTxt') + ':';
+      const ch = document.createElement('span'); ch.textContent = window.__linNames.join(' → ') + ' ' + t('linDesc');
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = t('linClear'); x.onclick = () => { linId = null; render(); };
+      lb.append(tt, ch, x); wrap.appendChild(lb);
+    }
     $('expAll').hidden = $('colAll').hidden = (view === 'cards');
     document.querySelector('main').classList.toggle('wide', view === 'chart');
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
     if (!people.length) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('empty'); return; }
-    if (q && !matches.size) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
+    if (act && !matches.size) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
 
     // ---------- shared builders ----------
     const mkAv = p => {
@@ -938,6 +1041,17 @@
       if (!bits.length) return null;
       const m = document.createElement('div'); m.className = 'meta'; m.textContent = bits.join(' · '); return m;
     };
+    const mkLin = p => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ib lnb'; b.textContent = '🧬';
+      b.title = t('linTip', { name: dn(p) }); b.setAttribute('aria-label', b.title);
+      b.onclick = () => {
+        if (linId === p.id) { linId = null; render(); return; }
+        linId = p.id; linJump = true;
+        for (let c = byId.get(p.parent_id), g = 0; c && g++ < 100; c = byId.get(c.parent_id)) collapsed.delete(c.id);   // raaste ke band hisse khol do
+        render();
+      };
+      return b;
+    };
     const mkActs = p => {
       const acts = document.createElement('div'); acts.className = 'acts';
       const add = document.createElement('button');
@@ -946,7 +1060,7 @@
       const rm = document.createElement('button');
       rm.type = 'button'; rm.className = 'ib rm'; rm.textContent = '✕'; rm.title = t('actRemove', { name: dn(p) }); rm.setAttribute('aria-label', rm.title);
       rm.onclick = () => removePerson(p);
-      acts.append(mkEdit(p), add, rm);
+      acts.append(mkLin(p), mkEdit(p), add, rm);
       return acts;
     };
     const addGs = (el, p) => {   // naam ke saamne ♂ / ♀
@@ -974,7 +1088,7 @@
     const brCol = b => (b == null || b < 0) ? null : BR_COL[b % BR_COL.length];
     const tagLin = (el, p) => {   // element par rang (--bc), shakha (data-b) aur peedhi (data-d) lagao
       const b = branchOf.has(p.id) ? branchOf.get(p.id) : -1, c = brCol(b);
-      el.dataset.b = String(b); el.dataset.d = String(depthOf.get(p.id) || 0);
+      el.dataset.b = String(b); el.dataset.d = String(depthOf.get(p.id) || 0); el.dataset.pid = String(p.id);
       if (c) { el.style.setProperty('--bc', c); el.classList.add('lin'); }
       return c;
     };
@@ -985,7 +1099,7 @@
       const scan = (list, d) => list.forEach(p => {
         if (sn.has(p.id) || (visible && !visible.has(p.id))) return; sn.add(p.id);
         shown = Math.max(shown, d + 1);
-        if (q || !collapsed.has(p.id)) scan(kids.get(p.id) || [], d + 1);
+        if (act || !collapsed.has(p.id)) scan(kids.get(p.id) || [], d + 1);
       });
       scan(rootsL, 0);
       const setLimit = k => {   // k peedhiyan dikhao, usse neeche wali band
@@ -1016,7 +1130,11 @@
       });
       wrap.appendChild(lg);
     }
-    const applyHi = () => wrap.querySelectorAll('[data-b]').forEach(el => el.classList.toggle('dim', hiBranch != null && el.dataset.b !== '-1' && el.dataset.b !== String(hiBranch)));
+    const applyHi = () => wrap.querySelectorAll('[data-b]').forEach(el => {
+      const pid = Number(el.dataset.pid);
+      el.classList.toggle('dim', (hiBranch != null && el.dataset.b !== '-1' && el.dataset.b !== String(hiBranch)) || (linSet != null && !linSet.has(pid)));
+      el.classList.toggle('linon', !!(linChain && linChain.has(pid)));
+    });
 
     // ---------- List view ----------
     const build = (list, seen) => {
@@ -1025,11 +1143,11 @@
         if (seen.has(p.id) || (visible && !visible.has(p.id))) return;
         const nseen = new Set(seen).add(p.id);
         const children = kids.get(p.id) || [];
-        const isOpen = q ? true : !collapsed.has(p.id);
+        const isOpen = act ? true : !collapsed.has(p.id);
         const li = document.createElement('li'); tagSib(li, p);
         const row = document.createElement('div'); row.className = 'row' + (matches.has(p.id) ? ' hit' : '');
         tagLin(row, p); if ((depthOf.get(p.id) || 0) % 2) row.classList.add('gd');
-        if (!q && list.length > 1) row.appendChild(mkHandle(p));
+        if (!act && list.length > 1) row.appendChild(mkHandle(p));
         const tg = document.createElement('button');
         tg.type = 'button'; tg.className = 'tg' + (children.length ? '' : ' leaf'); tg.textContent = isOpen ? '▾' : '▸';
         if (children.length) {
@@ -1059,11 +1177,11 @@
         if (seen.has(p.id) || (visible && !visible.has(p.id))) return;
         const nseen = new Set(seen).add(p.id);
         const children = kids.get(p.id) || [];
-        const isOpen = q ? true : !collapsed.has(p.id);
+        const isOpen = act ? true : !collapsed.has(p.id);
         const li = document.createElement('li'); tagSib(li, p);
         const box = document.createElement('div'); box.className = 'cn' + (matches.has(p.id) ? ' hit' : '');
         { const lc = tagLin(box, p); if (lc) li.style.setProperty('--lc', lc); }
-        if (!q && list.length > 1) box.appendChild(mkHandle(p));
+        if (!act && list.length > 1) box.appendChild(mkHandle(p));
         box.appendChild(mkAv(p));
         const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p); box.appendChild(nm);
         const m = mkMeta(p); if (m) box.appendChild(m);
@@ -1112,7 +1230,7 @@
         if (!ch.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t('cardsEmpty'); card.appendChild(e); }
         ch.forEach(c => {
           const k = document.createElement('div'); k.className = 'kid' + (matches.has(c.id) ? ' hit' : ''); tagSib(k, c); tagLin(k, c);
-          if (!q && ch.length > 1) k.appendChild(mkHandle(c));
+          if (!act && ch.length > 1) k.appendChild(mkHandle(c));
           k.appendChild(mkAv(c));
           const ci = document.createElement('div'); ci.className = 'info';
           ci.appendChild(nameWithBadge(c, (kids.get(c.id) || []).length));
@@ -1122,7 +1240,7 @@
           const rm = document.createElement('button');
           rm.type = 'button'; rm.className = 'ib rm'; rm.textContent = '✕'; rm.title = t('actRemove', { name: dn(c) }); rm.setAttribute('aria-label', rm.title);
           rm.onclick = () => removePerson(c);
-          k.append(ke, rm);
+          k.append(mkLin(c), ke, rm);
           card.appendChild(k);
         });
         grid.appendChild(card);
@@ -1155,6 +1273,7 @@
       wrap.appendChild(buildCards());
     }
     applyHi();
+    if (linJump) { linJump = false; const el = wrap.querySelector('[data-pid="' + linId + '"]'); if (el) setTimeout(() => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }), 60); }
   }
 
   // chart me har peedhi (generation) ki halki dark patti + "पीढ़ी N" label; stack (leaf) wale bachhe bhi apni peedhi ke hisse me gine jaate hain
@@ -1447,11 +1566,135 @@
   $('expAll').onclick = () => { collapsed.clear(); render(); };
   $('colAll').onclick = () => { new Set(people.map(p => p.parent_id).filter(Boolean)).forEach(id => collapsed.add(id)); render(); };
 
+  /* ================= filters ================= */
+  function fillFilters() {
+    const g = $('fGender'), s = $('fStatus'), kg = g.value, ks = s.value;
+    g.textContent = ''; s.textContent = '';
+    [['', 'fAllG'], ['M', 'gM'], ['F', 'gF']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = (v === 'M' ? '♂ ' : v === 'F' ? '♀ ' : '') + t(k); g.appendChild(o); });
+    [['', 'fAllS'], ['alive', 'fAlive'], ['dead', 'fDead']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = t(k); s.appendChild(o); });
+    g.value = kg; s.value = ks;
+  }
+  fillFilters();
+  ['fGender', 'fStatus', 'fGen'].forEach(id => $(id).addEventListener('change', render));
+  $('fClear').onclick = () => { $('fGender').value = ''; $('fStatus').value = ''; $('fGen').value = ''; render(); };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { fillFilters(); }));
+
+  /* ================= janamdin + barsi panel ================= */
+  function occEvents() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const ev = [];
+    const nextOf = (iso) => {
+      const m = Number(iso.slice(5, 7)) - 1, d = Number(iso.slice(8, 10));
+      let dt = new Date(today.getFullYear(), m, d); if (dt < today) dt = new Date(today.getFullYear() + 1, m, d);
+      return dt;
+    };
+    people.forEach(p => {
+      if (p.birth_date && !p.is_deceased) { const dt = nextOf(p.birth_date), y = dt.getFullYear() - Number(p.birth_date.slice(0, 4)); ev.push({ t: 'b', p, dt, n: y }); }
+      if (p.is_deceased && p.death_date) { const dt = nextOf(p.death_date), y = dt.getFullYear() - Number(p.death_date.slice(0, 4)); ev.push({ t: 'd', p, dt, n: y }); }
+    });
+    return { ev, today };
+  }
+  function renderOcc() {
+    const { ev, today } = occEvents(), sel = $('occSel').value, box = $('occList'); box.textContent = '';
+    let list;
+    if (sel === 'next') list = ev.filter(e => (e.dt - today) / 864e5 <= 30);
+    else { const m = Number(sel); list = ev.filter(e => e.dt.getMonth() === m); }
+    list.sort((a, b) => sel === 'next' ? a.dt - b.dt : (a.dt.getDate() - b.dt.getDate()) || (a.dt - b.dt));
+    if (!list.length) { const e = document.createElement('div'); e.className = 'oc'; e.textContent = t('occNone'); box.appendChild(e); return; }
+    list.forEach(e => {
+      const days = Math.round((e.dt - today) / 864e5);
+      const row = document.createElement('div'); row.className = 'oc' + (days === 0 ? ' today' : '') + (e.t === 'd' ? ' dead' : '');
+      const od = document.createElement('div'); od.className = 'od';
+      od.textContent = String(e.dt.getDate()).padStart(2, '0') + ' ' + e.dt.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short' });
+      const ot = document.createElement('div'); ot.className = 'ot';
+      const main = document.createElement('div');
+      const nm = dn(e.p), ok = e.n > 0 && e.n < 130;
+      main.textContent = e.t === 'b' ? (ok ? t('occB', { name: nm, n: e.n }) : t('occB0', { name: nm })) : (ok ? t('occD', { name: nm, n: e.n }) : t('occD0', { name: nm }));
+      const oi = document.createElement('div'); oi.className = 'oi';
+      oi.textContent = days === 0 ? t('occToday') : days === 1 ? t('occTom') : t('occIn', { n: days });
+      ot.append(main, oi); row.append(od, ot); box.appendChild(row);
+    });
+  }
+  function openOcc() {
+    $('occTitle').textContent = t('occTitle');
+    const s = $('occSel'); s.textContent = '';
+    const o0 = document.createElement('option'); o0.value = 'next'; o0.textContent = t('occNext'); s.appendChild(o0);
+    for (let m = 0; m < 12; m++) { const o = document.createElement('option'); o.value = String(m); o.textContent = new Date(2000, m, 1).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'long' }); s.appendChild(o); }
+    s.value = 'next'; renderOcc(); $('occ').showModal();
+  }
+  $('occBtn').onclick = () => needLogin(openOcc);
+  $('occSel').onchange = renderOcc;
+  $('occClose').onclick = () => $('occ').close();
+
+  /* ================= print / PDF (jis view me ho wahi) ================= */
+  let printSt = null;
+  function preparePrint() {
+    const names = { list: t('tabList'), chart: t('tabChart'), cards: t('tabCards') };
+    const hd = $('printHead'); hd.textContent = '';
+    const h1 = document.createElement('h1'); h1.textContent = t('prtHeadT');
+    const p1 = document.createElement('p');
+    const bits = [t('prtView', { v: names[view] || view }), new Date().toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), t('cnt', { n: people.length })];
+    if ($('fGender').value || $('fStatus').value || $('fGen').value || $('search').value.trim()) bits.push(t('prtFilt'));
+    if (linId != null && window.__linNames) bits.push(t('prtLin', { name: window.__linNames[window.__linNames.length - 1] }));
+    p1.textContent = bits.join(' · '); hd.append(h1, p1);
+    let st = document.getElementById('printPage'); if (!st) { st = document.createElement('style'); st.id = 'printPage'; document.head.appendChild(st); }
+    printSt = st;
+    if (view === 'chart') {   // poora chart ek hi page par: page ka size chart jitna
+      const inn = document.querySelector('.chartin');
+      if (inn) {
+        inn.style.zoom = '';
+        let w = inn.scrollWidth, hgt = inn.scrollHeight, z = 1;
+        if (w > 15000) { z = 15000 / w; inn.style.zoom = String(z); w *= z; hgt *= z; }
+        drawBands(inn);
+        st.textContent = '@page{size:' + Math.ceil(w + 40) + 'px ' + Math.ceil(hgt + 150) + 'px;margin:0}';
+        return;
+      }
+    }
+    st.textContent = '@page{size:A4 portrait;margin:12mm}';
+  }
+  function afterPrint() { if (printSt) printSt.textContent = ''; render(); }
+  window.addEventListener('afterprint', afterPrint);
+  $('prtBtn').onclick = () => { preparePrint(); toast(t('prtTip')); setTimeout(() => window.print(), 350); };
+
+  /* ================= duplicate check ================= */
+  const normEn = s => (s || '').toLowerCase().replace(/[^a-z]/g, '').replace(/aa+/g, 'a').replace(/ee+|ii+/g, 'i').replace(/oo+|uu+/g, 'u').replace(/w/g, 'v').replace(/h/g, '');
+  const normHi = s => (s || '').replace(/[\s.\u200c\u200d]/g, '').replace(/[ँं]/g, 'ं');
+  function lev1(a, b) {   // dono me ek akshar ka hi farak?
+    if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  }
+  function findDups() {
+    const en = normEn($('nameEn').value), hi = normHi($('nameHi').value), par = $('parent').value ? Number($('parent').value) : null;
+    const same = [], sim = [];
+    if (!en && !hi) return { same, sim };
+    people.forEach(p => {
+      if (p.id === editingId) return;
+      const pe = normEn(p.name_en), ph = normHi(p.name_hi || p.name);
+      const exact = (en && pe && en === pe) || (hi && ph && hi === ph);
+      const near = !exact && en.length >= 4 && pe.length >= 4 && lev1(en, pe);
+      if (!exact && !near) return;
+      if (exact && (p.parent_id || null) === par) same.push(p); else sim.push(p);
+    });
+    return { same, sim };
+  }
+  function showDup() {
+    const box = $('dupNote'), { same, sim } = findDups();
+    if (same.length) { box.className = 'full warn'; box.textContent = t('dupSame', { name: same.map(dn).join(', ') }); box.hidden = false; }
+    else if (sim.length) {
+      const nm = sim.slice(0, 4).map(p => { const pa = people.find(x => x.id === p.parent_id); return dn(p) + (pa ? ' (' + dn(pa) + ')' : ''); });
+      box.className = 'full info'; box.textContent = t('dupSim', { names: nm.join(', ') }); box.hidden = false;
+    } else { box.hidden = true; box.textContent = ''; }
+  }
+  ['nameEn', 'nameHi', 'parent'].forEach(id => $(id).addEventListener(id === 'parent' ? 'change' : 'input', () => setTimeout(showDup, 450)));
+
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!authed) { needLogin(null); return; }
     const hi = $('nameHi').value.trim(), en = $('nameEn').value.trim();
     if (!hi && !en) { msg(t('errNeedName'), 'err'); return; }
+    { const d = findDups(); if (d.same.length && !confirm(t('dupAsk', { name: dn(d.same[0]) }))) return; }
     const ph = $('phone').value.trim();
     if (ph && !/^[0-9+() -]{6,20}$/.test(ph)) { msg(t('errPhone'), 'err'); return; }
     const em = $('email').value.trim();
