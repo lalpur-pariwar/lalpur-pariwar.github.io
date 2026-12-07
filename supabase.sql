@@ -294,3 +294,18 @@ create policy "editor photo upload" on storage.objects for insert to authenticat
 
 
 -- ===== v14: reset password for Family OR Master login via the hidden recovery user: rpc set_account_password(account, new) (only the recovery user may call it); request_master_reset() redirects to the GitHub Pages URL =====
+
+-- ===== v15: bina login sirf naam/spouse/deceased/photo dikhe =====
+-- anon ko people ke sirf safe columns ka SELECT; DOB/phone/email/address/notes/death_date sirf logged-in (authenticated) ko.
+-- people realtime se hata diya (realtime column-level hiding nahi manta); live refresh ke liye khali data_ping table.
+revoke select on public.people from anon;
+grant select (id, name, parent_id, spouse_name, photo_url, sort_order, name_hi, name_en, is_deceased, created_at) on public.people to anon;
+create table if not exists public.data_ping (id int primary key default 1 check (id = 1), n bigint not null default 0);
+insert into public.data_ping (id) values (1) on conflict do nothing;
+alter table public.data_ping enable row level security;
+create policy "ping read" on public.data_ping for select to anon, authenticated using (true);
+grant select on public.data_ping to anon, authenticated;
+create or replace function public.bump_ping() returns trigger language plpgsql security definer set search_path = public as $f$ begin update public.data_ping set n = n + 1 where id = 1; return null; end $f$;
+create trigger people_ping after insert or update or delete on public.people for each statement execute function public.bump_ping();
+alter publication supabase_realtime add table public.data_ping;
+alter publication supabase_realtime drop table public.people;

@@ -594,6 +594,8 @@
     $('authBtn').textContent = t('btnLogout') + (authed ? ' · ' + t(role === 'master' ? 'roleMaster' : 'roleFamily') : '');
     $('bell').hidden = role !== 'master';
     if (role === 'master') loadPending(); else { pending_list = []; updateBell(); }
+    if (lastAuthed !== null && lastAuthed !== authed) load();   // login/logout par data dobara (private columns ke saath ya bina)
+    lastAuthed = authed;
   };
   window.__authRefresh = () => setAuth(curSession);
   sb.auth.getSession().then(({ data }) => setAuth(data.session));
@@ -750,8 +752,14 @@
   const fmtDate = d => { const [y, m, day] = d.split('-'); return day + '/' + m + '/' + y; };
   const safePhoto = u => (u && u.startsWith(PHOTO_PREFIX)) ? u : null;
 
+  const PUBLIC_COLS = 'id,name,parent_id,spouse_name,photo_url,sort_order,name_hi,name_en,is_deceased,created_at';
+  let loadSeq = 0, lastAuthed = null;
   async function load() {
-    const { data, error } = await sb.from('people').select('*').order('id');
+    // bina login: sirf naam, spouse, deceased, photo (baaki columns DB me anon ke liye band hain)
+    const cols = authed ? '*' : PUBLIC_COLS;
+    const seq = ++loadSeq;
+    const { data, error } = await sb.from('people').select(cols).order('id');
+    if (seq !== loadSeq) return;   // naya load chal chuka hai, ye purana jawab hai
     if (error) { toast(t('errLoad', { m: error.message })); return; }
     people = data;
     render();
@@ -1298,7 +1306,7 @@
     .on('postgres_changes', { event: '*', schema: 'public', table: 'pending_changes' }, () => { if (role === 'master') loadPending(); })
     .subscribe();
   sb.channel('people-changes')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'people' }, () => {
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'data_ping' }, () => {   // people table realtime me nahi hai (private data leak na ho), sirf ek khali ping
       clearTimeout(window.__reloadT);
       window.__reloadT = setTimeout(() => { if (!drag) load(); }, 300);
     })
