@@ -439,7 +439,7 @@
       cfgMissing:'config.js में Supabase URL और key डालें।'
     }
   };
-  let lang = 'hi';
+  let lang = 'en';   // default English; user toggle se Hindi chunne par yaad rehta hai
   try { const l = localStorage.getItem('lang'); if (l === 'en' || l === 'hi') lang = l; } catch (e) {}
   const t = (k, v) => {
     let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? k;
