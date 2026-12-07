@@ -90,6 +90,7 @@
   details.add { background:var(--card); border-radius:14px; box-shadow:0 1px 4px #0002; margin:8px 0 12px; }
   details.add > summary { list-style:none; cursor:pointer; padding:14px 16px; font-weight:700; display:flex; align-items:center; gap:8px; min-height:48px; }
   details.add > summary::-webkit-details-marker { display:none; }
+  details.add > summary { flex-wrap:wrap; }
   .treebtn { margin-left:auto; min-height:40px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-weight:700; cursor:pointer; white-space:nowrap; }
   body.tree-min .legend, body.tree-min .tabs, body.tree-min #tools, body.tree-min #treeWrap { display:none; }
   .fitbtn { min-height:36px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-weight:700; cursor:pointer; margin:0 0 8px; }
@@ -259,7 +260,7 @@
 </dialog>
 <main>
   <details class="add" id="addPanel">
-    <summary><span id="sum"></span><button type="button" id="treeToggle" class="treebtn"></button></summary>
+    <summary><span id="sum"></span><button type="button" id="formToggle" class="treebtn" style="margin-left:auto"></button><button type="button" id="treeToggle" class="treebtn" style="margin-left:0"></button></summary>
     <form id="f">
       <label><span data-i18n="lblNameEn"></span>
         <input id="nameEn" maxlength="100" autocomplete="off" data-i18n-ph="phNameEn" lang="en">
@@ -385,7 +386,7 @@
       errGeneric:'Error: {m}', errLoad:'Load error: {m}', errRemove:'Remove error: {m}', errOrder:'Could not save the order: {m}',
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
-      lbClose:'Close', hintChart:'← → scroll to see the whole tree', chartFit:'🔍 Fit to screen', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
+      lbClose:'Close', hintChart:'← → scroll to see the whole tree', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.'
     },
     hi: {
@@ -439,7 +440,7 @@
       errGeneric:'त्रुटि: {m}', errLoad:'लोड में त्रुटि: {m}', errRemove:'हटाने में त्रुटि: {m}', errOrder:'क्रम सहेजा नहीं जा सका: {m}',
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
-      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', chartFit:'🔍 स्क्रीन में फ़िट करें', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
+      lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।'
     }
   };
@@ -1146,7 +1147,15 @@
 
   /* ================= add / edit / remove ================= */
   const touched = { hi: false, en: false };
-  const updTreeBtn = () => { $('treeToggle').textContent = t(document.body.classList.contains('tree-min') ? 'treeShow' : 'treeHide'); };
+  const updFormBtn = () => { const o = $('addPanel').open; $('formToggle').textContent = t(o ? 'formHide' : 'formShow'); $('formToggle').setAttribute('aria-expanded', String(o)); };
+  $('addPanel').addEventListener('toggle', updFormBtn);
+  $('formToggle').addEventListener('click', e => {   // form ko upar (band) / neeche (khula) karo; summary ka apna toggle na chale
+    e.preventDefault(); e.stopPropagation();
+    if ($('addPanel').open) { $('addPanel').open = false; return; }
+    if (!authed) { needLogin(() => openAdd(null)); return; }
+    $('addPanel').open = true;
+  });
+  const updTreeBtn = () => { updFormBtn(); $('treeToggle').textContent = t(document.body.classList.contains('tree-min') ? 'treeShow' : 'treeHide'); };
   $('treeToggle').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); document.body.classList.toggle('tree-min'); updTreeBtn(); });   // summary ka open/close na chale
   function setEditUI(on) {
     updTreeBtn();
