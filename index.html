@@ -268,6 +268,7 @@
   <details class="add" id="addPanel">
     <summary><span id="sum"></span><button type="button" id="formToggle" class="treebtn" style="margin-left:auto"></button><button type="button" id="treeToggle" class="treebtn" style="margin-left:0"></button></summary>
     <form id="f">
+      <div id="formNote" class="lgnote full" hidden><div class="lgn-t" id="formNoteT"></div><div class="lgn-b" id="formNoteB"></div></div>
       <label><span data-i18n="lblNameEn"></span>
         <input id="nameEn" maxlength="100" autocomplete="off" data-i18n-ph="phNameEn" lang="en">
       </label>
@@ -604,7 +605,7 @@
     document.body.classList.toggle('authed', authed); document.body.classList.toggle('is-master', role === 'master');
     $('authBtn').hidden = !authed; $('famBtn').hidden = authed; $('mstBtn').hidden = authed; $('hInfo').hidden = authed;
     $('authBtn').textContent = t('btnLogout') + (authed ? ' · ' + t(role === 'master' ? 'roleMaster' : 'roleFamily') : '');
-    $('bell').hidden = role !== 'master';
+    $('bell').hidden = role !== 'master'; setFormNote();
     if (role === 'master') loadPending(); else { pending_list = []; updateBell(); }
     if (lastAuthed !== null && lastAuthed !== authed) load();   // login/logout par data dobara (private columns ke saath ya bina)
     lastAuthed = authed;
@@ -638,6 +639,13 @@
     $('lgMsg').textContent = error ? t('errGeneric', { m: error.message }) : t('resetSent');
   };
   let loginMode = null;   // 'family' | 'master' | null (kisi bhi login se)
+  function setFormNote() {   // Add/Edit form ke upar wahi note, sirf Family login (editor) ko
+    const n = $('formNote'); if (!n) return;
+    n.hidden = role !== 'editor'; n.classList.toggle('ok', !requireApproval);
+    $('formNoteT').textContent = t(requireApproval ? 'lgNoteTitle' : 'lgNoteTitleOff');
+    $('formNoteB').textContent = t(requireApproval ? 'lgNoteBody' : 'lgNoteBodyOff');
+  }
+  window.__formNote = setFormNote;
   function setLgNote() {   // Family login par: change tabhi dikhega jab Master approve kare (agar approval ON hai)
     const n = $('lgNote');
     if (loginMode !== 'family') { n.hidden = true; return; }
@@ -682,6 +690,7 @@
     $('reqAppr').checked = requireApproval;
     $('reqApprTxt').textContent = t(requireApproval ? 'toggleOn' : 'toggleOff');
     if ($('login').open) setLgNote();
+    setFormNote();
   }
   window.__applyMode = applyMode;
   async function loadSetting() {
