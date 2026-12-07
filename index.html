@@ -257,11 +257,11 @@
   <details class="add" id="addPanel">
     <summary id="sum"></summary>
     <form id="f">
-      <label><span data-i18n="lblNameHi"></span>
-        <input id="nameHi" maxlength="100" autocomplete="off" data-i18n-ph="phNameHi" lang="hi">
-      </label>
       <label><span data-i18n="lblNameEn"></span>
         <input id="nameEn" maxlength="100" autocomplete="off" data-i18n-ph="phNameEn" lang="en">
+      </label>
+      <label><span data-i18n="lblNameHi"></span>
+        <input id="nameHi" maxlength="100" autocomplete="off" data-i18n-ph="phNameHi" lang="hi">
       </label>
       <p class="note full" data-i18n="nameHint"></p>
       <label><span data-i18n="lblParent"></span>
@@ -358,7 +358,7 @@
       sumAdd:'➕ Add a new name', sumEdit:'✎ Edit name',
       lblNameHi:'Name in Hindi', lblNameEn:'Name in English',
       phNameHi:'e.g. रमेश कुमार', phNameEn:'e.g. Ramesh Kumar',
-      nameHint:'Fill either one — the other is suggested automatically (please correct it if needed).',
+      nameHint:'Type the name in English — the Hindi name is filled in automatically (you can correct it if needed).',
       lblParent:'Parent (whose child)', optNoParent:'— None (new root) —',
       bdayToday:"Today is {name}'s birthday!", bdayAge:'turns {n}', bdayWish:'Wish them!', bdayClose:'Close',
       legAdd:'＋  adds a child under that person.', legEdit:'✎  edits that person’s name and details (photo, date of birth, phone, etc.).',
@@ -412,7 +412,7 @@
       sumAdd:'➕ नया नाम जोड़ें', sumEdit:'✎ नाम बदलें',
       lblNameHi:'नाम (हिंदी में)', lblNameEn:'नाम (अंग्रेज़ी में)',
       phNameHi:'जैसे रमेश कुमार', phNameEn:'जैसे Ramesh Kumar',
-      nameHint:'कोई एक भरें — दूसरा अपने आप सुझाया जाएगा (ज़रूरत हो तो सुधार लें)।',
+      nameHint:'नाम अंग्रेज़ी में लिखें — हिंदी नाम अपने आप भर जाएगा (ज़रूरत हो तो सुधार लें)।',
       lblParent:'माता/पिता (किसकी संतान)', optNoParent:'— कोई नहीं (नया मूल) —',
       bdayToday:'आज {name} का जन्मदिन है!', bdayAge:'{n} वर्ष के हुए', bdayWish:'शुभकामनाएँ दें!', bdayClose:'बंद करें',
       legAdd:'＋  दबाने से उस व्यक्ति के नीचे नया बच्चा जुड़ता है।', legEdit:'✎  दबाने से उस व्यक्ति का नाम और जानकारी (फ़ोटो, जन्म तिथि, फ़ोन आदि) बदल सकते हैं।',
@@ -1169,7 +1169,7 @@
     if (ph) { pv.src = ph; pv.style.display = 'block'; } else { pv.style.display = 'none'; }
     $('addPanel').open = true;
     $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => $(lang === 'en' ? 'nameEn' : 'nameHi').focus({ preventScroll: true }), 250);
+    setTimeout(() => $('nameEn').focus({ preventScroll: true }), 250);
   }
   function openAdd(parentId) {
     if (!authed) { needLogin(() => openAdd(parentId)); return; }
@@ -1177,7 +1177,7 @@
     $('addPanel').open = true;
     $('parent').value = parentId == null ? '' : String(parentId);
     $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => $(lang === 'en' ? 'nameEn' : 'nameHi').focus({ preventScroll: true }), 250);
+    setTimeout(() => $('nameEn').focus({ preventScroll: true }), 250);
   }
   async function removePerson(p) {
     if (!authed) { needLogin(() => removePerson(p)); return; }
@@ -1219,7 +1219,34 @@
   });
   // ek bhasha me likho, doosri apne aap suggest ho (jab tak user ne usse khud na badla ho)
   $('nameHi').addEventListener('input', () => { touched.hi = true; if (!touched.en) $('nameEn').value = translit($('nameHi').value, 'lat'); });
-  $('nameEn').addEventListener('input', () => { touched.en = true; if (!touched.hi) $('nameHi').value = translit($('nameEn').value, 'dev'); });
+  // English se behtar Hindi: Google Input Tools (sirf naam ke shabd jaate hain, jo pehle se DB me nahi). Fail ho to upar wala local andaaza hi rehta hai.
+  const gCache = new Map(); let gTimer = 0;
+  async function googleHiWord(w) {
+    const k = w.toLowerCase();
+    if (gCache.has(k)) return gCache.get(k);
+    const r = await fetch('https://inputtools.google.com/request?text=' + encodeURIComponent(w) + '&itc=hi-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage');
+    const j = await r.json();
+    const v = (j && j[0] === 'SUCCESS' && j[1] && j[1][0] && j[1][0][1] && j[1][0][1][0]) || null;
+    if (v && /^[ऀ-ॿ]+$/.test(v)) { gCache.set(k, v); return v; }
+    return null;
+  }
+  function refineHindi() {
+    clearTimeout(gTimer);
+    const src = $('nameEn').value;
+    if (!src.trim() || touched.hi) return;
+    gTimer = setTimeout(async () => {
+      try {
+        const parts = await Promise.all(src.split(/(\s+)/).map(async w => {
+          if (!w || /^\s+$/.test(w) || hasDev(w)) return w;
+          if (wmEn2Hi.has(w.toLowerCase())) return wmEn2Hi.get(w.toLowerCase());
+          if (!/^[A-Za-z.'-]+$/.test(w)) return translit(w, 'dev');
+          return (await googleHiWord(w)) || translit(w, 'dev');
+        }));
+        if ($('nameEn').value === src && !touched.hi) $('nameHi').value = parts.join('');   // tab tak user ne kuch badla nahi
+      } catch (e) { /* offline / blocked: local andaaza rehne do */ }
+    }, 400);
+  }
+  $('nameEn').addEventListener('input', () => { touched.en = true; if (!touched.hi) { $('nameHi').value = translit($('nameEn').value, 'dev'); refineHindi(); } });
 
   document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => {
     view = tb.dataset.view; chartScrollLeft = null;
@@ -1290,7 +1317,7 @@
       resetForm();
       if (parentId) collapsed.delete(parentId);
       await load();
-      $(lang === 'en' ? 'nameEn' : 'nameHi').focus({ preventScroll: true });
+      $('nameEn').focus({ preventScroll: true });
     } catch (err) {
       msg(t('errGeneric', { m: err.message }), 'err');
     } finally {
