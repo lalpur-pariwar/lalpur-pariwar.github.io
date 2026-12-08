@@ -1617,7 +1617,7 @@
   function fillFilters() {
     const g = $('fGender'), s = $('fStatus'), kg = g.value, ks = s.value;
     g.textContent = ''; s.textContent = '';
-    [['', 'fAllG'], ['M', 'gM'], ['F', 'gF']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = (v === 'M' ? '♂ ' : v === 'F' ? '♀ ' : '') + t(k); g.appendChild(o); });
+    [['', 'fAllG'], ['M', 'gM'], ['F', 'gF']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = t(k); g.appendChild(o); });
     [['', 'fAllS'], ['alive', 'fAlive'], ['dead', 'fDead']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = t(k); s.appendChild(o); });
     g.value = kg; s.value = ks;
   }
