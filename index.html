@@ -1293,13 +1293,13 @@
     inn.querySelectorAll('ul[style*="--pt"]').forEach(u => u.style.removeProperty('--pt'));
     const cns = [...inn.querySelectorAll('.cn')], maxD = cns.reduce((m, c) => Math.max(m, Number(c.dataset.d || 0)), 0);
     // har peedhi ke saare cards (stack wale bhi) ke neeche se agli peedhi shuru ho, taaki band me koi card bahar na nikle
-    for (let d = 0; d < maxD; d++) {
+    for (let pass = 0; pass < 3; pass++) for (let d = 0; d < maxD; d++) {
       let M = -1e9; cns.forEach(c => { if (Number(c.dataset.d || 0) === d) M = Math.max(M, c.getBoundingClientRect().bottom); });
       cns.forEach(c => {
         if (Number(c.dataset.d || 0) !== d) return;
         const sub = c.parentElement.querySelector(':scope > ul'), first = sub && sub.querySelector(':scope > li > .cn'); if (!first) return;
         const sh = (M + 34 - first.getBoundingClientRect().top) / z;
-        if (sh > 1) sub.style.setProperty('--pt', (20 + sh) + 'px');
+        if (sh > 1) sub.style.setProperty('--pt', ((parseFloat(sub.style.getPropertyValue('--pt')) || 20) + sh) + 'px');
       });
     }
     const ir = inn.getBoundingClientRect();
