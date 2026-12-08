@@ -280,6 +280,21 @@
   body.tree-min #tools2 { display:none; }
   @media print { #tools2 { display:none !important; } }
 
+  .nm.lk { cursor:pointer; }
+  .nm.lk:hover, .nm.lk:focus-visible { text-decoration:underline; text-decoration-style:dotted; }
+  #pd { width:min(94vw,480px); }
+  #pd .aphd { padding:12px 14px; margin:0; }
+  #pdBody { padding:0 14px 14px; max-height:72vh; overflow:auto; }
+  .pdh { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
+  .pdh .av { width:72px; height:72px; font-size:2rem; flex:none; }
+  .pdh .pdn { font-size:1.2rem; font-weight:800; overflow-wrap:anywhere; }
+  .pdh .pds { color:var(--muted); font-size:.88rem; }
+  .pdr { display:flex; gap:10px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:.95rem; }
+  .pdr .pk { flex:none; width:104px; color:var(--muted); font-weight:700; }
+  .pdr .pv { flex:1; overflow-wrap:anywhere; }
+  .pdr a, .pdr .plk { color:#7a4b00; font-weight:700; cursor:pointer; text-decoration:underline; background:none; border:0; padding:0; font:inherit; }
+  .pda { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  @media print { #pd { display:none !important; } }
   #occ { width:min(94vw,520px); }
   #occ .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
   #occ select { margin:0 14px 8px; width:calc(100% - 28px); }
@@ -318,6 +333,10 @@
   <div id="apList"></div>
 </dialog>
 <div id="bday" role="status" aria-live="polite" hidden></div>
+<dialog id="pd" aria-labelledby="pdTitle">
+  <div class="aphd"><h2 id="pdTitle"></h2><button type="button" id="pdClose" class="ib" aria-label="Close">✕</button></div>
+  <div id="pdBody"></div>
+</dialog>
 <dialog id="occ" aria-labelledby="occTitle">
   <div class="aphd"><h2 id="occTitle"></h2><button type="button" id="occClose" class="ib" aria-label="Close">✕</button></div>
   <select id="occSel" aria-label=""></select>
@@ -493,7 +512,7 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
-      occBtn:'🎂 Birthdays & Barsi', occTitle:'🎂 Birthdays & 🕊️ Barsi', occNext:'Next 30 days', occNone:'Nothing in this period.',
+      occBtn:'🎂 Birthdays & Barsi', occTitle:'🎂 Birthdays & 🕊️ Barsi', occNext:'Next 30 days', occNone:'Nothing in this period.', pdTitle:'Details', pdOpen:'Open details of {name}', pdGen:'Generation {n}', pdParent:'Parent', pdSpouse:'Spouse', pdBorn:'Born', pdDied:'Died', pdAge:'{n} years', pdPhone:'Mobile', pdEmail:'Email', pdAddr:'Address', pdNotes:'Notes', pdKids:'Children', pdSibs:'Siblings', pdNoMore:'No more details added yet.', pdLin:'🧬 Direct lineage', pdEdit:'✎ Edit',
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
@@ -557,7 +576,7 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
-      occBtn:'🎂 जन्मदिन व बरसी', occTitle:'🎂 जन्मदिन और 🕊️ बरसी', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।',
+      occBtn:'🎂 जन्मदिन व बरसी', occTitle:'🎂 जन्मदिन और 🕊️ बरसी', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।', pdTitle:'विवरण', pdOpen:'{name} का विवरण खोलें', pdGen:'पीढ़ी {n}', pdParent:'माता/पिता', pdSpouse:'जीवनसाथी', pdBorn:'जन्म', pdDied:'मृत्यु', pdAge:'{n} वर्ष', pdPhone:'मोबाइल', pdEmail:'ईमेल', pdAddr:'पता', pdNotes:'टिप्पणी', pdKids:'संतान', pdSibs:'भाई-बहन', pdNoMore:'अभी और विवरण नहीं जोड़ा गया।', pdLin:'🧬 सीधी वंश-रेखा', pdEdit:'✎ बदलें',
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
@@ -1073,13 +1092,51 @@
       acts.append(mkLin(p), mkEdit(p), add, rm);
       return acts;
     };
+    const openDetail = p => {
+      const box = $('pdBody'); box.textContent = '';
+      $('pdTitle').textContent = t('pdTitle');
+      const hd = document.createElement('div'); hd.className = 'pdh'; hd.appendChild(mkAv(p));
+      const hi = document.createElement('div');
+      const hn = document.createElement('div'); hn.className = 'pdn'; hn.textContent = dn(p); addGs(hn, p);
+      const hs = document.createElement('div'); hs.className = 'pds'; hs.textContent = t('pdGen', { n: (depthOf.get(p.id) || 0) + 1 }) + (p.is_deceased ? ' · 🕊️ ' + t('deceased') : '');
+      hi.append(hn, hs); hd.appendChild(hi); box.appendChild(hd);
+      let rows = 0;
+      const row = (k, v) => { const r = document.createElement('div'); r.className = 'pdr'; const a = document.createElement('div'); a.className = 'pk'; a.textContent = k; const b = document.createElement('div'); b.className = 'pv'; b.append(...[].concat(v)); r.append(a, b); box.appendChild(r); rows++; };
+      const link = q => { const b = document.createElement('button'); b.type = 'button'; b.className = 'plk'; b.textContent = dn(q); b.onclick = () => openDetail(q); return b; };
+      const sep = () => document.createTextNode(', ');
+      const many = arr => arr.flatMap((q, i) => i ? [sep(), link(q)] : [link(q)]);
+      const yrs = (a, b) => { const x = new Date(a), y = b ? new Date(b) : new Date(); let n = y.getFullYear() - x.getFullYear(); if (y.getMonth() < x.getMonth() || (y.getMonth() === x.getMonth() && y.getDate() < x.getDate())) n--; return n; };
+      const par = byId.get(p.parent_id);
+      if (par) row(t('pdParent'), link(par));
+      if (p.spouse_name) row(t('pdSpouse'), p.spouse_name);
+      if (p.birth_date) row(t('pdBorn'), fmtDate(p.birth_date) + (!p.is_deceased || p.death_date ? (() => { const n = yrs(p.birth_date, p.is_deceased ? p.death_date : null); return n >= 0 && n < 130 ? ' (' + t('pdAge', { n }) + ')' : ''; })() : ''));
+      if (p.is_deceased && p.death_date) row(t('pdDied'), fmtDate(p.death_date));
+      if (p.phone) { const a = document.createElement('a'); a.href = 'tel:' + p.phone.replace(/[^0-9+]/g, ''); a.textContent = p.phone; row(t('pdPhone'), a); }
+      if (p.email) { const a = document.createElement('a'); a.href = 'mailto:' + p.email; a.textContent = p.email; row(t('pdEmail'), a); }
+      if (p.address) row(t('pdAddr'), p.address);
+      if (p.notes) row(t('pdNotes'), p.notes);
+      const ch = kids.get(p.id) || []; if (ch.length) row(t('pdKids') + ' (' + ch.length + ')', many(ch));
+      const sb = par ? (kids.get(par.id) || []).filter(x => x.id !== p.id) : []; if (sb.length) row(t('pdSibs') + ' (' + sb.length + ')', many(sb));
+      if (!rows) { const e = document.createElement('div'); e.className = 'pds'; e.style.padding = '8px 0'; e.textContent = t('pdNoMore'); box.appendChild(e); }
+      const ac = document.createElement('div'); ac.className = 'pda';
+      const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'btn ghost'; bl.textContent = t('pdLin'); bl.onclick = () => { $('pd').close(); mkLin(p).onclick(); };
+      const be = document.createElement('button'); be.type = 'button'; be.className = 'btn ghost'; be.textContent = t('pdEdit'); be.onclick = () => { $('pd').close(); openEdit(p); };
+      ac.append(bl, be); box.appendChild(ac);
+      if (!$('pd').open) $('pd').showModal();
+      box.scrollTop = 0;
+    };
+    const lkNm = (nm, p) => {   // naam par click / Enter => poora vivaran
+      nm.classList.add('lk'); nm.tabIndex = 0; nm.setAttribute('role', 'button'); nm.title = t('pdOpen', { name: dn(p) });
+      nm.onclick = () => openDetail(p);
+      nm.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(p); } };
+    };
     const addGs = (el, p) => {   // naam ke saamne ♂ / ♀
       if (p.gender !== 'M' && p.gender !== 'F') return;
       const s = document.createElement('span'); s.className = 'gs ' + (p.gender === 'M' ? 'm' : 'f'); s.textContent = p.gender === 'M' ? '♂' : '♀';
       s.title = t(p.gender === 'M' ? 'gM' : 'gF'); s.setAttribute('aria-label', s.title); el.appendChild(s);
     };
     const nameWithBadge = (p, n) => {
-      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p);
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p); lkNm(nm, p);
       if (n) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = (n === 1 && I18N[lang].kid1) ? t('kid1') : t('kids', { n }); nm.appendChild(b); }
       return nm;
     };
@@ -1193,7 +1250,7 @@
         { const lc = tagLin(box, p); if (lc) li.style.setProperty('--lc', lc); }
         if (!act && list.length > 1) box.appendChild(mkHandle(p));
         box.appendChild(mkAv(p));
-        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p); box.appendChild(nm);
+        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p); lkNm(nm, p); box.appendChild(nm);
         const m = mkMeta(p); if (m) box.appendChild(m);
         box.appendChild(mkActs(p));
         if (children.length) {
@@ -1706,6 +1763,8 @@
   $('occBtn').onclick = () => needLogin(openOcc);
   $('occSel').onchange = renderOcc;
   $('occClose').onclick = () => $('occ').close();
+  $('pdClose').onclick = () => $('pd').close();
+  $('pd').addEventListener('click', e => { if (e.target === $('pd')) $('pd').close(); });
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
