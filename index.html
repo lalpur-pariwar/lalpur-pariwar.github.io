@@ -560,6 +560,7 @@
   <details class="add" id="addPanel">
     <summary><span id="sum"></span><button type="button" id="formToggle" class="treebtn" style="margin-left:auto"></button><button type="button" id="treeToggle" class="treebtn" style="margin-left:0"></button></summary>
     <form id="f">
+      <div id="parNote" class="lgnote ok full" hidden><div class="lgn-t" id="parNoteT"></div><button type="button" class="btn ghost" id="parX" style="margin-top:6px">✕</button></div>
       <div id="formNote" class="lgnote full" hidden><div class="lgn-t" id="formNoteT"></div><div class="lgn-b" id="formNoteB"></div></div>
       <label><span data-i18n="lblNameEn"></span>
         <input id="nameEn" maxlength="100" autocomplete="off" data-i18n-ph="phNameEn" lang="en">
@@ -712,7 +713,7 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
-      occBtn:'🎂 Birthdays', occTitle:'🎂 Birthdays', occNext:'Next 30 days', occNone:'Nothing in this period.', pdTitle:'Details', pdZoom:'Click to enlarge photo', pdShrink:'Click to make photo smaller', pdOpen:'Open details of {name}', pdGen:'Generation {n}', pdParent:'Parent', pdSpouse:'Spouse', pdBorn:'Born', pdDied:'Died', pdAge:'{n} years', pdPhone:'Mobile', pdEmail:'Email', pdAddr:'District / Address', pdNotes:'Notes', pdKids:'Children', pdSibs:'Siblings', pdNoMore:'No more details added yet.', pdLin:'🧬 Direct lineage', pdEdit:'✎ Edit', pdAddKid:'➕ Add child', pdAddSib:'➕ Add brother/sister',
+      occBtn:'🎂 Birthdays', occTitle:'🎂 Birthdays', occNext:'Next 30 days', occNone:'Nothing in this period.', pdTitle:'Details', pdZoom:'Click to enlarge photo', pdShrink:'Click to make photo smaller', pdOpen:'Open details of {name}', pdGen:'Generation {n}', pdParent:'Parent', pdSpouse:'Spouse', pdBorn:'Born', pdDied:'Died', pdAge:'{n} years', pdPhone:'Mobile', pdEmail:'Email', pdAddr:'District / Address', pdNotes:'Notes', pdKids:'Children', pdSibs:'Siblings', pdNoMore:'No more details added yet.', pdLin:'🧬 Direct lineage', pdEdit:'✎ Edit', pdAddKid:'➕ Add child', pdAddSib:'➕ Add brother/sister', pdAddPar:'⬆️ Add father/mother', parFor:'⬆️ Adding father/mother of {name} — choose gender: Male = father, Female = mother', parNeedG:'Please choose gender (Male = father, Female = mother)', parFather:'father', parMother:'mother', parAdded:'{name} added as {rel} of {child}', parSum:'{name} ({rel} of {child})',
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
@@ -776,7 +777,7 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
-      occBtn:'🎂 जन्मदिन', occTitle:'🎂 जन्मदिन', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।', pdTitle:'विवरण', pdZoom:'फ़ोटो बड़ी करने के लिए क्लिक करें', pdShrink:'फ़ोटो छोटी करने के लिए क्लिक करें', pdOpen:'{name} का विवरण खोलें', pdGen:'पीढ़ी {n}', pdParent:'माता/पिता', pdSpouse:'जीवनसाथी', pdBorn:'जन्म', pdDied:'मृत्यु', pdAge:'{n} वर्ष', pdPhone:'मोबाइल', pdEmail:'ईमेल', pdAddr:'ज़िला / पता', pdNotes:'टिप्पणी', pdKids:'संतान', pdSibs:'भाई-बहन', pdNoMore:'अभी और विवरण नहीं जोड़ा गया।', pdLin:'🧬 सीधी वंश-रेखा', pdEdit:'✎ बदलें', pdAddKid:'➕ बच्चा जोड़ें', pdAddSib:'➕ भाई/बहन जोड़ें',
+      occBtn:'🎂 जन्मदिन', occTitle:'🎂 जन्मदिन', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।', pdTitle:'विवरण', pdZoom:'फ़ोटो बड़ी करने के लिए क्लिक करें', pdShrink:'फ़ोटो छोटी करने के लिए क्लिक करें', pdOpen:'{name} का विवरण खोलें', pdGen:'पीढ़ी {n}', pdParent:'माता/पिता', pdSpouse:'जीवनसाथी', pdBorn:'जन्म', pdDied:'मृत्यु', pdAge:'{n} वर्ष', pdPhone:'मोबाइल', pdEmail:'ईमेल', pdAddr:'ज़िला / पता', pdNotes:'टिप्पणी', pdKids:'संतान', pdSibs:'भाई-बहन', pdNoMore:'अभी और विवरण नहीं जोड़ा गया।', pdLin:'🧬 सीधी वंश-रेखा', pdEdit:'✎ बदलें', pdAddKid:'➕ बच्चा जोड़ें', pdAddSib:'➕ भाई/बहन जोड़ें', pdAddPar:'⬆️ पिता/माता जोड़ें', parFor:'⬆️ {name} के पिता/माता जोड़ रहे हैं — लिंग चुनें: पुरुष = पिता, महिला = माता', parNeedG:'कृपया लिंग चुनें (पुरुष = पिता, महिला = माता)', parFather:'पिता', parMother:'माता', parAdded:'{name} को {child} का/की {rel} जोड़ा गया', parSum:'{name} ({child} के {rel})',
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
@@ -952,6 +953,7 @@
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
   let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
+  let addParentOf = null;   // root vyakti ka id jiske upar naya parent jodna hai
   let drag = null;
   // ✎ edit mode: login ke baad bhi default "dekhne" wala saaf page; button se ✎ ＋ ✕ aur form khulte hain
   let editMode = false; try { editMode = localStorage.getItem('editMode') === '1'; } catch (e) {}
@@ -1474,6 +1476,7 @@
       const be = document.createElement('button'); be.type = 'button'; be.className = 'btn ghost'; be.textContent = t('pdEdit'); be.onclick = () => { $('pd').close(); openEdit(p); };
       ac.append(bl, be);
       { const ak = document.createElement('button'); ak.type = 'button'; ak.className = 'btn ghost'; ak.textContent = t('pdAddKid'); ak.title = t('actAddChild', { name: dn(p) }); ak.onclick = () => { $('pd').close(); openAdd(p.id); }; ac.appendChild(ak);
+        if (p.parent_id == null) { const ap = document.createElement('button'); ap.type = 'button'; ap.className = 'btn ghost'; ap.textContent = t('pdAddPar'); ap.onclick = () => { $('pd').close(); openAddParent(p); }; ac.appendChild(ap); }
         if (p.parent_id != null && byId.get(p.parent_id)) { const as = document.createElement('button'); as.type = 'button'; as.className = 'btn ghost'; as.textContent = t('pdAddSib'); as.onclick = () => { $('pd').close(); openAdd(p.parent_id); }; ac.appendChild(as); } }
       { const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn ghost'; fb.textContent = t('tabMe'); fb.onclick = () => { $('pd').close(); if (focusId != null && focusId !== p.id) focusHist.push(focusId); focusId = p.id; view = 'me'; try { localStorage.setItem('view', view); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; ac.appendChild(fb); }
       if (p.id !== meId) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn ghost'; mb.textContent = t('meIsMe'); mb.onclick = () => { $('pd').close(); setMeHere(p.id); }; ac.appendChild(mb); }
@@ -1953,7 +1956,7 @@
     $('preview').style.display = 'none';
     touched.hi = touched.en = false;
   }
-  function cancelEdit() { editingId = null; setEditUI(false); resetForm(); msg(''); render(); }
+  function cancelEdit() { editingId = null; setEditUI(false); resetForm(); setParMode(null); msg(''); render(); }
   function mkEdit(p) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'ib'; b.textContent = '✎';
@@ -1981,10 +1984,22 @@
     $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(() => $('nameEn').focus({ preventScroll: true }), 250);
   }
+  function setParMode(p) {
+    addParentOf = p ? p.id : null;
+    $('parNote').hidden = !p;
+    if (p) $('parNoteT').textContent = t('parFor', { name: dn(p) });
+    $('parent').disabled = !!p;
+  }
+  function openAddParent(p) {
+    if (!authed) { needLogin(() => openAddParent(p)); return; }
+    openAdd(null);
+    setParMode(p);
+  }
   function openAdd(parentId) {
     if (!authed) { needLogin(() => openAdd(parentId)); return; }
     if (!editMode) setEdit(true);
     if (editingId != null) cancelEdit();
+    setParMode(null);
     $('addPanel').open = true;
     $('parent').value = parentId == null ? '' : String(parentId);
     $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2392,11 +2407,16 @@
   $('pdClose').onclick = () => $('pd').close();
   $('pd').addEventListener('click', e => { if (e.target === $('pd')) $('pd').close(); });
 
+  $('parX').onclick = () => setParMode(null);
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!authed) { needLogin(null); return; }
     const hi = $('nameHi').value.trim(), en = $('nameEn').value.trim();
     if (!hi && !en) { msg(t('errNeedName'), 'err'); return; }
+    const adoptP = addParentOf != null ? people.find(x => x.id === addParentOf) : null;
+    const adopt = editingId == null && adoptP && adoptP.parent_id == null ? adoptP : null;
+    if (editingId == null && addParentOf != null && !adopt) setParMode(null);
+    if (adopt && !$('gender').value) { msg(t('parNeedG'), 'err'); $('gender').focus(); return; }
     { const d = findDups(); if (d.same.length && !confirm(t('dupAsk', { name: dn(d.same[0]) }))) return; }
     const ph = $('phone').value.trim();
     if (ph && !/^[0-9+() -]{6,20}$/.test(ph)) { msg(t('errPhone'), 'err'); return; }
@@ -2414,7 +2434,7 @@
         if (up.error) throw new Error(t('errPhotoUp', { m: up.error.message }));
         photo_url = sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
       }
-      const parentId = $('parent').value ? Number($('parent').value) : null;
+      const parentId = adopt ? null : ($('parent').value ? Number($('parent').value) : null);
       const payload = {
         name: hi || en, name_hi: hi || null, name_en: en || null,
         parent_id: parentId,
@@ -2429,6 +2449,7 @@
         notes: $('notes').value.trim() || null
       };
       const shown = lang === 'en' ? (en || hi) : (hi || en);
+      const rel = adopt ? t($('gender').value === 'F' ? 'parMother' : 'parFather') : '';
       let error;
       const queued = role !== 'master';
       if (editingId != null) {
@@ -2437,12 +2458,20 @@
         else ({ error } = await sb.from('people').update(payload).eq('id', editingId));
       } else {
         payload.photo_url = photo_url;
-        if (queued) await submitChange('insert', null, payload, shown);
+        if (adopt) {
+          if (queued) await submitChange('insert', null, Object.assign({ adopt_child: adopt.id }, payload), t('parSum', { name: shown, rel, child: dn(adopt) }));
+          else {
+            const ins = await sb.from('people').insert(payload).select('id').single();
+            error = ins.error;
+            if (!error) ({ error } = await sb.from('people').update({ parent_id: ins.data.id }).eq('id', adopt.id).is('parent_id', null));
+          }
+        } else if (queued) await submitChange('insert', null, payload, shown);
         else ({ error } = await sb.from('people').insert(payload));
       }
       if (error) throw new Error(error.message);
       msg('');
-      toast(queued ? queuedMsg() : t(editingId != null ? 'toastSaved' : 'toastAdded', { name: shown }));
+      toast(queued ? queuedMsg() : adopt ? t('parAdded', { name: shown, rel, child: dn(adopt) }) : t(editingId != null ? 'toastSaved' : 'toastAdded', { name: shown }));
+      if (adopt) setParMode(null);
       if (editingId != null) { editingId = null; setEditUI(false); }
       resetForm();
       if (parentId) collapsed.delete(parentId);

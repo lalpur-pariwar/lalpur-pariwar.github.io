@@ -316,3 +316,45 @@ alter table public.people add column if not exists gender text check (gender is 
 grant select (gender) on public.people to anon;
 grant update (gender) on public.people to authenticated;
 -- (_apply_change ko regexp_replace se patch kiya gaya: insert column list + values + update set me gender)
+
+-- ===== v12 (08-Dec-2026): single admin contact, editable by master =====
+-- app_settings key 'admin' = {name_hi,name_en,phone,wa,updated_at}; only ONE row (single key) => only one admin at a time.
+create or replace function public.set_admin(p_name_hi text, p_name_en text, p_phone text, p_wa text default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v jsonb;
+begin
+  if not public.is_master() then raise exception 'Only master can change admin'; end if;
+  p_phone := regexp_replace(coalesce(p_phone, ''), '\D', '', 'g');
+  if length(p_phone) = 12 and left(p_phone, 2) = '91' then p_phone := substr(p_phone, 3); end if;
+  if p_phone !~ '^[6-9][0-9]{9}$' then raise exception 'Invalid mobile number'; end if;
+  p_wa := regexp_replace(coalesce(p_wa, ''), '\D', '', 'g');
+  if length(p_wa) = 12 and left(p_wa, 2) = '91' then p_wa := substr(p_wa, 3); end if;
+  if p_wa = '' then p_wa := p_phone; end if;
+  if p_wa !~ '^[6-9][0-9]{9}$' then raise exception 'Invalid WhatsApp number'; end if;
+  if coalesce(trim(p_name_hi), '') = '' and coalesce(trim(p_name_en), '') = '' then raise exception 'Admin name required'; end if;
+  v := jsonb_build_object('name_hi', left(trim(coalesce(p_name_hi, '')), 60), 'name_en', left(trim(coalesce(p_name_en, '')), 60), 'phone', p_phone, 'wa', p_wa, 'updated_at', now());
+  insert into public.app_settings(key, value) values ('admin', v)
+  on conflict (key) do update set value = excluded.value;
+  return v;
+end $$;
+revoke all on function public.set_admin(text, text, text, text) from public, anon;
+grant execute on function public.set_admin(text, text, text, text) to authenticated;
+insert into public.app_settings(key, value) values ('admin', '{"name_hi":"मिट्ठू","name_en":"Mitthu","phone":"9199584708","wa":"9199584708"}'::jsonb)
+on conflict (key) do nothing;
+
+-- ===== v13 (08-Dec-2026): family name editable by master (app_settings 'family' = {name_hi,name_en}) =====
+create or replace function public.set_family(p_name_hi text, p_name_en text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v jsonb;
+begin
+  if not public.is_master() then raise exception 'Only master can change family name'; end if;
+  if coalesce(trim(p_name_hi), '') = '' and coalesce(trim(p_name_en), '') = '' then raise exception 'Family name required'; end if;
+  v := jsonb_build_object('name_hi', left(trim(coalesce(p_name_hi, '')), 60), 'name_en', left(trim(coalesce(p_name_en, '')), 60), 'updated_at', now());
+  insert into public.app_settings(key, value) values ('family', v)
+  on conflict (key) do update set value = excluded.value;
+  return v;
+end $$;
+revoke all on function public.set_family(text, text) from public, anon;
+grant execute on function public.set_family(text, text) to authenticated;
+insert into public.app_settings(key, value) values ('family', '{"name_hi":"लालपुर परिवार","name_en":"Lalpur Pariwar"}'::jsonb)
+on conflict (key) do nothing;
