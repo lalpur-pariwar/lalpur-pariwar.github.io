@@ -1217,6 +1217,7 @@
     if (seq !== loadSeq) return;   // naya load chal chuka hai, ye purana jawab hai
     if (error) { toast(t('errLoad', { m: error.message })); return; }
     people = data;
+    if (authed && !people.length && !editMode) setEdit(true);   // naya parivar: khaali tree par seedha "naya naam jodein" dikhe
     render();
     if ($('mapDlg').open && typeof openMap === 'function') openMap();   // login ke baad pata aaya to naksha taaza karo
   }
