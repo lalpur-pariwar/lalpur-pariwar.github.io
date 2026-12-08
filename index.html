@@ -1096,6 +1096,14 @@
     ['adminWa', 'adminLgWa'].forEach(id => { $(id).href = 'https://wa.me/91' + wa; });
   }
   window.__renderAdmin = renderAdmin; renderAdmin();
+  // chaudi screen par admin box header me absolute hai: header itna lamba rahe ki box neeche ke buttons (form/vriksh) par na chadhe
+  function fitAdmin() {
+    const b = $('adminBox'), h = b && b.parentElement; if (!h) return;
+    h.style.minHeight = '';
+    if (getComputedStyle(b).position === 'absolute' && b.offsetParent === h) h.style.minHeight = (b.offsetTop + b.offsetHeight + 10) + 'px';
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitAdmin).observe($('adminBox'));
+  window.addEventListener('resize', fitAdmin); fitAdmin();
   function renderFamily() { document.title = t('title'); $('famH1').textContent = t('h1'); }
   $('famEdit').onclick = () => {
     if (role !== 'master') return;
