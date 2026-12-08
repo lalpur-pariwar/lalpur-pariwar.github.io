@@ -2045,11 +2045,13 @@
   const distMatch = qRaw => {
     const q = qRaw.trim().toLowerCase(); if (q.length < 1) return [];
     const dev = /[\u0900-\u097F]/.test(q), out = [], out2 = [];
+    // Hindi me likha: Latin me badlo, phir vyanjan ka dhaancha milao (हज़ा → hz → Hazaribag, पट → pt → Patna)
+    const skel = x => x.toLowerCase().replace(/z/g, 'j').replace(/v/g, 'w').replace(/q/g, 'k').replace(/[aeiouyh\s.'()\-]/g, '');
+    let qs = ''; if (dev) { try { qs = skel(translit(q, 'lat')); } catch (x) { qs = ''; } if (!qs) return []; }
     distAll().forEach(e => {
-      let hay = e.k;
-      if (dev) { if (e.hi == null) { try { e.hi = translit(e.d, 'dev') || ''; } catch (x) { e.hi = ''; } } hay = e.hi; }
-      const words = hay.split(/[\s()\-]+/);
-      if (hay.startsWith(q) || words.some(w => w.startsWith(q))) out.push(e); else if (q.length >= 3 && hay.includes(q)) out2.push(e);
+      const words = e.k.split(/[\s()\-]+/).filter(Boolean);
+      if (dev) { if (words.some(w => skel(w).startsWith(qs))) out.push(e); return; }
+      if (e.k.startsWith(q) || words.some(w => w.startsWith(q))) out.push(e); else if (q.length >= 3 && e.k.includes(q)) out2.push(e);
     });
     return out.concat(out2).slice(0, 15);
   };
