@@ -279,6 +279,17 @@
   #tools2 .fl { font-size:.8rem; color:var(--muted); }
   body.tree-min #tools2 { display:none; }
   @media print { #tools2 { display:none !important; } }
+
+  #occ { width:min(94vw,520px); }
+  #occ .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+  #occ select { margin:0 14px 8px; width:calc(100% - 28px); }
+  #occList { padding:0 14px 14px; max-height:60vh; overflow:auto; }
+  .oc { display:flex; gap:10px; align-items:center; padding:8px 4px; border-bottom:1px dashed var(--line); }
+  .oc .od { flex:none; min-width:58px; text-align:center; font-weight:800; border-radius:10px; padding:4px 6px; background:#f4eee0; }
+  .oc.today .od { background:#ffd54f; }
+  .oc.dead .od { background:#e8e8ee; }
+  .oc .ot { flex:1; }
+  .oc .oi { font-size:.8rem; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -307,6 +318,11 @@
   <div id="apList"></div>
 </dialog>
 <div id="bday" role="status" aria-live="polite" hidden></div>
+<dialog id="occ" aria-labelledby="occTitle">
+  <div class="aphd"><h2 id="occTitle"></h2><button type="button" id="occClose" class="ib" aria-label="Close">✕</button></div>
+  <select id="occSel" aria-label=""></select>
+  <div id="occList"></div>
+</dialog>
 <dialog id="login" aria-labelledby="lgTitle">
   <form id="lgForm" method="dialog">
     <h2 id="lgTitle" data-i18n="loginTitle"></h2>
@@ -406,6 +422,7 @@
     <select id="fStatus" data-i18n-aria="fltStatus"></select>
     <select id="fGen" data-i18n-aria="fltGen"></select>
     <button class="btn ghost" id="fClear" type="button" data-i18n="fltClear" hidden></button>
+    <button class="btn ghost" id="occBtn" type="button" data-i18n="occBtn"></button>
   </div>
 
   <div id="treeWrap"><div id="state"></div></div>
@@ -476,6 +493,9 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
+      occBtn:'🎂 Birthdays & Barsi', occTitle:'🎂 Birthdays & 🕊️ Barsi', occNext:'Next 30 days', occNone:'Nothing in this period.',
+      occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
+      occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
       fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
@@ -537,6 +557,9 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
+      occBtn:'🎂 जन्मदिन व बरसी', occTitle:'🎂 जन्मदिन और 🕊️ बरसी', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।',
+      occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
+      occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
       fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
@@ -1625,6 +1648,53 @@
   ['fGender', 'fStatus', 'fGen'].forEach(id => $(id).addEventListener('change', render));
   $('fClear').onclick = () => { $('fGender').value = ''; $('fStatus').value = ''; $('fGen').value = ''; render(); };
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { fillFilters(); }));
+
+  /* ================= janamdin + barsi panel ================= */
+  function occEvents() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const ev = [];
+    const nextOf = iso => {
+      const m = Number(iso.slice(5, 7)) - 1, d = Number(iso.slice(8, 10));
+      let dt = new Date(today.getFullYear(), m, d); if (dt < today) dt = new Date(today.getFullYear() + 1, m, d);
+      return dt;
+    };
+    people.forEach(p => {
+      if (p.birth_date && !p.is_deceased) { const dt = nextOf(p.birth_date); ev.push({ t: 'b', p, dt, n: dt.getFullYear() - Number(p.birth_date.slice(0, 4)) }); }
+      if (p.is_deceased && p.death_date) { const dt = nextOf(p.death_date); ev.push({ t: 'd', p, dt, n: dt.getFullYear() - Number(p.death_date.slice(0, 4)) }); }
+    });
+    return { ev, today };
+  }
+  function renderOcc() {
+    const { ev, today } = occEvents(), sel = $('occSel').value, box = $('occList'); box.textContent = '';
+    let list;
+    if (sel === 'next') list = ev.filter(e => (e.dt - today) / 864e5 <= 30);
+    else { const m = Number(sel); list = ev.filter(e => e.dt.getMonth() === m); }
+    list.sort((a, b) => sel === 'next' ? a.dt - b.dt : (a.dt.getDate() - b.dt.getDate()) || (a.dt - b.dt));
+    if (!list.length) { const e = document.createElement('div'); e.className = 'oc'; e.textContent = t('occNone'); box.appendChild(e); return; }
+    list.forEach(e => {
+      const days = Math.round((e.dt - today) / 864e5);
+      const row = document.createElement('div'); row.className = 'oc' + (days === 0 ? ' today' : '') + (e.t === 'd' ? ' dead' : '');
+      const od = document.createElement('div'); od.className = 'od';
+      od.textContent = String(e.dt.getDate()).padStart(2, '0') + ' ' + e.dt.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short' });
+      const ot = document.createElement('div'); ot.className = 'ot';
+      const main = document.createElement('div');
+      const nm = dn(e.p), ok = e.n > 0 && e.n < 130;
+      main.textContent = e.t === 'b' ? (ok ? t('occB', { name: nm, n: e.n }) : t('occB0', { name: nm })) : (ok ? t('occD', { name: nm, n: e.n }) : t('occD0', { name: nm }));
+      const oi = document.createElement('div'); oi.className = 'oi';
+      oi.textContent = days === 0 ? t('occToday') : days === 1 ? t('occTom') : t('occIn', { n: days });
+      ot.append(main, oi); row.append(od, ot); box.appendChild(row);
+    });
+  }
+  function openOcc() {
+    $('occTitle').textContent = t('occTitle');
+    const s = $('occSel'); s.textContent = '';
+    const o0 = document.createElement('option'); o0.value = 'next'; o0.textContent = t('occNext'); s.appendChild(o0);
+    for (let m = 0; m < 12; m++) { const o = document.createElement('option'); o.value = String(m); o.textContent = new Date(2000, m, 1).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'long' }); s.appendChild(o); }
+    s.value = 'next'; renderOcc(); $('occ').showModal();
+  }
+  $('occBtn').onclick = () => needLogin(openOcc);
+  $('occSel').onchange = renderOcc;
+  $('occClose').onclick = () => $('occ').close();
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
