@@ -264,6 +264,14 @@
   #dupNote.warn { background:#fdecea; color:#8a1c12; border:1px solid #e57373; }
   #dupNote.info { background:#fff6dd; color:#6b4a00; border:1px solid #e0b34a; }
   #dupNote[hidden] { display:none; }
+
+  .ib.lnb { font-size:1rem; }
+  #linBar { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:4px 0 8px; padding:8px 12px; border-radius:12px; background:#fff6dd; border:2px solid #e0a100; font-size:.92rem; }
+  #linBar b { font-weight:800; }
+  #linBar button { min-height:34px; padding:0 12px; border:1px solid #c58a00; border-radius:999px; background:#fff; cursor:pointer; font-weight:700; }
+  .linon { outline:3px solid #e0a100; outline-offset:2px; }
+  body.tree-min #linBar { display:none; }
+  @media print { #linBar button { display:none !important; } }
 </style>
 </head>
 <body>
@@ -453,6 +461,7 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
+      linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
       prtTip:'In the print window choose "Save as PDF" as the printer.'
@@ -511,6 +520,7 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
+      linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
       prtTip:'प्रिंट विंडो में प्रिंटर की जगह "Save as PDF" चुनें।'
@@ -657,6 +667,7 @@
   const collapsed = new Set();
   let view = 'list';
   let chartScrollLeft = null;
+  let linId = null, linJump = false;   // 🧬 seedhi lineage: chuna hua insaan
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
   let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
@@ -938,8 +949,25 @@
     }
     $('count').textContent = q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
 
+    // 🧬 seedhi lineage: dada-pardada tak ka raasta (chain) + us insaan ke sab vanshaj
+    let linChain = null, linSet = null, linNames = [];
+    if (linId != null && !byId.has(linId)) linId = null;
+    if (linId != null) {
+      linChain = new Set(); const order = [];
+      for (let c = byId.get(linId), g = 0; c && g++ < 100; c = byId.get(c.parent_id)) { linChain.add(c.id); order.unshift(c); }
+      linSet = new Set(linChain);
+      const st = [linId]; while (st.length) { const x = st.pop(); (kids.get(x) || []).forEach(c => { if (!linSet.has(c.id)) { linSet.add(c.id); st.push(c.id); } }); }
+      linNames = order.map(dn);
+    }
     const wrap = $('treeWrap');
     wrap.innerHTML = '';
+    if (linSet) {
+      const lb = document.createElement('div'); lb.id = 'linBar';
+      const tt = document.createElement('b'); tt.textContent = '🧬 ' + t('linBarTxt') + ':';
+      const ch = document.createElement('span'); ch.textContent = linNames.join(' → ') + ' ' + t('linDesc');
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = t('linClear'); x.onclick = () => { linId = null; render(); };
+      lb.append(tt, ch, x); wrap.appendChild(lb);
+    }
     $('expAll').hidden = $('colAll').hidden = (view === 'cards');
     document.querySelector('main').classList.toggle('wide', view === 'chart');
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
@@ -968,6 +996,17 @@
       if (!bits.length) return null;
       const m = document.createElement('div'); m.className = 'meta'; m.textContent = bits.join(' · '); return m;
     };
+    const mkLin = p => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ib lnb'; b.textContent = '🧬';
+      b.title = t('linTip', { name: dn(p) }); b.setAttribute('aria-label', b.title);
+      b.onclick = () => {
+        if (linId === p.id) { linId = null; render(); return; }
+        linId = p.id; linJump = true;
+        for (let c = byId.get(p.parent_id), g = 0; c && g++ < 100; c = byId.get(c.parent_id)) collapsed.delete(c.id);   // raaste ke band hisse khol do
+        render();
+      };
+      return b;
+    };
     const mkActs = p => {
       const acts = document.createElement('div'); acts.className = 'acts';
       const add = document.createElement('button');
@@ -976,7 +1015,7 @@
       const rm = document.createElement('button');
       rm.type = 'button'; rm.className = 'ib rm'; rm.textContent = '✕'; rm.title = t('actRemove', { name: dn(p) }); rm.setAttribute('aria-label', rm.title);
       rm.onclick = () => removePerson(p);
-      acts.append(mkEdit(p), add, rm);
+      acts.append(mkLin(p), mkEdit(p), add, rm);
       return acts;
     };
     const addGs = (el, p) => {   // naam ke saamne ♂ / ♀
@@ -1004,7 +1043,7 @@
     const brCol = b => (b == null || b < 0) ? null : BR_COL[b % BR_COL.length];
     const tagLin = (el, p) => {   // element par rang (--bc), shakha (data-b) aur peedhi (data-d) lagao
       const b = branchOf.has(p.id) ? branchOf.get(p.id) : -1, c = brCol(b);
-      el.dataset.b = String(b); el.dataset.d = String(depthOf.get(p.id) || 0);
+      el.dataset.b = String(b); el.dataset.d = String(depthOf.get(p.id) || 0); el.dataset.pid = String(p.id);
       if (c) { el.style.setProperty('--bc', c); el.classList.add('lin'); }
       return c;
     };
@@ -1046,7 +1085,11 @@
       });
       wrap.appendChild(lg);
     }
-    const applyHi = () => wrap.querySelectorAll('[data-b]').forEach(el => el.classList.toggle('dim', hiBranch != null && el.dataset.b !== '-1' && el.dataset.b !== String(hiBranch)));
+    const applyHi = () => wrap.querySelectorAll('[data-b]').forEach(el => {
+      const pid = Number(el.dataset.pid);
+      el.classList.toggle('dim', (hiBranch != null && el.dataset.b !== '-1' && el.dataset.b !== String(hiBranch)) || (linSet != null && !linSet.has(pid)));
+      el.classList.toggle('linon', !!(linChain && linChain.has(pid)));
+    });
 
     // ---------- List view ----------
     const build = (list, seen) => {
@@ -1152,7 +1195,7 @@
           const rm = document.createElement('button');
           rm.type = 'button'; rm.className = 'ib rm'; rm.textContent = '✕'; rm.title = t('actRemove', { name: dn(c) }); rm.setAttribute('aria-label', rm.title);
           rm.onclick = () => removePerson(c);
-          k.append(ke, rm);
+          k.append(mkLin(c), ke, rm);
           card.appendChild(k);
         });
         grid.appendChild(card);
@@ -1185,6 +1228,7 @@
       wrap.appendChild(buildCards());
     }
     applyHi();
+    if (linJump) { linJump = false; const el = wrap.querySelector('[data-pid="' + linId + '"]'); if (el) setTimeout(() => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }), 60); }
   }
 
   // chart me har peedhi (generation) ki halki dark patti + "पीढ़ी N" label; stack (leaf) wale bachhe bhi apni peedhi ke hisse me gine jaate hain
