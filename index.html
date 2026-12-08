@@ -953,7 +953,7 @@
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
   let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
-  let addParentOf = null, parThenSib = false;   // root vyakti ka id jiske upar naya parent jodna hai
+  let addParentOf = null, parThenSib = false, pendParent = null;   // pendParent: naya bana parent jo list me aate hi form me chuna jaye   // root vyakti ka id jiske upar naya parent jodna hai
   let drag = null;
   // ✎ edit mode: login ke baad bhi default "dekhne" wala saaf page; button se ✎ ＋ ✕ aur form khulte hain
   let editMode = false; try { editMode = localStorage.getItem('editMode') === '1'; } catch (e) {}
@@ -1273,7 +1273,9 @@
       o.textContent = dn(p) + (p.birth_date ? ' (' + p.birth_date.slice(0, 4) + ')' : '');
       sel.appendChild(o);
     });
-    sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+    const has = v => [...sel.options].some(o => o.value === v);
+    if (pendParent != null && has(String(pendParent))) { sel.value = String(pendParent); pendParent = null; }
+    else sel.value = has(cur) ? cur : '';
 
     const byId = new Map(people.map(p => [p.id, p]));
     if (deepId != null && people.length) {   // pehli baar data aate hi link wale insaan par jao (view yaad nahi rakhte)
@@ -2004,6 +2006,7 @@
     setParMode(null);
     $('addPanel').open = true;
     $('parent').value = parentId == null ? '' : String(parentId);
+    if (pendParent != null && (String(pendParent) !== String(parentId) || $('parent').value === String(parentId))) pendParent = null;
     $('addPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(() => $('nameEn').focus({ preventScroll: true }), 250);
   }
@@ -2479,7 +2482,7 @@
       resetForm();
       if (parentId) collapsed.delete(parentId);
       await load();
-      if (sibAfter && newParId) { openAdd(newParId); toast(t('sibNow', { name: dn(sibAfter) })); }
+      if (sibAfter && newParId) { pendParent = newParId; openAdd(newParId); toast(t('sibNow', { name: dn(sibAfter) })); }
       else if (sibAfter) toast(queuedMsg() + ' ' + t('sibAfterAp'));
       $('nameEn').focus({ preventScroll: true });
     } catch (err) {
