@@ -259,6 +259,11 @@
     .cards { grid-template-columns:repeat(2,1fr); }
     .dim { opacity:.18 !important; }
   }
+
+  #dupNote { margin:-4px 0 6px; font-size:.88rem; border-radius:10px; padding:8px 10px; }
+  #dupNote.warn { background:#fdecea; color:#8a1c12; border:1px solid #e57373; }
+  #dupNote.info { background:#fff6dd; color:#6b4a00; border:1px solid #e0b34a; }
+  #dupNote[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -323,6 +328,7 @@
         <input id="nameHi" maxlength="100" autocomplete="off" data-i18n-ph="phNameHi" lang="hi">
       </label>
       <p class="note full" data-i18n="nameHint"></p>
+      <div id="dupNote" class="full" role="status" aria-live="polite" hidden></div>
       <label><span data-i18n="lblParent"></span>
         <select id="parent"><option value="" data-i18n="optNoParent"></option></select>
       </label>
@@ -447,6 +453,7 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
+      dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
       prtTip:'In the print window choose "Save as PDF" as the printer.'
     },
@@ -504,6 +511,7 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
+      dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
       prtTip:'प्रिंट विंडो में प्रिंटर की जगह "Save as PDF" चुनें।'
     }
@@ -1497,11 +1505,45 @@
   window.addEventListener('afterprint', () => { if (printSt) printSt.textContent = ''; render(); });
   $('prtBtn').onclick = () => { preparePrint(); toast(t('prtTip')); setTimeout(() => window.print(), 350); };
 
+  /* ================= duplicate check ================= */
+  const normEn = s => (s || '').toLowerCase().replace(/[^a-z]/g, '').replace(/aa+/g, 'a').replace(/ee+|ii+/g, 'i').replace(/oo+|uu+/g, 'u').replace(/w/g, 'v').replace(/h/g, '');
+  const normHi = s => (s || '').replace(/[\s.\u200c\u200d]/g, '').replace(/[ँं]/g, 'ं');
+  function lev1(a, b) {   // dono me ek akshar ka hi farak?
+    if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  }
+  function findDups() {
+    const en = normEn($('nameEn').value), hi = normHi($('nameHi').value), par = $('parent').value ? Number($('parent').value) : null;
+    const same = [], sim = [];
+    if (!en && !hi) return { same, sim };
+    people.forEach(p => {
+      if (p.id === editingId) return;
+      const pe = normEn(p.name_en), ph = normHi(p.name_hi || p.name);
+      const exact = (en && pe && en === pe) || (hi && ph && hi === ph);
+      const near = !exact && en.length >= 4 && pe.length >= 4 && lev1(en, pe);
+      if (!exact && !near) return;
+      if (exact && (p.parent_id || null) === par) same.push(p); else sim.push(p);
+    });
+    return { same, sim };
+  }
+  function showDup() {
+    const box = $('dupNote'), { same, sim } = findDups();
+    if (same.length) { box.className = 'full warn'; box.textContent = t('dupSame', { name: same.map(dn).join(', ') }); box.hidden = false; }
+    else if (sim.length) {
+      const nm = sim.slice(0, 4).map(p => { const pa = people.find(x => x.id === p.parent_id); return dn(p) + (pa ? ' (' + dn(pa) + ')' : ''); });
+      box.className = 'full info'; box.textContent = t('dupSim', { names: nm.join(', ') }); box.hidden = false;
+    } else { box.hidden = true; box.textContent = ''; }
+  }
+  ['nameEn', 'nameHi', 'parent'].forEach(id => $(id).addEventListener(id === 'parent' ? 'change' : 'input', () => setTimeout(showDup, 450)));
+
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!authed) { needLogin(null); return; }
     const hi = $('nameHi').value.trim(), en = $('nameEn').value.trim();
     if (!hi && !en) { msg(t('errNeedName'), 'err'); return; }
+    { const d = findDups(); if (d.same.length && !confirm(t('dupAsk', { name: dn(d.same[0]) }))) return; }
     const ph = $('phone').value.trim();
     if (ph && !/^[0-9+() -]{6,20}$/.test(ph)) { msg(t('errPhone'), 'err'); return; }
     const em = $('email').value.trim();
