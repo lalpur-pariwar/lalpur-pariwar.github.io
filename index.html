@@ -401,6 +401,7 @@
   .mapwrap { position:relative; margin:0 10px; border:1px solid var(--line); border-radius:14px; background:#eef5f8; overflow:hidden; touch-action:none; }
   #mapSvg { display:block; width:100%; height:min(62vh,560px); cursor:grab; user-select:none; }
   #mapSvg.drag { cursor:grabbing; }
+  @media (max-width:600px) { #mapSvg { height:50vh; } }
   .mland { fill:#fbf6ea; stroke:#8a6d3b; stroke-width:.6; stroke-linejoin:round; fill-rule:evenodd; vector-effect:non-scaling-stroke; }
   .mst { fill:none; stroke:#c9b48a; stroke-width:.5; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
   .mdot { cursor:pointer; }
@@ -1377,7 +1378,8 @@
       if (p.id !== meId) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn ghost'; mb.textContent = t('meIsMe'); mb.onclick = () => { $('pd').close(); setMeHere(p.id); }; ac.appendChild(mb); }
       { const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn ghost'; sh.textContent = t('shareBtn'); sh.onclick = () => sharePerson(p);
         const wa = document.createElement('a'); wa.className = 'btn ghost wa'; wa.href = waHref(p); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = '🟢 ' + t('shareWa');
-        ac.append(sh, wa); }
+        ac.append(sh, wa);
+        ac.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b !== sh && $('mapDlg').open) $('mapDlg').close(); }, true); }   // naksha se aaye to agla screen dikhane ke liye naksha band
       box.appendChild(ac);
       if (!$('pd').open) $('pd').showModal();
       box.scrollTop = 0;
