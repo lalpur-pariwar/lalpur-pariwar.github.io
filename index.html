@@ -243,6 +243,22 @@
     .row .tg { width:26px; }
     .dh { width:20px; }
   }
+
+  /* print / PDF */
+  #printHead { display:none; }
+  @media print {
+    html, body { background:#fff !important; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    header, #tools, .tabs, .legend, #bday, .fab, #toast, #addPanel, dialog, .acts, .dh, .tg, .gentools, .fitbtn, .hint, .modenote, #bellFab { display:none !important; }
+    #printHead { display:block; padding:6px 4px 10px; border-bottom:2px solid #8a6d1d; margin-bottom:8px; }
+    #printHead h1 { margin:0; font-size:20px; }
+    #printHead p { margin:2px 0 0; font-size:12px; color:#555; }
+    main { max-width:none !important; width:auto !important; padding:0 8px !important; margin:0 !important; }
+    .chartscroll { overflow:visible !important; max-height:none !important; height:auto !important; }
+    .row, .card, .kid { break-inside:avoid; }
+    .cards { grid-template-columns:repeat(2,1fr); }
+    .dim { opacity:.18 !important; }
+  }
 </style>
 </head>
 <body>
@@ -294,6 +310,7 @@
     <div style="display:flex;gap:8px"><button class="btn" id="rcGo" type="submit" data-i18n="resetGo"></button><button class="btn ghost" id="rcCancel" type="button" data-i18n="btnCancel"></button></div>
   </form>
 </dialog>
+<div id="printHead"></div>
 <main>
   <details class="add" id="addPanel">
     <summary><span id="sum"></span><button type="button" id="formToggle" class="treebtn" style="margin-left:auto"></button><button type="button" id="treeToggle" class="treebtn" style="margin-left:0"></button></summary>
@@ -358,6 +375,7 @@
     <input id="search" type="search" data-i18n-ph="phSearch" data-i18n-aria="phSearch">
     <button class="btn ghost" id="expAll" type="button" data-i18n="expAll"></button>
     <button class="btn ghost" id="colAll" type="button" data-i18n="colAll"></button>
+    <button class="btn" id="prtBtn" type="button" data-i18n="prtBtn"></button>
     <span id="count" aria-live="polite"></span>
   </div>
 
@@ -428,7 +446,9 @@
       errPhotoUp:'Photo upload: {m}', errPhotoBig:'This photo is too large.', errPhotoOpen:'This photo could not be opened.',
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
-      cfgMissing:'Add the Supabase URL and key in config.js.'
+      cfgMissing:'Add the Supabase URL and key in config.js.',
+      prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
+      prtTip:'In the print window choose "Save as PDF" as the printer.'
     },
     hi: {
       title:'लालपुर परिवार', h1:'🌳 लालपुर परिवार',
@@ -483,7 +503,9 @@
       errPhotoUp:'फ़ोटो अपलोड: {m}', errPhotoBig:'यह फ़ोटो बहुत बड़ी है।', errPhotoOpen:'यह फ़ोटो खुल नहीं रही।',
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
-      cfgMissing:'config.js में Supabase URL और key डालें।'
+      cfgMissing:'config.js में Supabase URL और key डालें।',
+      prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
+      prtTip:'प्रिंट विंडो में प्रिंटर की जगह "Save as PDF" चुनें।'
     }
   };
   let lang = 'en';   // default English; user toggle se Hindi chunne par yaad rehta hai
@@ -1446,6 +1468,34 @@
   $('cancelEdit').onclick = cancelEdit;
   $('expAll').onclick = () => { collapsed.clear(); render(); };
   $('colAll').onclick = () => { new Set(people.map(p => p.parent_id).filter(Boolean)).forEach(id => collapsed.add(id)); render(); };
+
+  /* ================= print / PDF (jis view me ho wahi) ================= */
+  let printSt = null;
+  function preparePrint() {
+    const names = { list: t('tabList'), chart: t('tabChart'), cards: t('tabCards') };
+    const hd = $('printHead'); hd.textContent = '';
+    const h1 = document.createElement('h1'); h1.textContent = t('prtHeadT');
+    const p1 = document.createElement('p');
+    const bits = [t('prtView', { v: names[view] || view }), new Date().toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), t('cnt', { n: people.length })];
+    if ($('search').value.trim()) bits.push(t('prtFilt'));
+    p1.textContent = bits.join(' · '); hd.append(h1, p1);
+    let st = document.getElementById('printPage'); if (!st) { st = document.createElement('style'); st.id = 'printPage'; document.head.appendChild(st); }
+    printSt = st;
+    if (view === 'chart') {   // poora chart ek hi page par: page ka size chart jitna
+      const inn = document.querySelector('.chartin');
+      if (inn) {
+        inn.style.zoom = '';
+        let w = inn.scrollWidth, hgt = inn.scrollHeight;
+        if (w > 15000) { const z = 15000 / w; inn.style.zoom = String(z); w *= z; hgt *= z; }
+        drawBands(inn);
+        st.textContent = '@page{size:' + Math.ceil(w + 40) + 'px ' + Math.ceil(hgt + 150) + 'px;margin:0}';
+        return;
+      }
+    }
+    st.textContent = '@page{size:A4 portrait;margin:12mm}';
+  }
+  window.addEventListener('afterprint', () => { if (printSt) printSt.textContent = ''; render(); });
+  $('prtBtn').onclick = () => { preparePrint(); toast(t('prtTip')); setTimeout(() => window.print(), 350); };
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
