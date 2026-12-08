@@ -321,6 +321,7 @@
   @media print { #toolPanel { display:none !important; } }
   @media (max-width:600px) { #tools .lbl { display:none; } #count { flex-basis:100%; } }
   @media (max-width:700px) { header { padding-top:96px; } body.authed header { padding-top:60px; } }
+  @media (max-width:480px) { .editbtn .l2 { display:none; } .editbtn { min-width:40px; } }
   #occ { width:min(94vw,520px); }
   #occ .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
   #occ select { margin:0 14px 8px; width:calc(100% - 28px); }
@@ -773,7 +774,7 @@
   const applyEdit = () => {
     const on = authed && editMode, b = $('editBtn');
     document.body.classList.toggle('edit', on);
-    b.hidden = !authed; b.textContent = t(on ? 'editDone' : 'editOn'); b.title = t('editTip'); b.setAttribute('aria-pressed', String(on));
+    b.hidden = !authed; b.textContent = ''; { const full = t(on ? 'editDone' : 'editOn'), m = full.match(/^(\S+)\s+(.*)$/) || [full, full, '']; const i = document.createElement('span'); i.textContent = m[1]; const l = document.createElement('span'); l.className = 'l2'; l.textContent = ' ' + m[2]; b.append(i, l); b.setAttribute('aria-label', full); } b.title = t('editTip'); b.setAttribute('aria-pressed', String(on));
     if (!on) document.body.classList.remove('tree-min');
   };
   window.__applyEdit = () => applyEdit();
