@@ -2046,7 +2046,7 @@
     const q = qRaw.trim().toLowerCase(); if (q.length < 1) return [];
     const dev = /[\u0900-\u097F]/.test(q), out = [], out2 = [];
     // Hindi me likha: Latin me badlo, phir vyanjan ka dhaancha milao (हज़ा → hz → Hazaribag, पट → pt → Patna)
-    const skel = x => { x = x.toLowerCase().replace(/[^a-z]/g, '').replace(/z/g, 'j').replace(/v/g, 'w').replace(/q/g, 'k').replace(/([bcdgjkpstr])h/g, '$1'); return x.charAt(0) + x.slice(1).replace(/[aeiou]/g, ''); };
+    const skel = x => { x = x.toLowerCase().replace(/[^a-z]/g, '').replace(/z/g, 'j').replace(/v/g, 'w').replace(/q/g, 'k').replace(/([bcdgjklpstr])h/g, '$1').replace(/(.)\1+/g, '$1'); return x.charAt(0) + x.slice(1).replace(/[aeiou]/g, ''); };
     let qs = '', ql = ''; if (dev) { try { ql = translit(q, 'lat').toLowerCase().replace(/[^a-z]/g, ''); qs = skel(ql); } catch (x) { qs = ''; } if (!qs) return []; }
     distAll().forEach(e => {
       const words = e.k.split(/[\s()\-]+/).filter(Boolean);
