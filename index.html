@@ -280,6 +280,7 @@
   body.tree-min #tools2 { display:none; }
   @media print { #tools2 { display:none !important; } }
 
+  #count.cf { font-weight:800; color:#7a4b00; }
   .nm.lk { cursor:pointer; }
   .nm.lk:hover, .nm.lk:focus-visible { text-decoration:underline; text-decoration-style:dotted; }
   #pd { width:min(94vw,480px); }
@@ -516,7 +517,7 @@
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
-      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
@@ -580,7 +581,7 @@
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
-      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
@@ -1020,7 +1021,9 @@
         }
       });
     }
-    $('count').textContent = filt ? t('cntFilt', { m: matches.size, n: people.length }) : q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
+    { const what = [fG && t(fG === 'M' ? 'gM' : 'gF'), fS && t(fS === 'dead' ? 'fDead' : 'fAlive'), fD && t('fGenN', { n: fD }), q && '“' + $('search').value.trim() + '”'].filter(Boolean).join(' · ');
+      $('count').classList.toggle('cf', filt); $('count')._what = what; }
+    $('count').textContent = filt ? t('cntFilt2', { what: $('count')._what, m: matches.size, n: people.length }) : q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
 
     // 🧬 seedhi lineage: dada-pardada tak ka raasta (chain) + us insaan ke sab vanshaj
     let linChain = null, linSet = null, linNames = [];
