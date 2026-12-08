@@ -291,8 +291,8 @@
   .pdt { flex:1; min-width:0; }
   .pdph { flex:none; width:84px; height:84px; object-fit:cover; border-radius:14px; border:2px solid var(--line); cursor:zoom-in; transition:width .2s,height .2s; }
   .pdl { display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:800; background:#f4eee0; cursor:default; }
-  .pdh.big { align-items:flex-start; }
-  .pdh.big .pdph { width:210px; height:auto; max-height:300px; max-width:55%; object-fit:contain; cursor:zoom-out; }
+  .pdw { flex:none; width:84px; height:84px; }
+  img.pdph.big { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(90vw,460px); height:auto; max-height:82vh; object-fit:contain; background:#fff; border:3px solid #fff; border-radius:12px; box-shadow:0 0 0 100vmax rgba(0,0,0,.55), 0 12px 40px rgba(0,0,0,.5); z-index:10; cursor:zoom-out; }
   .pdh .pdn { font-size:1.2rem; font-weight:800; overflow-wrap:anywhere; }
   .pdh .pds { color:var(--muted); font-size:.88rem; }
   .pdr { display:flex; gap:10px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:.95rem; }
@@ -1111,8 +1111,8 @@
       const ph = safePhoto(p.photo_url);
       if (ph) {
         const im = document.createElement('img'); im.className = 'pdph'; im.src = ph; im.alt = dn(p); im.title = t('pdZoom');
-        im.onclick = () => { const b = hd.classList.toggle('big'); im.title = t(b ? 'pdShrink' : 'pdZoom'); };
-        hd.appendChild(im);
+        im.onclick = () => { const b = im.classList.toggle('big'); im.title = t(b ? 'pdShrink' : 'pdZoom'); };
+        const w = document.createElement('div'); w.className = 'pdw'; w.appendChild(im); hd.appendChild(w);
       } else { const l = document.createElement('div'); l.className = 'pdph pdl'; l.textContent = [...dn(p)][0] || '?'; l.setAttribute('aria-hidden', 'true'); hd.appendChild(l); }
       box.appendChild(hd);
       let rows = 0;
