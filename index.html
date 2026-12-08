@@ -272,6 +272,13 @@
   .linon { outline:3px solid #e0a100; outline-offset:2px; }
   body.tree-min #linBar { display:none; }
   @media print { #linBar button { display:none !important; } }
+
+  #tools2 { display:flex; gap:6px 8px; flex-wrap:wrap; align-items:center; margin:2px 0 8px; }
+  #tools2 select { width:auto; min-width:120px; flex:0 0 auto; min-height:38px; }
+  #tools2 .btn { min-height:38px; padding:0 12px; }
+  #tools2 .fl { font-size:.8rem; color:var(--muted); }
+  body.tree-min #tools2 { display:none; }
+  @media print { #tools2 { display:none !important; } }
 </style>
 </head>
 <body>
@@ -393,6 +400,14 @@
     <span id="count" aria-live="polite"></span>
   </div>
 
+  <div id="tools2">
+    <span class="fl" data-i18n="fltTitle"></span>
+    <select id="fGender" data-i18n-aria="fltGender"></select>
+    <select id="fStatus" data-i18n-aria="fltStatus"></select>
+    <select id="fGen" data-i18n-aria="fltGen"></select>
+    <button class="btn ghost" id="fClear" type="button" data-i18n="fltClear" hidden></button>
+  </div>
+
   <div id="treeWrap"><div id="state"></div></div>
 </main>
 
@@ -461,6 +476,8 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
+      fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
@@ -520,6 +537,8 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
+      fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
@@ -936,18 +955,30 @@
     // search: dono bhasha ke naam + spouse
     const q = $('search').value.trim().toLowerCase();
     let visible = null; const matches = new Set();
-    if (q) {
+    // filters: gender / jivit-swargvasi / peedhi (shehar wala nahi)
+    const depthQ = p => { let d = 0, c = p, g = 0; while (c && c.parent_id && byId.has(c.parent_id) && g++ < 100) { c = byId.get(c.parent_id); d++; } return d; };
+    const maxDepth = people.reduce((m, p) => Math.max(m, depthQ(p)), 0) + 1;
+    { const fg = $('fGen'), keep = fg.value; fg.textContent = '';
+      const o0 = document.createElement('option'); o0.value = ''; o0.textContent = t('fAllGen'); fg.appendChild(o0);
+      for (let k = 1; k <= maxDepth; k++) { const o = document.createElement('option'); o.value = String(k); o.textContent = t('fGenN', { n: k }); fg.appendChild(o); }
+      fg.value = [...fg.options].some(o => o.value === keep) ? keep : ''; }
+    const fG = $('fGender').value, fS = $('fStatus').value, fD = $('fGen').value;
+    const filt = !!(fG || fS || fD);
+    $('fClear').hidden = !filt;
+    const act = !!(q || filt);
+    if (act) {
       visible = new Set();
       people.forEach(p => {
         const hay = [p.name, p.name_hi, p.name_en, p.spouse_name].join('\u0001').toLowerCase();
-        if (hay.includes(q)) {
+        const okF = (!fG || p.gender === fG) && (!fS || (fS === 'dead' ? !!p.is_deceased : !p.is_deceased)) && (!fD || depthQ(p) + 1 === Number(fD));
+        if (okF && (!q || hay.includes(q))) {
           matches.add(p.id);
           let c = p, g = 0;
           while (c && g++ < 100) { visible.add(c.id); c = byId.get(c.parent_id); }
         }
       });
     }
-    $('count').textContent = q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
+    $('count').textContent = filt ? t('cntFilt', { m: matches.size, n: people.length }) : q ? t('cntFound', { m: matches.size, n: people.length }) : t('cnt', { n: people.length });
 
     // 🧬 seedhi lineage: dada-pardada tak ka raasta (chain) + us insaan ke sab vanshaj
     let linChain = null, linSet = null, linNames = [];
@@ -972,7 +1003,7 @@
     document.querySelector('main').classList.toggle('wide', view === 'chart');
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
     if (!people.length) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('empty'); return; }
-    if (q && !matches.size) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
+    if (act && !matches.size) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
 
     // ---------- shared builders ----------
     const mkAv = p => {
@@ -1054,7 +1085,7 @@
       const scan = (list, d) => list.forEach(p => {
         if (sn.has(p.id) || (visible && !visible.has(p.id))) return; sn.add(p.id);
         shown = Math.max(shown, d + 1);
-        if (q || !collapsed.has(p.id)) scan(kids.get(p.id) || [], d + 1);
+        if (act || !collapsed.has(p.id)) scan(kids.get(p.id) || [], d + 1);
       });
       scan(rootsL, 0);
       const setLimit = k => {   // k peedhiyan dikhao, usse neeche wali band
@@ -1098,11 +1129,11 @@
         if (seen.has(p.id) || (visible && !visible.has(p.id))) return;
         const nseen = new Set(seen).add(p.id);
         const children = kids.get(p.id) || [];
-        const isOpen = q ? true : !collapsed.has(p.id);
+        const isOpen = act ? true : !collapsed.has(p.id);
         const li = document.createElement('li'); tagSib(li, p);
         const row = document.createElement('div'); row.className = 'row' + (matches.has(p.id) ? ' hit' : '');
         tagLin(row, p); if ((depthOf.get(p.id) || 0) % 2) row.classList.add('gd');
-        if (!q && list.length > 1) row.appendChild(mkHandle(p));
+        if (!act && list.length > 1) row.appendChild(mkHandle(p));
         const tg = document.createElement('button');
         tg.type = 'button'; tg.className = 'tg' + (children.length ? '' : ' leaf'); tg.textContent = isOpen ? '▾' : '▸';
         if (children.length) {
@@ -1132,11 +1163,11 @@
         if (seen.has(p.id) || (visible && !visible.has(p.id))) return;
         const nseen = new Set(seen).add(p.id);
         const children = kids.get(p.id) || [];
-        const isOpen = q ? true : !collapsed.has(p.id);
+        const isOpen = act ? true : !collapsed.has(p.id);
         const li = document.createElement('li'); tagSib(li, p);
         const box = document.createElement('div'); box.className = 'cn' + (matches.has(p.id) ? ' hit' : '');
         { const lc = tagLin(box, p); if (lc) li.style.setProperty('--lc', lc); }
-        if (!q && list.length > 1) box.appendChild(mkHandle(p));
+        if (!act && list.length > 1) box.appendChild(mkHandle(p));
         box.appendChild(mkAv(p));
         const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = dn(p); addGs(nm, p); box.appendChild(nm);
         const m = mkMeta(p); if (m) box.appendChild(m);
@@ -1185,7 +1216,7 @@
         if (!ch.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t('cardsEmpty'); card.appendChild(e); }
         ch.forEach(c => {
           const k = document.createElement('div'); k.className = 'kid' + (matches.has(c.id) ? ' hit' : ''); tagSib(k, c); tagLin(k, c);
-          if (!q && ch.length > 1) k.appendChild(mkHandle(c));
+          if (!act && ch.length > 1) k.appendChild(mkHandle(c));
           k.appendChild(mkAv(c));
           const ci = document.createElement('div'); ci.className = 'info';
           ci.appendChild(nameWithBadge(c, (kids.get(c.id) || []).length));
@@ -1581,6 +1612,19 @@
     } else { box.hidden = true; box.textContent = ''; }
   }
   ['nameEn', 'nameHi', 'parent'].forEach(id => $(id).addEventListener(id === 'parent' ? 'change' : 'input', () => setTimeout(showDup, 450)));
+
+  /* ================= filters ================= */
+  function fillFilters() {
+    const g = $('fGender'), s = $('fStatus'), kg = g.value, ks = s.value;
+    g.textContent = ''; s.textContent = '';
+    [['', 'fAllG'], ['M', 'gM'], ['F', 'gF']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = (v === 'M' ? '♂ ' : v === 'F' ? '♀ ' : '') + t(k); g.appendChild(o); });
+    [['', 'fAllS'], ['alive', 'fAlive'], ['dead', 'fDead']].forEach(([v, k]) => { const o = document.createElement('option'); o.value = v; o.textContent = t(k); s.appendChild(o); });
+    g.value = kg; s.value = ks;
+  }
+  fillFilters();
+  ['fGender', 'fStatus', 'fGen'].forEach(id => $(id).addEventListener('change', render));
+  $('fClear').onclick = () => { $('fGender').value = ''; $('fStatus').value = ''; $('fGen').value = ''; render(); };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { fillFilters(); }));
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
