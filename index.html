@@ -287,7 +287,12 @@
   #pd .aphd { padding:12px 14px; margin:0; }
   #pdBody { padding:0 14px 14px; max-height:72vh; overflow:auto; }
   .pdh { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
-  .pdh .av { width:72px; height:72px; font-size:2rem; flex:none; }
+  .pdh { justify-content:space-between; }
+  .pdt { flex:1; min-width:0; }
+  .pdph { flex:none; width:84px; height:84px; object-fit:cover; border-radius:14px; border:2px solid var(--line); cursor:zoom-in; transition:width .2s,height .2s; }
+  .pdl { display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:800; background:#f4eee0; cursor:default; }
+  .pdh.big { align-items:flex-start; }
+  .pdh.big .pdph { width:210px; height:auto; max-height:300px; max-width:55%; object-fit:contain; cursor:zoom-out; }
   .pdh .pdn { font-size:1.2rem; font-weight:800; overflow-wrap:anywhere; }
   .pdh .pds { color:var(--muted); font-size:.88rem; }
   .pdr { display:flex; gap:10px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:.95rem; }
@@ -513,7 +518,7 @@
       errPhotoProc:'Photo could not be processed.', errNeedName:'Enter a name in Hindi or English.',
       lbClose:'Close', hintChart:'← → scroll to see the whole tree', lgNoteTitle:'🌸 A small note before you start', lgNoteBody:'Every change you make is first sent to the Master for review. It will appear on the family tree only after the Master approves it. Thank you for your patience! 🙏', lgNoteTitleOff:'✨ Good to know', lgNoteBodyOff:'Right now, changes made by Family login go live immediately — please double-check before you save.', linTitle:'🎨 Family branches — each colour is one direct lineage (tap a name to highlight it):', linBranch:'{name}’s line', genLbl:'Generation {n}', genWord:'Gen', genPick:'Choose how many generations to show', genUpTo:'Up to generation {n}', genUp:'▲ Collapse one generation', genDown:'▼ Show next generation', genFull:'🌳 Full tree', genNow:'Showing generations 1–{k} of {N}', chartFit:'🔍 Fit to screen', formHide:'▲ Hide form', formShow:'▼ Show form', treeHide:'▲ Hide tree', treeShow:'▼ Show tree', photoAlt:'Photo preview',
       cfgMissing:'Add the Supabase URL and key in config.js.',
-      occBtn:'🎂 Birthdays & Barsi', occTitle:'🎂 Birthdays & 🕊️ Barsi', occNext:'Next 30 days', occNone:'Nothing in this period.', pdTitle:'Details', pdOpen:'Open details of {name}', pdGen:'Generation {n}', pdParent:'Parent', pdSpouse:'Spouse', pdBorn:'Born', pdDied:'Died', pdAge:'{n} years', pdPhone:'Mobile', pdEmail:'Email', pdAddr:'Address', pdNotes:'Notes', pdKids:'Children', pdSibs:'Siblings', pdNoMore:'No more details added yet.', pdLin:'🧬 Direct lineage', pdEdit:'✎ Edit',
+      occBtn:'🎂 Birthdays & Barsi', occTitle:'🎂 Birthdays & 🕊️ Barsi', occNext:'Next 30 days', occNone:'Nothing in this period.', pdTitle:'Details', pdZoom:'Click to enlarge photo', pdShrink:'Click to make photo smaller', pdOpen:'Open details of {name}', pdGen:'Generation {n}', pdParent:'Parent', pdSpouse:'Spouse', pdBorn:'Born', pdDied:'Died', pdAge:'{n} years', pdPhone:'Mobile', pdEmail:'Email', pdAddr:'Address', pdNotes:'Notes', pdKids:'Children', pdSibs:'Siblings', pdNoMore:'No more details added yet.', pdLin:'🧬 Direct lineage', pdEdit:'✎ Edit',
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
@@ -577,7 +582,7 @@
       errPhotoProc:'फ़ोटो प्रोसेस नहीं हो सकी।', errNeedName:'हिंदी या अंग्रेज़ी में नाम लिखें।',
       lbClose:'बंद करें', hintChart:'← → स्क्रॉल करके पूरा वृक्ष देखें', lgNoteTitle:'🌸 शुरू करने से पहले एक छोटी-सी बात', lgNoteBody:'आपका किया हुआ हर बदलाव पहले मास्टर के पास समीक्षा के लिए जाएगा। मास्टर की मंज़ूरी मिलने के बाद ही वह वंश-वृक्ष में दिखाई देगा। आपके धैर्य और सहयोग के लिए धन्यवाद! 🙏', lgNoteTitleOff:'✨ ध्यान दें', lgNoteBodyOff:'अभी फ़ैमिली लॉगिन से किए गए बदलाव तुरंत दिखने लगते हैं — कृपया सहेजने से पहले एक बार जाँच लें।', linTitle:'🎨 परिवार की शाखाएँ — हर रंग एक सीधी वंश-परंपरा है (हाइलाइट करने के लिए नाम दबाएँ):', linBranch:'{name} की शाखा', genLbl:'पीढ़ी {n}', genWord:'पीढ़ी', genPick:'कितनी पीढ़ियाँ दिखानी हैं चुनें', genUpTo:'पीढ़ी {n} तक', genUp:'▲ एक पीढ़ी बंद करें', genDown:'▼ अगली पीढ़ी दिखाएँ', genFull:'🌳 पूरा वृक्ष', genNow:'पीढ़ी 1–{k} दिख रही हैं (कुल {N})', chartFit:'🔍 स्क्रीन में फ़िट करें', formHide:'▲ फ़ॉर्म छुपाएँ', formShow:'▼ फ़ॉर्म दिखाएँ', treeHide:'▲ वृक्ष छुपाएँ', treeShow:'▼ वृक्ष दिखाएँ', photoAlt:'फ़ोटो पूर्वावलोकन',
       cfgMissing:'config.js में Supabase URL और key डालें।',
-      occBtn:'🎂 जन्मदिन व बरसी', occTitle:'🎂 जन्मदिन और 🕊️ बरसी', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।', pdTitle:'विवरण', pdOpen:'{name} का विवरण खोलें', pdGen:'पीढ़ी {n}', pdParent:'माता/पिता', pdSpouse:'जीवनसाथी', pdBorn:'जन्म', pdDied:'मृत्यु', pdAge:'{n} वर्ष', pdPhone:'मोबाइल', pdEmail:'ईमेल', pdAddr:'पता', pdNotes:'टिप्पणी', pdKids:'संतान', pdSibs:'भाई-बहन', pdNoMore:'अभी और विवरण नहीं जोड़ा गया।', pdLin:'🧬 सीधी वंश-रेखा', pdEdit:'✎ बदलें',
+      occBtn:'🎂 जन्मदिन व बरसी', occTitle:'🎂 जन्मदिन और 🕊️ बरसी', occNext:'अगले 30 दिन', occNone:'इस अवधि में कुछ नहीं।', pdTitle:'विवरण', pdZoom:'फ़ोटो बड़ी करने के लिए क्लिक करें', pdShrink:'फ़ोटो छोटी करने के लिए क्लिक करें', pdOpen:'{name} का विवरण खोलें', pdGen:'पीढ़ी {n}', pdParent:'माता/पिता', pdSpouse:'जीवनसाथी', pdBorn:'जन्म', pdDied:'मृत्यु', pdAge:'{n} वर्ष', pdPhone:'मोबाइल', pdEmail:'ईमेल', pdAddr:'पता', pdNotes:'टिप्पणी', pdKids:'संतान', pdSibs:'भाई-बहन', pdNoMore:'अभी और विवरण नहीं जोड़ा गया।', pdLin:'🧬 सीधी वंश-रेखा', pdEdit:'✎ बदलें',
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
@@ -1056,9 +1061,9 @@
       const ph = safePhoto(p.photo_url); let av;
       if (ph) {
         av = document.createElement('img'); av.className = 'av'; av.src = ph; av.alt = dn(p); av.loading = 'lazy';
-        av.onclick = () => { $('lbImg').src = ph; $('lbImg').alt = dn(p); $('lb').showModal(); };
+        av.style.cursor = 'pointer'; av.title = t('pdOpen', { name: dn(p) }); av.onclick = () => openDetail(p);
       } else {
-        av = document.createElement('div'); av.className = 'av'; av.textContent = [...dn(p)][0] || '?'; av.setAttribute('aria-hidden', 'true');
+        av = document.createElement('div'); av.className = 'av'; av.textContent = [...dn(p)][0] || '?'; av.style.cursor = 'pointer'; av.title = t('pdOpen', { name: dn(p) }); av.onclick = () => openDetail(p);
       }
       return av;
     };
@@ -1098,11 +1103,18 @@
     const openDetail = p => {
       const box = $('pdBody'); box.textContent = '';
       $('pdTitle').textContent = t('pdTitle');
-      const hd = document.createElement('div'); hd.className = 'pdh'; hd.appendChild(mkAv(p));
+      const hd = document.createElement('div'); hd.className = 'pdh';
       const hi = document.createElement('div');
       const hn = document.createElement('div'); hn.className = 'pdn'; hn.textContent = dn(p); addGs(hn, p);
       const hs = document.createElement('div'); hs.className = 'pds'; hs.textContent = t('pdGen', { n: (depthOf.get(p.id) || 0) + 1 }) + (p.is_deceased ? ' · 🕊️ ' + t('deceased') : '');
-      hi.append(hn, hs); hd.appendChild(hi); box.appendChild(hd);
+      hi.className = 'pdt'; hi.append(hn, hs); hd.appendChild(hi);
+      const ph = safePhoto(p.photo_url);
+      if (ph) {
+        const im = document.createElement('img'); im.className = 'pdph'; im.src = ph; im.alt = dn(p); im.title = t('pdZoom');
+        im.onclick = () => { const b = hd.classList.toggle('big'); im.title = t(b ? 'pdShrink' : 'pdZoom'); };
+        hd.appendChild(im);
+      } else { const l = document.createElement('div'); l.className = 'pdph pdl'; l.textContent = [...dn(p)][0] || '?'; l.setAttribute('aria-hidden', 'true'); hd.appendChild(l); }
+      box.appendChild(hd);
       let rows = 0;
       const row = (k, v) => { const r = document.createElement('div'); r.className = 'pdr'; const a = document.createElement('div'); a.className = 'pk'; a.textContent = k; const b = document.createElement('div'); b.className = 'pv'; b.append(...[].concat(v)); r.append(a, b); box.appendChild(r); rows++; };
       const link = q => { const b = document.createElement('button'); b.type = 'button'; b.className = 'plk'; b.textContent = dn(q); b.onclick = () => openDetail(q); return b; };
