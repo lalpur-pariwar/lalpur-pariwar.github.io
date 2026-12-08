@@ -692,7 +692,7 @@
       bdayToday:"Today is {name}'s birthday!", bdayAge:'turns {n}', bdayWish:'Wish them!', bdayClose:'Close',
       legAdd:'＋  adds a child under that person.', legEdit:'✎  edits that person’s name and details (photo, date of birth, phone, etc.).',
       lblEmail:'✉️ Email (optional, visible to everyone)', lblAddress:'🏠 Address (optional, visible to everyone)', errEmail:'Enter a valid email address.',
-      lblPhone:'📞 Mobile number (optional, visible to everyone)', errPhone:'Enter a valid mobile number (digits, + - ( ) only, 6–20 chars).',
+      lblPhone:'📞 Mobile number (optional, visible to everyone)', errPhone:'Enter a valid mobile number (digits, + - ( ) only, 6–20 chars).', errDobFuture:'Date of birth cannot be in the future.', errDeathFuture:'Date of death cannot be in the future.', errDeathBeforeDob:'Date of death cannot be before date of birth.',
       lblDead:'🕊️ Deceased (passed away)', lblDeath:'Date of death (optional)', deceased:'Deceased',
       lblGender:'Gender', gNone:'— not set —', gM:'♂ Male', gF:'♀ Female', f_gender:'Gender',
       lblDob:'Date of birth', lblSpouse:'Spouse (optional)', lblPhoto:'Photo (optional, max 2MB)', lblNotes:'Notes (optional)',
@@ -756,7 +756,7 @@
       bdayToday:'आज {name} का जन्मदिन है!', bdayAge:'{n} वर्ष के हुए', bdayWish:'शुभकामनाएँ दें!', bdayClose:'बंद करें',
       legAdd:'＋  दबाने से उस व्यक्ति के नीचे नया बच्चा जुड़ता है।', legEdit:'✎  दबाने से उस व्यक्ति का नाम और जानकारी (फ़ोटो, जन्म तिथि, फ़ोन आदि) बदल सकते हैं।',
       lblEmail:'✉️ ईमेल (वैकल्पिक, सबको दिखेगा)', lblAddress:'🏠 पता (वैकल्पिक, सबको दिखेगा)', errEmail:'सही ईमेल पता डालें।',
-      lblPhone:'📞 मोबाइल नंबर (वैकल्पिक, सबको दिखेगा)', errPhone:'सही मोबाइल नंबर डालें (सिर्फ़ अंक, + - ( ), 6–20 अक्षर)।',
+      lblPhone:'📞 मोबाइल नंबर (वैकल्पिक, सबको दिखेगा)', errPhone:'सही मोबाइल नंबर डालें (सिर्फ़ अंक, + - ( ), 6–20 अक्षर)।', errDobFuture:'जन्म तिथि आज के बाद की नहीं हो सकती।', errDeathFuture:'मृत्यु तिथि आज के बाद की नहीं हो सकती।', errDeathBeforeDob:'मृत्यु तिथि जन्म तिथि से पहले की नहीं हो सकती।',
       lblDead:'🕊️ मृत (स्वर्गवासी)', lblDeath:'मृत्यु तिथि (वैकल्पिक)', deceased:'मृत',
       lblGender:'लिंग', gNone:'— चुना नहीं —', gM:'♂ पुरुष', gF:'♀ महिला', f_gender:'लिंग',
       lblDob:'जन्म तिथि', lblSpouse:'जीवनसाथी (वैकल्पिक)', lblPhoto:'फ़ोटो (वैकल्पिक, अधिकतम 2MB)', lblNotes:'टिप्पणी (वैकल्पिक)',
@@ -788,8 +788,11 @@
       prtTip:'प्रिंट विंडो में प्रिंटर की जगह "Save as PDF" चुनें।'
     }
   };
+  // ek hi domain par do sites (jaise /  aur /family-tree-demo/) ki settings (bhasha, 'ye main hoon', view) aapas me na milein
+  const LSP = (p => p === '/' ? '' : p + '|')(location.pathname.replace(/[^/]*$/, ''));
+  const lsGet = k => localStorage.getItem(LSP + k), lsSet = (k, v) => localStorage.setItem(LSP + k, v);
   let lang = 'en';   // default English; user toggle se Hindi chunne par yaad rehta hai
-  try { const l = localStorage.getItem('lang'); if (l === 'en' || l === 'hi') lang = l; } catch (e) {}
+  try { const l = lsGet('lang'); if (l === 'en' || l === 'hi') lang = l; } catch (e) {}
   /* 🌳 parivar ka naam: config.js default, phir DB (app_settings 'family') se */
   let famInfo = { name_hi: window.FAMILY_NAME_HI || 'परिवार वंशावली', name_en: window.FAMILY_NAME_EN || 'Family Tree' };
   const famName = () => (lang === 'hi' ? (famInfo.name_hi || famInfo.name_en) : (famInfo.name_en || famInfo.name_hi)) || '';
@@ -867,7 +870,14 @@
       const prev = toks[k - 1], nx = toks[k + 1];
       if (tk.t === 'c') {
         const isNasal = tk.d === 'न' || tk.d === 'म';
-        if (isNasal && prev && prev.t === 'v' && nx && nx.t === 'c' && nx.d !== 'न' && nx.d !== 'म') { out += 'ं'; return; }
+        if (isNasal && prev && prev.t === 'v' && nx && nx.t === 'c' && nx.d !== 'न' && nx.d !== 'म') {
+          // m: sirf p/ph/b/bh se pehle anusvar (Champa चंपा, Shambhu शंभु); y se pehle आधा (Ramya रम्या); baaki poora म (Kamla कमला, Premchand प्रेमचंद, Ramkumar रामकुमार)
+          if (tk.d === 'म') { if ('पफबभ'.includes(nx.d)) { out += 'ं'; return; } if (nx.d !== 'य') { out += 'म'; return; } }
+          // n: y/r/v/h se pehle आधा (Kanya कन्या, Sinha सिन्हा); l se pehle poora (Mohanlal मोहनलाल); baaki anusvar (Sundar सुंदर, Ganga गंगा, Hans हंस)
+          else if ('यरवह'.includes(nx.d)) { /* niche halant lagega */ }
+          else if (nx.d === 'ल') { out += 'न'; return; }
+          else { out += 'ं'; return; }
+        }
         out += tk.d;
         if (nx && nx.t === 'c') out += '्';
       } else if (tk.t === 'v') {
@@ -937,7 +947,7 @@
   let openDetailG = null;
   const collapsed = new Set();
   let view = 'list';
-  let meId = null; try { const m = Number(localStorage.getItem('meId')); if (m) meId = m; } catch (e) {}
+  let meId = null; try { const m = Number(lsGet('meId')); if (m) meId = m; } catch (e) {}
   let focusId = null; const focusHist = [];
   // 🔗 ?p=ID wala link: us insaan ka "mera parivar" seedha khule
   let deepId = null; try { const d = Number(new URLSearchParams(location.search).get('p')); if (d > 0) deepId = d; } catch (e) {}
@@ -951,12 +961,12 @@
   let chartScrollLeft = null;
   let linId = null, linJump = false;   // 🧬 seedhi lineage: chuna hua insaan
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
-  let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
+  let chartFit = false; try { chartFit = lsGet('chartFit') === '1'; } catch (e) {}
   let editingId = null;
   let addParentOf = null, parThenSib = false, pendParent = null;   // pendParent: naya bana parent jo list me aate hi form me chuna jaye   // root vyakti ka id jiske upar naya parent jodna hai
   let drag = null;
   // ✎ edit mode: login ke baad bhi default "dekhne" wala saaf page; button se ✎ ＋ ✕ aur form khulte hain
-  let editMode = false; try { editMode = localStorage.getItem('editMode') === '1'; } catch (e) {}
+  let editMode = false; try { editMode = lsGet('editMode') === '1'; } catch (e) {}
   const applyEdit = () => {
     const on = authed && editMode, b = $('editBtn');
     document.body.classList.toggle('edit', on);
@@ -964,7 +974,7 @@
     if (!on) document.body.classList.remove('tree-min');
   };
   window.__applyEdit = () => applyEdit();
-  const setEdit = on => { editMode = on; try { localStorage.setItem('editMode', on ? '1' : '0'); } catch (e) {} applyEdit(); };
+  const setEdit = on => { editMode = on; try { lsSet('editMode', on ? '1' : '0'); } catch (e) {} applyEdit(); };
   $('editBtn').onclick = () => { setEdit(!editMode); if (!editMode && editingId != null) cancelEdit(); };
 
   /* ================= login (sirf Lala badal sakta hai; asli rok Supabase RLS me hai) ================= */
@@ -989,7 +999,7 @@
     if (e === 'PASSWORD_RECOVERY') { recovering = true; openRecover(); return; }
     if ((s && s.user && s.user.id) !== (curSession && curSession.user && curSession.user.id)) setAuth(s);
   });
-  function openRecover() { try { $('rcAcct').value = localStorage.getItem('resetFor') === 'master' ? 'master' : 'family'; } catch (e) {} $('rcMsg').textContent = ''; $('rcP1').value = $('rcP2').value = ''; if (!$('recover').open) $('recover').showModal(); }
+  function openRecover() { try { $('rcAcct').value = lsGet('resetFor') === 'master' ? 'master' : 'family'; } catch (e) {} $('rcMsg').textContent = ''; $('rcP1').value = $('rcP2').value = ''; if (!$('recover').open) $('recover').showModal(); }
   async function endRecover() { recovering = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} await sb.auth.signOut(); setAuth(null); }
   $('rcCancel').onclick = async () => { $('recover').close(); await endRecover(); };
   $('rcForm').addEventListener('submit', async e => {
@@ -1005,7 +1015,7 @@
   });
   $('lgForgot').onclick = async () => {
     $('lgForgot').disabled = true; $('lgMsg').textContent = '';
-    try { localStorage.setItem('resetFor', loginMode || 'family'); } catch (e) {}
+    try { lsSet('resetFor', loginMode || 'family'); } catch (e) {}
     const { error } = await sb.rpc('request_master_reset');
     $('lgForgot').disabled = false;
     $('lgMsg').style.color = error ? '#b00020' : '#2e7d32';
@@ -1205,7 +1215,7 @@
   $('bell').onclick = () => { renderApprovals(); if (!$('approvals').open) $('approvals').showModal(); };
   $('apClose').onclick = () => $('approvals').close();
   $('addPanel').querySelector('summary').addEventListener('click', e => { if (!authed) { e.preventDefault(); needLogin(() => openAdd(null)); } });
-  try { const v = localStorage.getItem('view'); if (['me', 'list', 'chart', 'cards'].includes(v)) view = v; else if (v == null) view = 'me'; } catch (e) {}
+  try { const v = lsGet('view'); if (['me', 'list', 'chart', 'cards'].includes(v)) view = v; else if (v == null) view = 'me'; } catch (e) {}
 
   const fmtDate = d => { const [y, m, day] = d.split('-'); return day + '/' + m + '/' + y; };
   const safePhoto = u => (u && u.startsWith(PHOTO_PREFIX)) ? u : null;
@@ -1482,7 +1492,7 @@
         if (p.parent_id == null) { const ap = document.createElement('button'); ap.type = 'button'; ap.className = 'btn ghost'; ap.textContent = t('pdAddPar'); ap.onclick = () => { $('pd').close(); openAddParent(p); }; ac.appendChild(ap); }
         if (p.parent_id != null && byId.get(p.parent_id)) { const as = document.createElement('button'); as.type = 'button'; as.className = 'btn ghost'; as.textContent = t('pdAddSib'); as.onclick = () => { $('pd').close(); openAdd(p.parent_id); }; ac.appendChild(as); }
         else if (p.parent_id == null) { const as = document.createElement('button'); as.type = 'button'; as.className = 'btn ghost'; as.textContent = t('pdAddSib'); as.onclick = () => { $('pd').close(); openAddParent(p, true); }; ac.appendChild(as); } }
-      { const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn ghost'; fb.textContent = t('tabMe'); fb.onclick = () => { $('pd').close(); if (focusId != null && focusId !== p.id) focusHist.push(focusId); focusId = p.id; view = 'me'; try { localStorage.setItem('view', view); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; ac.appendChild(fb); }
+      { const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn ghost'; fb.textContent = t('tabMe'); fb.onclick = () => { $('pd').close(); if (focusId != null && focusId !== p.id) focusHist.push(focusId); focusId = p.id; view = 'me'; try { lsSet('view', view); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; ac.appendChild(fb); }
       if (p.id !== meId) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn ghost'; mb.textContent = t('meIsMe'); mb.onclick = () => { $('pd').close(); setMeHere(p.id); }; ac.appendChild(mb); }
       { const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn ghost'; sh.textContent = t('shareBtn'); sh.onclick = () => sharePerson(p);
         const wa = document.createElement('a'); wa.className = 'btn ghost wa'; wa.href = waHref(p); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = '🟢 ' + t('shareWa');
@@ -1769,7 +1779,7 @@
         if (chartFit) { const z = (sc.clientWidth - 8) / inn.scrollWidth; if (z < 1) inn.style.zoom = String(Math.max(z, 0.12)); }
         fit.setAttribute('aria-pressed', String(chartFit));
       };
-      fit.onclick = () => { chartFit = !chartFit; try { localStorage.setItem('chartFit', chartFit ? '1' : '0'); } catch (e) {} chartScrollLeft = null; applyFit(); drawBands(inn); sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2); };
+      fit.onclick = () => { chartFit = !chartFit; try { lsSet('chartFit', chartFit ? '1' : '0'); } catch (e) {} chartScrollLeft = null; applyFit(); drawBands(inn); sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2); };
       wrap.append(hint, fit, sc);
       applyFit();
       drawBands(inn);
@@ -2083,12 +2093,12 @@
 
   document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => {
     view = tb.dataset.view; chartScrollLeft = null;
-    try { localStorage.setItem('view', view); } catch (e) {}
+    try { lsSet('view', view); } catch (e) {}
     render();
   }));
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang;
-    try { localStorage.setItem('lang', lang); } catch (e) {}
+    try { lsSet('lang', lang); } catch (e) {}
     applyStatic(); render();
   }));
   $('dead').addEventListener('change', () => { $('deathWrap').hidden = !$('dead').checked; if (!$('dead').checked) $('death').value = ''; });
@@ -2388,7 +2398,7 @@
     else if (ev.key === 'Escape') { box.hidden = true; }
   });
   /* 👤 main kaun hoon */
-  function setMe(id) { meId = id; focusId = id; focusHist.length = 0; try { localStorage.setItem('meId', String(id)); } catch (e) {} render(); }
+  function setMe(id) { meId = id; focusId = id; focusHist.length = 0; try { lsSet('meId', String(id)); } catch (e) {} render(); }
   function renderMeList() {
     const qq = $('meQ').value.trim().toLowerCase(), box = $('meList'); box.textContent = '';
     const byIdG = new Map(people.map(p => [p.id, p]));
@@ -2413,6 +2423,8 @@
   $('pd').addEventListener('click', e => { if (e.target === $('pd')) $('pd').close(); });
 
   $('parX').onclick = () => setParMode(null);
+  function localToday() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  $('dob').max = $('death').max = localToday();
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!authed) { needLogin(null); return; }
@@ -2427,6 +2439,10 @@
     if (ph && !/^[0-9+() -]{6,20}$/.test(ph)) { msg(t('errPhone'), 'err'); return; }
     const em = $('email').value.trim();
     if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg(t('errEmail'), 'err'); return; }
+    { const today = localToday(), dob = $('dob').value, dd = $('dead').checked ? $('death').value : '';
+      if (dob && dob > today) { msg(t('errDobFuture'), 'err'); return; }
+      if (dd && dd > today) { msg(t('errDeathFuture'), 'err'); return; }
+      if (dob && dd && dd < dob) { msg(t('errDeathBeforeDob'), 'err'); return; } }
     $('btn').disabled = true; msg(t('saving'));
     try {
       let photo_url = null;
