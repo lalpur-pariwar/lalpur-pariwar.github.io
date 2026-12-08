@@ -988,7 +988,7 @@
     const fG = $('fGender').value, fS = $('fStatus').value, fD = $('fGen').value;
     const filt = !!(fG || fS || fD);
     $('fClear').hidden = !filt;
-    const act = !!(q || filt);
+    let act = !!(q || filt);
     if (act) {
       visible = new Set();
       people.forEach(p => {
@@ -1012,6 +1012,7 @@
       linSet = new Set(linChain);
       const st = [linId]; while (st.length) { const x = st.pop(); (kids.get(x) || []).forEach(c => { if (!linSet.has(c.id)) { linSet.add(c.id); st.push(c.id); } }); }
       linNames = order.map(dn);
+      visible = new Set(linSet); act = true;   // baaki sab hide: sirf seedhi lineage (chain + vanshaj) dikhe
     }
     const wrap = $('treeWrap');
     wrap.innerHTML = '';
@@ -1026,7 +1027,7 @@
     document.querySelector('main').classList.toggle('wide', view === 'chart');
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
     if (!people.length) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('empty'); return; }
-    if (act && !matches.size) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
+    if (act && !matches.size && !linSet) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('noMatch'); return; }
 
     // ---------- shared builders ----------
     const mkAv = p => {
@@ -1235,7 +1236,7 @@
         const m = mkMeta(p); if (m) info.appendChild(m);
         head.appendChild(info); head.appendChild(mkActs(p));
         card.appendChild(head);
-        const ch = kids.get(p.id) || [];
+        const ch = (kids.get(p.id) || []).filter(c => !linSet || linSet.has(c.id));
         if (!ch.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t('cardsEmpty'); card.appendChild(e); }
         ch.forEach(c => {
           const k = document.createElement('div'); k.className = 'kid' + (matches.has(c.id) ? ' hit' : ''); tagSib(k, c); tagLin(k, c);
