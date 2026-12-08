@@ -146,7 +146,7 @@
   /* chart view */
   .chartscroll { overflow-x:auto; padding:8px 0 30px; -webkit-overflow-scrolling:touch; }
   .chartin { width:max-content; min-width:100%; display:flex; justify-content:center; }
-  ul.c, ul.c ul { display:flex; justify-content:center; padding:20px 0 0; margin:0; position:relative; list-style:none; }
+  ul.c, ul.c ul { display:flex; justify-content:center; padding:var(--pt,20px) 0 0; margin:0; position:relative; list-style:none; }
   ul.c { padding-top:0; }
   ul.c li { text-align:center; position:relative; padding:20px 6px 0; list-style:none; }
   ul.c > li { padding-top:0; }
@@ -158,7 +158,7 @@
   ul.c li:first-child::before, ul.c li:last-child::after { border:0; }
   ul.c li:last-child::before { border-right:2px solid var(--lc, #c9b98f); border-radius:0 6px 0 0; }
   ul.c li:first-child::after { border-radius:6px 0 0 0; }
-  ul.c ul::before { content:""; position:absolute; top:0; left:50%; border-left:2px solid var(--lc, #c9b98f); height:20px; }
+  ul.c ul::before { content:""; position:absolute; top:0; left:50%; border-left:2px solid var(--lc, #c9b98f); height:var(--pt,20px); }
   .cn { display:inline-block; background:var(--card); border:2px solid var(--line); border-radius:12px; padding:8px 10px; min-width:120px; max-width:180px; box-shadow:0 1px 3px #0002; }
   .cn.hit { background:var(--hit); border-color:#e0a100; }
   /* lineage: har shakha (branch) ka apna rang, aur har peedhi ki halki dark patti */
@@ -1289,14 +1289,24 @@
   function drawBands(inn) {
     inn.querySelectorAll('.gband').forEach(e => e.remove());
     const gut = inn.querySelector('.gutter'); if (gut) gut.textContent = '';
-    const z = parseFloat(inn.style.zoom) || 1, ir = inn.getBoundingClientRect(), byD = new Map();
-    inn.querySelectorAll('.cn').forEach(c => {
-      const li = c.parentElement, firstRow = !li.previousElementSibling || !li.parentElement.classList.contains('stack');
-      if (!firstRow) return;
+    const z = parseFloat(inn.style.zoom) || 1, byD = new Map();
+    inn.querySelectorAll('ul[style*="--pt"]').forEach(u => u.style.removeProperty('--pt'));
+    const cns = [...inn.querySelectorAll('.cn')], maxD = cns.reduce((m, c) => Math.max(m, Number(c.dataset.d || 0)), 0);
+    // har peedhi ke saare cards (stack wale bhi) ke neeche se agli peedhi shuru ho, taaki band me koi card bahar na nikle
+    for (let d = 0; d < maxD; d++) {
+      let M = -1e9; cns.forEach(c => { if (Number(c.dataset.d || 0) === d) M = Math.max(M, c.getBoundingClientRect().bottom); });
+      cns.forEach(c => {
+        if (Number(c.dataset.d || 0) !== d) return;
+        const sub = c.parentElement.querySelector(':scope > ul'), first = sub && sub.querySelector(':scope > li > .cn'); if (!first) return;
+        const sh = (M + 34 - first.getBoundingClientRect().top) / z;
+        if (sh > 1) sub.style.setProperty('--pt', (20 + sh) + 'px');
+      });
+    }
+    const ir = inn.getBoundingClientRect();
+    cns.forEach(c => {
       const r = c.getBoundingClientRect(), d = Number(c.dataset.d || 0), o = byD.get(d) || { t: 1e9, b: -1e9 };
       o.t = Math.min(o.t, r.top); o.b = Math.max(o.b, r.bottom); byD.set(d, o);
-    });
-    [...byD.keys()].sort((a, b) => b - a).forEach(d => {   // gehre peedhi pehle, taaki upar wale bands uske upar na aayein
+    });    [...byD.keys()].sort((a, b) => b - a).forEach(d => {   // gehre peedhi pehle, taaki upar wale bands uske upar na aayein
       const o = byD.get(d), el = document.createElement('div');
       el.className = 'gband' + (d % 2 ? ' alt' : '');
       el.style.top = ((o.t - ir.top) / z - 14) + 'px'; el.style.height = ((o.b - o.t) / z + 28) + 'px';
