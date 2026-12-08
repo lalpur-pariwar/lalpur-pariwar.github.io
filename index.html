@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>लालपुर परिवार</title>
 <meta name="description" content="Lalpur Pariwar - family tree / वंशावली">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lalpur Pariwar">
+<meta property="og:title" content="लालपुर परिवार · Lalpur Pariwar">
+<meta property="og:description" content="हमारे परिवार की वंशावली — नाम खोजें, रिश्ता देखें। Family tree of Lalpur Pariwar.">
+<meta property="og:url" content="https://lalpur-pariwar.github.io/">
+<meta property="og:image" content="https://lalpur-pariwar.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="लालपुर परिवार — वंशावली">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lalpur-pariwar.github.io/og.png">
 <style>
   :root {
     --bg:#faf7f2; --card:#fff; --ink:#26231f; --muted:#5f5a52; --accent:#2f6f4f; --accent-d:#245a40;
@@ -300,6 +311,8 @@
   .pdr .pv { flex:1; overflow-wrap:anywhere; }
   .pdr a, .pdr .plk { color:#7a4b00; font-weight:700; cursor:pointer; text-decoration:underline; background:none; border:0; padding:0; font:inherit; }
   .pda { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .pda a.btn { display:inline-flex; align-items:center; text-decoration:none; }
+  .pda a.wa { border-color:#25d366; color:#0a6b35; font-weight:700; }
   @media print { #pd { display:none !important; } }
   /* dekhne (view) vs badalne (edit) mode */
   body:not(.edit) #addPanel, body:not(.edit) .legend, body:not(.edit) .modenote { display:none; }
@@ -597,7 +610,7 @@
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
-      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', tabMe:'👤 My family', meYou:'You: {name}', meChange:'Change', mePick:'👤 Choose your name', mePickHint:'Choose your name once — then every person shows how they are related to you.', meTitle:'Who are you?', meQph:'Type your name…', meChildOf:'child of {name}', meBack:'← Back', meHome:'🏠 Back to me', meIsMe:'👤 This is me', meDetails:'ℹ️ Full details', meSetOk:'Saved — you are {name}', meNotMe:'Not you? Change', secUp:'Elders (up the line)', secSibsOf:'{name}’s brothers & sisters', secKids:'{name}’s children', secGKids:'{name}’s grandchildren', meMoreUp:'+{n} more above:', meRes:'Tap a name to see their family', meNoFocus:'Choose your name above, or search any name.', relYou:'You', relTo:'Relation to you: {r}', relFar:'Distant relative', relNone:'No common ancestor in the tree', relSpouse:'💍 {name}', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', tabMe:'👤 My family', shareBtn:'🔗 Share link', shareWa:'WhatsApp', shareTxt:'See {name}’s family in the Lalpur Pariwar family tree:', shareCopied:'Link copied — paste it in WhatsApp or SMS.', shareFail:'Could not copy. Link: {url}', deepMissing:'That person is no longer in the tree.', meYou:'You: {name}', meChange:'Change', mePick:'👤 Choose your name', mePickHint:'Choose your name once — then every person shows how they are related to you.', meTitle:'Who are you?', meQph:'Type your name…', meChildOf:'child of {name}', meBack:'← Back', meHome:'🏠 Back to me', meIsMe:'👤 This is me', meDetails:'ℹ️ Full details', meSetOk:'Saved — you are {name}', meNotMe:'Not you? Change', secUp:'Elders (up the line)', secSibsOf:'{name}’s brothers & sisters', secKids:'{name}’s children', secGKids:'{name}’s grandchildren', meMoreUp:'+{n} more above:', meRes:'Tap a name to see their family', meNoFocus:'Choose your name above, or search any name.', relYou:'You', relTo:'Relation to you: {r}', relFar:'Distant relative', relNone:'No common ancestor in the tree', relSpouse:'💍 {name}', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
@@ -661,7 +674,7 @@
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
-      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', tabMe:'👤 मेरा परिवार', meYou:'आप: {name}', meChange:'बदलें', mePick:'👤 अपना नाम चुनें', mePickHint:'एक बार अपना नाम चुनें — फिर हर व्यक्ति के साथ आपका रिश्ता दिखेगा।', meTitle:'आप कौन हैं?', meQph:'अपना नाम लिखें…', meChildOf:'{name} की संतान', meBack:'← वापस', meHome:'🏠 मुझ पर लौटें', meIsMe:'👤 ये मैं हूँ', meDetails:'ℹ️ पूरा विवरण', meSetOk:'सेव हुआ — आप {name} हैं', meNotMe:'आप नहीं? बदलें', secUp:'बड़े-बुज़ुर्ग (ऊपर की पीढ़ियाँ)', secSibsOf:'{name} के भाई-बहन', secKids:'{name} की संतान', secGKids:'{name} के पोते-पोती / नाती-नातिन', meMoreUp:'+{n} और ऊपर:', meRes:'किसी नाम पर टैप करें — उसका परिवार दिखेगा', meNoFocus:'ऊपर अपना नाम चुनें, या किसी का भी नाम खोजें।', relYou:'आप', relTo:'आपसे रिश्ता: {r}', relFar:'दूर के रिश्तेदार', relNone:'वृक्ष में कोई साझा पूर्वज नहीं', relSpouse:'💍 {name}', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', tabMe:'👤 मेरा परिवार', shareBtn:'🔗 लिंक शेयर करें', shareWa:'WhatsApp', shareTxt:'लालपुर परिवार की वंशावली में {name} का परिवार देखें:', shareCopied:'लिंक कॉपी हो गया — WhatsApp या SMS में पेस्ट करें।', shareFail:'कॉपी नहीं हुआ। लिंक: {url}', deepMissing:'वह व्यक्ति अब वृक्ष में नहीं है।', meYou:'आप: {name}', meChange:'बदलें', mePick:'👤 अपना नाम चुनें', mePickHint:'एक बार अपना नाम चुनें — फिर हर व्यक्ति के साथ आपका रिश्ता दिखेगा।', meTitle:'आप कौन हैं?', meQph:'अपना नाम लिखें…', meChildOf:'{name} की संतान', meBack:'← वापस', meHome:'🏠 मुझ पर लौटें', meIsMe:'👤 ये मैं हूँ', meDetails:'ℹ️ पूरा विवरण', meSetOk:'सेव हुआ — आप {name} हैं', meNotMe:'आप नहीं? बदलें', secUp:'बड़े-बुज़ुर्ग (ऊपर की पीढ़ियाँ)', secSibsOf:'{name} के भाई-बहन', secKids:'{name} की संतान', secGKids:'{name} के पोते-पोती / नाती-नातिन', meMoreUp:'+{n} और ऊपर:', meRes:'किसी नाम पर टैप करें — उसका परिवार दिखेगा', meNoFocus:'ऊपर अपना नाम चुनें, या किसी का भी नाम खोजें।', relYou:'आप', relTo:'आपसे रिश्ता: {r}', relFar:'दूर के रिश्तेदार', relNone:'वृक्ष में कोई साझा पूर्वज नहीं', relSpouse:'💍 {name}', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
@@ -811,7 +824,16 @@
   const collapsed = new Set();
   let view = 'list';
   let meId = null; try { const m = Number(localStorage.getItem('meId')); if (m) meId = m; } catch (e) {}
-  let focusId = null; const focusHist = [];   // 👤 mera parivar: beech wala insaan + "wapas" ka raasta
+  let focusId = null; const focusHist = [];
+  // 🔗 ?p=ID wala link: us insaan ka "mera parivar" seedha khule
+  let deepId = null; try { const d = Number(new URLSearchParams(location.search).get('p')); if (d > 0) deepId = d; } catch (e) {}
+  const personUrl = id => location.origin + location.pathname + '?p=' + id;
+  async function sharePerson(p) {
+    const url = personUrl(p.id), text = t('shareTxt', { name: dn(p) });
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: t('title'), text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text + ' ' + url); toast(t('shareCopied')); } catch (e) { toast(t('shareFail', { url })); }
+  }
+  const waHref = p => 'https://wa.me/?text=' + encodeURIComponent(t('shareTxt', { name: dn(p) }) + ' ' + personUrl(p.id));   // 👤 mera parivar: beech wala insaan + "wapas" ka raasta
   let chartScrollLeft = null;
   let linId = null, linJump = false;   // 🧬 seedhi lineage: chuna hua insaan
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
@@ -1082,6 +1104,11 @@
     sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
 
     const byId = new Map(people.map(p => [p.id, p]));
+    if (deepId != null && people.length) {   // pehli baar data aate hi link wale insaan par jao (view yaad nahi rakhte)
+      if (byId.has(deepId)) { focusId = deepId; focusHist.length = 0; view = 'me'; }
+      else toast(t('deepMissing'));
+      deepId = null;
+    }
     const kids = new Map();
     people.forEach(p => {
       const k = (p.parent_id && byId.has(p.parent_id)) ? p.parent_id : 0;
@@ -1278,6 +1305,9 @@
       ac.append(bl, be);
       { const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn ghost'; fb.textContent = t('tabMe'); fb.onclick = () => { $('pd').close(); if (focusId != null && focusId !== p.id) focusHist.push(focusId); focusId = p.id; view = 'me'; try { localStorage.setItem('view', view); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; ac.appendChild(fb); }
       if (p.id !== meId) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn ghost'; mb.textContent = t('meIsMe'); mb.onclick = () => { $('pd').close(); setMeHere(p.id); }; ac.appendChild(mb); }
+      { const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn ghost'; sh.textContent = t('shareBtn'); sh.onclick = () => sharePerson(p);
+        const wa = document.createElement('a'); wa.className = 'btn ghost wa'; wa.href = waHref(p); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = '🟢 ' + t('shareWa');
+        ac.append(sh, wa); }
       box.appendChild(ac);
       if (!$('pd').open) $('pd').showModal();
       box.scrollTop = 0;
@@ -1533,6 +1563,7 @@
       const fa = document.createElement('div'); fa.className = 'fa';
       const di = document.createElement('button'); di.type = 'button'; di.textContent = t('meDetails'); di.onclick = () => openDetail(F); fa.appendChild(di);
       if (fid !== meId) { const im = document.createElement('button'); im.type = 'button'; im.textContent = t('meIsMe'); im.onclick = () => setMeHere(fid); fa.appendChild(im); }
+      { const sh = document.createElement('button'); sh.type = 'button'; sh.textContent = t('shareBtn'); sh.onclick = () => sharePerson(F); fa.appendChild(sh); }
       ft.appendChild(fa); fc.append(fav, ft); box.appendChild(fc);
       // bhai-bahan, santaan, pote-poti
       if (F.parent_id && byId.has(F.parent_id)) sec(t('secSibsOf', { name: dn(F) }), (kids.get(F.parent_id) || []).filter(x => x.id !== F.id));
