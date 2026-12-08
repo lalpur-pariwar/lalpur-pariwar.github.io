@@ -322,6 +322,47 @@
   @media (max-width:600px) { #tools .lbl { display:none; } #count { flex-basis:100%; } }
   @media (max-width:700px) { header { padding-top:96px; } body.authed header { padding-top:60px; } }
   @media (max-width:480px) { .editbtn .l2 { display:none; } .editbtn { min-width:40px; } }
+  /* 👤 mera parivar */
+  .mev { display:flex; flex-direction:column; gap:16px; max-width:860px; margin:4px auto 0; }
+  .mebar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px; border-radius:12px; background:#eef6f1; border:1px solid #bfdccb; }
+  .mebar .mt { flex:1 1 200px; }
+  .mebar b { font-weight:800; }
+  .mebar button, .menav button { min-height:38px; padding:0 14px; border:1px solid #bdb4a2; border-radius:999px; background:#fff; cursor:pointer; font-weight:700; color:var(--ink); }
+  .mebar button.pri { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .menav { display:flex; gap:8px; flex-wrap:wrap; }
+  .msec h3 { margin:0 0 6px; font-size:.88rem; color:var(--muted); font-weight:800; }
+  .mrow { display:flex; flex-wrap:wrap; gap:8px; }
+  .mcol { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .mcol .mc { width:min(100%,340px); }
+  .mcol .mln { width:2px; height:12px; background:var(--line); }
+  .mc { display:flex; align-items:center; gap:10px; padding:8px 12px 8px 8px; min-height:58px; min-width:170px; max-width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; text-align:left; font:inherit; color:var(--ink); }
+  .mc:hover { background:#f6f1e6; }
+  .mc .av { width:42px; height:42px; cursor:pointer; }
+  .mc .mtx { min-width:0; }
+  .mc .mn { font-weight:700; overflow-wrap:anywhere; }
+  .mc .mr { font-size:.78rem; color:#7a4b00; font-weight:700; }
+  .mc .md { font-size:.75rem; color:var(--muted); }
+  .mc.isme { border-color:var(--accent); box-shadow:0 0 0 2px #2f6f4f33; }
+  .mfocus { display:flex; gap:14px; align-items:center; padding:14px; border-radius:16px; background:#fff; border:2px solid var(--accent); box-shadow:0 2px 12px #0001; }
+  .mfocus .av { width:80px; height:80px; font-size:2rem; flex:none; }
+  .mfocus .fn { font-size:1.3rem; font-weight:800; overflow-wrap:anywhere; }
+  .mfocus .fs { color:var(--muted); font-size:.9rem; }
+  .mfocus .fr { color:#7a4b00; font-weight:800; margin-top:2px; }
+  .mfocus .fa { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .mfocus .fa button { min-height:38px; padding:0 12px; border:1px solid #bdb4a2; border-radius:999px; background:#fff; cursor:pointer; font-weight:700; color:var(--ink); }
+  .mchain { display:flex; flex-wrap:wrap; gap:2px 4px; align-items:center; justify-content:center; font-size:.85rem; color:var(--muted); margin-bottom:6px; }
+  .mchain button { border:0; background:none; color:var(--accent-d); text-decoration:underline; cursor:pointer; font:inherit; padding:2px; }
+  .mempty { padding:22px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--line); border-radius:14px; }
+  #meDlg { width:min(94vw,460px); }
+  #meDlg .aphd { padding:12px 14px; margin:0; }
+  #meQ { margin:0 14px 8px; width:calc(100% - 28px); box-sizing:border-box; }
+  #meList { padding:0 14px 14px; max-height:60vh; overflow:auto; display:flex; flex-direction:column; gap:4px; }
+  .mli { text-align:left; min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font:inherit; color:var(--ink); }
+  .mli:hover { background:#f6f1e6; }
+  .mli small { color:var(--muted); }
+  .pds.rel { color:#7a4b00; font-weight:800; }
+  @media (max-width:520px) { .mrow .mc { flex:1 1 calc(50% - 4px); min-width:0; } .mfocus { align-items:flex-start; } .mfocus .av { width:64px; height:64px; } }
+  @media print { .mebar, .menav, .mfocus .fa { display:none !important; } }
   #occ { width:min(94vw,520px); }
   #occ .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
   #occ select { margin:0 14px 8px; width:calc(100% - 28px); }
@@ -364,6 +405,11 @@
 <dialog id="pd" aria-labelledby="pdTitle">
   <div class="aphd"><h2 id="pdTitle"></h2><button type="button" id="pdClose" class="ib" aria-label="Close">✕</button></div>
   <div id="pdBody"></div>
+</dialog>
+<dialog id="meDlg" aria-labelledby="meTitle">
+  <div class="aphd"><h2 id="meTitle"></h2><button type="button" id="meClose" class="ib" aria-label="Close">✕</button></div>
+  <input id="meQ" type="search" autocomplete="off">
+  <div id="meList"></div>
 </dialog>
 <dialog id="occ" aria-labelledby="occTitle">
   <div class="aphd"><h2 id="occTitle"></h2><button type="button" id="occClose" class="ib" aria-label="Close">✕</button></div>
@@ -450,6 +496,7 @@
   <div class="legend"><div data-i18n="legAdd"></div><div data-i18n="legEdit"></div></div>
 
   <div class="tabs" role="tablist" data-i18n-aria="tabsAria">
+    <button class="tab" role="tab" data-view="me" type="button" data-i18n="tabMe"></button>
     <button class="tab" role="tab" data-view="list" type="button" data-i18n="tabList"></button>
     <button class="tab" role="tab" data-view="chart" type="button" data-i18n="tabChart"></button>
     <button class="tab" role="tab" data-view="cards" type="button" data-i18n="tabCards"></button>
@@ -550,7 +597,7 @@
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
-      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', tabMe:'👤 My family', meYou:'You: {name}', meChange:'Change', mePick:'👤 Choose your name', mePickHint:'Choose your name once — then every person shows how they are related to you.', meTitle:'Who are you?', meQph:'Type your name…', meChildOf:'child of {name}', meBack:'← Back', meHome:'🏠 Back to me', meIsMe:'👤 This is me', meDetails:'ℹ️ Full details', meSetOk:'Saved — you are {name}', meNotMe:'Not you? Change', secUp:'Elders (up the line)', secSibsOf:'{name}’s brothers & sisters', secKids:'{name}’s children', secGKids:'{name}’s grandchildren', meMoreUp:'+{n} more above:', meRes:'Tap a name to see their family', meNoFocus:'Choose your name above, or search any name.', relYou:'You', relTo:'Relation to you: {r}', relFar:'Distant relative', relNone:'No common ancestor in the tree', relSpouse:'💍 {name}', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
@@ -614,7 +661,7 @@
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
-      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', tabMe:'👤 मेरा परिवार', meYou:'आप: {name}', meChange:'बदलें', mePick:'👤 अपना नाम चुनें', mePickHint:'एक बार अपना नाम चुनें — फिर हर व्यक्ति के साथ आपका रिश्ता दिखेगा।', meTitle:'आप कौन हैं?', meQph:'अपना नाम लिखें…', meChildOf:'{name} की संतान', meBack:'← वापस', meHome:'🏠 मुझ पर लौटें', meIsMe:'👤 ये मैं हूँ', meDetails:'ℹ️ पूरा विवरण', meSetOk:'सेव हुआ — आप {name} हैं', meNotMe:'आप नहीं? बदलें', secUp:'बड़े-बुज़ुर्ग (ऊपर की पीढ़ियाँ)', secSibsOf:'{name} के भाई-बहन', secKids:'{name} की संतान', secGKids:'{name} के पोते-पोती / नाती-नातिन', meMoreUp:'+{n} और ऊपर:', meRes:'किसी नाम पर टैप करें — उसका परिवार दिखेगा', meNoFocus:'ऊपर अपना नाम चुनें, या किसी का भी नाम खोजें।', relYou:'आप', relTo:'आपसे रिश्ता: {r}', relFar:'दूर के रिश्तेदार', relNone:'वृक्ष में कोई साझा पूर्वज नहीं', relSpouse:'💍 {name}', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
@@ -763,6 +810,8 @@
   let people = [];
   const collapsed = new Set();
   let view = 'list';
+  let meId = null; try { const m = Number(localStorage.getItem('meId')); if (m) meId = m; } catch (e) {}
+  let focusId = null; const focusHist = [];   // 👤 mera parivar: beech wala insaan + "wapas" ka raasta
   let chartScrollLeft = null;
   let linId = null, linJump = false;   // 🧬 seedhi lineage: chuna hua insaan
   let hiBranch = null;   // legend chip se chuni hui shakha (baaki halki dikhengi)
@@ -964,7 +1013,7 @@
   $('bell').onclick = () => { renderApprovals(); if (!$('approvals').open) $('approvals').showModal(); };
   $('apClose').onclick = () => $('approvals').close();
   $('addPanel').querySelector('summary').addEventListener('click', e => { if (!authed) { e.preventDefault(); needLogin(() => openAdd(null)); } });
-  try { const v = localStorage.getItem('view'); if (['list', 'chart', 'cards'].includes(v)) view = v; } catch (e) {}
+  try { const v = localStorage.getItem('view'); if (['me', 'list', 'chart', 'cards'].includes(v)) view = v; else if (v == null) view = 'me'; } catch (e) {}
 
   const fmtDate = d => { const [y, m, day] = d.split('-'); return day + '/' + m + '/' + y; };
   const safePhoto = u => (u && u.startsWith(PHOTO_PREFIX)) ? u : null;
@@ -1095,7 +1144,7 @@
       const x = document.createElement('button'); x.type = 'button'; x.textContent = t('linClear'); x.onclick = () => { linId = null; render(); };
       lb.append(tt, ch, x); wrap.appendChild(lb);
     }
-    $('expAll').hidden = $('colAll').hidden = (view === 'cards');
+    $('expAll').hidden = $('colAll').hidden = (view === 'cards' || view === 'me');
     document.querySelector('main').classList.toggle('wide', view === 'chart');
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
     if (!people.length) { wrap.innerHTML = '<div id="state"></div>'; $('state').textContent = t('empty'); return; }
@@ -1145,6 +1194,49 @@
       acts.append(mkLin(p), mkEdit(p), add, rm);
       return acts;
     };
+    // 🔗 rishta: dono ki vansh-rekha me pehla saajha purvaj (LCA) dhoondo; a = mujhse upar kitni peedhi, b = usse upar kitni
+    if (meId != null && !byId.has(meId)) meId = null;
+    const L = (hi, en) => lang === 'hi' ? hi : en;
+    const relOf = (aId, bId, depth = 0) => {
+      if (aId == null || bId == null || !byId.has(aId) || !byId.has(bId)) return null;
+      if (aId === bId) return [L('आप', 'You')];
+      const up = id => { const ch = []; for (let c = byId.get(id), g = 0; c && g++ < 100; c = byId.get(c.parent_id)) ch.push(c); return ch; };
+      const A = up(aId), B = up(bId), ia = new Map(A.map((p, i) => [p.id, i]));
+      let a = -1, b = -1;
+      for (let j = 0; j < B.length; j++) if (ia.has(B[j].id)) { a = ia.get(B[j].id); b = j; break; }
+      if (a < 0) return null;
+      const T = B[0], A1 = A[1], A2 = A[2], B1 = B[1];
+      const G = (p, m, f, x) => p && p.gender === 'M' ? m : p && p.gender === 'F' ? f : x;
+      const pat = A1 && A1.gender === 'M', mat = A1 && A1.gender === 'F';
+      let r = null;
+      if (a === 0 && b === 1) r = G(T, L('बेटा', 'Son'), L('बेटी', 'Daughter'), L('संतान', 'Child'));
+      else if (a === 0 && b === 2) r = B1 && B1.gender === 'F' ? G(T, L('नाती', 'Grandson (Nati)'), L('नातिन', 'Granddaughter (Natin)'), L('नाती/नातिन', 'Grandchild')) : B1 && B1.gender === 'M' ? G(T, L('पोता', 'Grandson (Pota)'), L('पोती', 'Granddaughter (Poti)'), L('पोता/पोती', 'Grandchild')) : G(T, L('पोता/नाती', 'Grandson'), L('पोती/नातिन', 'Granddaughter'), L('पोता/पोती', 'Grandchild'));
+      else if (a === 0 && b === 3) r = G(T, L('परपोता', 'Great-grandson'), L('परपोती', 'Great-granddaughter'), L('परपोता/परपोती', 'Great-grandchild'));
+      else if (a === 0 && b > 3) r = L('वंशज (' + b + ' पीढ़ी नीचे)', 'Descendant (' + b + ' generations down)');
+      else if (b === 0 && a === 1) r = G(T, L('पिता', 'Father'), L('माता', 'Mother'), L('माता/पिता', 'Parent'));
+      else if (b === 0 && a === 2) r = pat ? G(T, L('दादा', 'Grandfather (Dada)'), L('दादी', 'Grandmother (Dadi)'), L('दादा/दादी', 'Grandparent')) : mat ? G(T, L('नाना', 'Grandfather (Nana)'), L('नानी', 'Grandmother (Nani)'), L('नाना/नानी', 'Grandparent')) : G(T, L('दादा/नाना', 'Grandfather'), L('दादी/नानी', 'Grandmother'), L('दादा/नाना', 'Grandparent'));
+      else if (b === 0 && a === 3) r = pat ? G(T, L('परदादा', 'Great-grandfather (Pardada)'), L('परदादी', 'Great-grandmother (Pardadi)'), L('परदादा', 'Great-grandparent')) : mat ? G(T, L('परनाना', 'Great-grandfather (Parnana)'), L('परनानी', 'Great-grandmother (Parnani)'), L('परनाना', 'Great-grandparent')) : G(T, L('परदादा', 'Great-grandfather'), L('परदादी', 'Great-grandmother'), L('परदादा', 'Great-grandparent'));
+      else if (b === 0 && a > 3) r = L('पूर्वज (' + a + ' पीढ़ी ऊपर)', 'Ancestor (' + a + ' generations up)');
+      else if (a === 1 && b === 1) r = G(T, L('भाई', 'Brother'), L('बहन', 'Sister'), L('भाई/बहन', 'Sibling'));
+      else if (a === 2 && b === 1) r = pat ? G(T, L('चाचा / ताऊ', 'Uncle (Chacha / Tau)'), L('बुआ', 'Aunt (Bua)'), L('चाचा/बुआ', 'Uncle/Aunt')) : mat ? G(T, L('मामा', 'Uncle (Mama)'), L('मौसी', 'Aunt (Mausi)'), L('मामा/मौसी', 'Uncle/Aunt')) : G(T, L('चाचा/मामा', 'Uncle'), L('बुआ/मौसी', 'Aunt'), L('चाचा/मामा', 'Uncle/Aunt'));
+      else if (a === 1 && b === 2) r = B1 && B1.gender === 'F' ? G(T, L('भांजा', 'Nephew (Bhanja)'), L('भांजी', 'Niece (Bhanji)'), L('भांजा/भांजी', 'Nephew/Niece')) : B1 && B1.gender === 'M' ? G(T, L('भतीजा', 'Nephew (Bhatija)'), L('भतीजी', 'Niece (Bhatiji)'), L('भतीजा/भतीजी', 'Nephew/Niece')) : G(T, L('भतीजा/भांजा', 'Nephew'), L('भतीजी/भांजी', 'Niece'), L('भतीजा/भांजा', 'Nephew/Niece'));
+      else if (a === 2 && b === 2) {
+        const k = (A1 && A1.gender) + (B1 && B1.gender);
+        const w = { MM: ['चचेरा', 'चचेरी', 'Chachera'], MF: ['फुफेरा', 'फुफेरी', 'Fufera'], FM: ['ममेरा', 'ममेरी', 'Mamera'], FF: ['मौसेरा', 'मौसेरी', 'Mausera'] }[k];
+        r = w ? G(T, L(w[0] + ' भाई', 'Cousin brother (' + w[2] + ')'), L(w[1] + ' बहन', 'Cousin sister (' + w[2] + ')'), L(w[0] + ' भाई/बहन', 'Cousin (' + w[2] + ')')) : G(T, L('चचेरा/ममेरा भाई', 'Cousin brother'), L('चचेरी/ममेरी बहन', 'Cousin sister'), L('कज़िन', 'Cousin'));
+      }
+      else if (a === 3 && b === 1) { const gp = relOf(aId, A2.id, depth + 1); r = gp ? gp.join(' → ') + ' → ' + G(T, L('भाई', 'brother'), L('बहन', 'sister'), L('भाई/बहन', 'sibling')) : null; if (r) return [r]; }
+      if (r) return [r];
+      if (depth > 3 || a + b > 7) return [L('दूर के रिश्तेदार', 'Distant relative')];
+      if (a > b || (a === b && a > 0)) {   // pehle ek peedhi upar (mere maa/baap) se rishta
+        const mine = relOf(aId, A1.id, depth + 1), rest = relOf(A1.id, bId, depth + 1);
+        return mine && rest ? mine.concat(rest) : null;
+      }
+      const mid = relOf(aId, B1.id, depth + 1), last = relOf(B1.id, bId, depth + 1);   // uske maa/baap tak, phir unki santaan
+      return mid && last ? mid.concat(last) : null;
+    };
+    const relTxt = id => { if (meId == null || id == null) return ''; if (id === meId) return t('relYou'); const r = relOf(meId, id); if (!r) return t('relNone'); return r.length > 3 ? t('relFar') : r.join(' → '); };
+    const setMeHere = id => { setMe(id); toast(t('meSetOk', { name: dn(byId.get(id)) })); };
     const openDetail = p => {
       const box = $('pdBody'); box.textContent = '';
       $('pdTitle').textContent = t('pdTitle');
@@ -1152,7 +1244,9 @@
       const hi = document.createElement('div');
       const hn = document.createElement('div'); hn.className = 'pdn'; hn.textContent = dn(p); addGs(hn, p);
       const hs = document.createElement('div'); hs.className = 'pds'; hs.textContent = t('pdGen', { n: (depthOf.get(p.id) || 0) + 1 }) + (p.is_deceased ? ' · 🕊️ ' + t('deceased') : '');
-      hi.className = 'pdt'; hi.append(hn, hs); hd.appendChild(hi);
+      hi.className = 'pdt'; hi.append(hn, hs);
+      if (meId != null && p.id !== meId) { const rl = document.createElement('div'); rl.className = 'pds rel'; rl.textContent = '🔗 ' + t('relTo', { r: relTxt(p.id) }); hi.appendChild(rl); }
+      hd.appendChild(hi);
       const ph = safePhoto(p.photo_url);
       if (ph) {
         const im = document.createElement('img'); im.className = 'pdph'; im.src = ph; im.alt = dn(p); im.title = t('pdZoom');
@@ -1181,7 +1275,10 @@
       const ac = document.createElement('div'); ac.className = 'pda';
       const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'btn ghost'; bl.textContent = t('pdLin'); bl.onclick = () => { $('pd').close(); mkLin(p).onclick(); };
       const be = document.createElement('button'); be.type = 'button'; be.className = 'btn ghost'; be.textContent = t('pdEdit'); be.onclick = () => { $('pd').close(); openEdit(p); };
-      ac.append(bl, be); box.appendChild(ac);
+      ac.append(bl, be);
+      { const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn ghost'; fb.textContent = t('tabMe'); fb.onclick = () => { $('pd').close(); if (focusId != null && focusId !== p.id) focusHist.push(focusId); focusId = p.id; view = 'me'; try { localStorage.setItem('view', view); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; ac.appendChild(fb); }
+      if (p.id !== meId) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn ghost'; mb.textContent = t('meIsMe'); mb.onclick = () => { $('pd').close(); setMeHere(p.id); }; ac.appendChild(mb); }
+      box.appendChild(ac);
       if (!$('pd').open) $('pd').showModal();
       box.scrollTop = 0;
     };
@@ -1221,7 +1318,7 @@
     };
     // ---------- peedhi (generation) controls: dropdown, ek peedhi upar/neeche, poora tree ----------
     const N = depthOf.size ? Math.max(...depthOf.values()) + 1 : 1;
-    if (N > 1 && view !== 'cards') {
+    if (N > 1 && view !== 'cards' && view !== 'me') {
       let shown = 1; const sn = new Set();
       const scan = (list, d) => list.forEach(p => {
         if (sn.has(p.id) || (visible && !visible.has(p.id))) return; sn.add(p.id);
@@ -1375,7 +1472,78 @@
       return grid;
     };
 
-    if (view === 'list') {
+    // ---------- 👤 Mera parivar ----------
+    const buildMe = () => {
+      const box = document.createElement('div'); box.className = 'mev';
+      const goFocus = id => { if (focusId != null && focusId !== id) focusHist.push(focusId); focusId = id; render(); const w = $('treeWrap'); if (w.getBoundingClientRect().top < 0) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      const avOnly = p => { const ph = safePhoto(p.photo_url); let av; if (ph) { av = document.createElement('img'); av.src = ph; av.alt = ''; av.loading = 'lazy'; } else { av = document.createElement('div'); av.textContent = [...dn(p)][0] || '?'; } av.className = 'av'; av.setAttribute('aria-hidden', 'true'); return av; };
+      const card = (p, sub) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'mc' + (p.id === meId ? ' isme' : ''); tagLin(b, p);
+        const tx = document.createElement('div'); tx.className = 'mtx';
+        const n = document.createElement('div'); n.className = 'mn'; n.textContent = dn(p); addGs(n, p); tx.appendChild(n);
+        const rt = relTxt(p.id); if (rt) { const r = document.createElement('div'); r.className = 'mr'; r.textContent = rt; tx.appendChild(r); }
+        const d = [sub, p.is_deceased ? '🕊️ ' + t('deceased') : '', p.spouse_name ? t('relSpouse', { name: p.spouse_name }) : ''].filter(Boolean).join(' · ');
+        if (d) { const m = document.createElement('div'); m.className = 'md'; m.textContent = d; tx.appendChild(m); }
+        b.append(avOnly(p), tx); b.title = t('pdOpen', { name: dn(p) }); b.onclick = () => goFocus(p.id);
+        return b;
+      };
+      const sec = (title, list) => { if (!list.length) return; const s = document.createElement('section'); s.className = 'msec'; const h = document.createElement('h3'); h.textContent = title + ' (' + list.length + ')'; const r = document.createElement('div'); r.className = 'mrow'; list.forEach(p => r.appendChild(card(p))); s.append(h, r); box.appendChild(s); };
+      // upar ki patti: main kaun hoon
+      const bar = document.createElement('div'); bar.className = 'mebar';
+      const mt = document.createElement('div'); mt.className = 'mt';
+      const pb = document.createElement('button'); pb.type = 'button';
+      if (meId != null) { const me = byId.get(meId); mt.textContent = '👤 '; const bb = document.createElement('b'); bb.textContent = t('meYou', { name: dn(me) }); mt.appendChild(bb); pb.textContent = t('meChange'); }
+      else { mt.textContent = t('mePickHint'); pb.textContent = t('mePick'); pb.className = 'pri'; }
+      pb.onclick = openMe; bar.append(mt, pb); box.appendChild(bar);
+      if (q || filt) {   // khoj: naam chuno, uska parivar dekho
+        const s = document.createElement('section'); s.className = 'msec'; const h = document.createElement('h3'); h.textContent = t('meRes'); const r = document.createElement('div'); r.className = 'mrow';
+        people.filter(p => matches.has(p.id)).slice(0, 60).forEach(p => { const pa = byId.get(p.parent_id); r.appendChild(card(p, pa ? t('meChildOf', { name: dn(pa) }) : '')); });
+        s.append(h, r); box.appendChild(s); return box;
+      }
+      if (focusId != null && !byId.has(focusId)) focusId = null;
+      const fid = focusId != null ? focusId : meId;
+      if (fid == null) { const e = document.createElement('div'); e.className = 'mempty'; e.textContent = t('meNoFocus'); box.appendChild(e); return box; }
+      const F = byId.get(fid);
+      // navigation
+      if (focusHist.length || (meId != null && fid !== meId)) {
+        const nv = document.createElement('div'); nv.className = 'menav';
+        if (focusHist.length) { const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = t('meBack'); bk.onclick = () => { focusId = focusHist.pop(); render(); }; nv.appendChild(bk); }
+        if (meId != null && fid !== meId) { const hm = document.createElement('button'); hm.type = 'button'; hm.textContent = t('meHome'); hm.onclick = () => { focusHist.push(fid); focusId = meId; render(); }; nv.appendChild(hm); }
+        box.appendChild(nv);
+      }
+      // bade-buzurg: seedhi line upar (sabse paas wale 4 card, baaki naam ki chain)
+      const anc = []; for (let c = byId.get(F.parent_id), g = 0; c && g++ < 100; c = byId.get(c.parent_id)) anc.push(c);
+      if (anc.length) {
+        const s = document.createElement('section'); s.className = 'msec'; const h = document.createElement('h3'); h.textContent = t('secUp'); s.appendChild(h);
+        const near = anc.slice(0, 4).reverse(), far = anc.slice(4).reverse();
+        if (far.length) { const ch = document.createElement('div'); ch.className = 'mchain'; const lb = document.createElement('span'); lb.textContent = t('meMoreUp', { n: far.length }); ch.appendChild(lb); far.forEach((p, i) => { if (i) ch.appendChild(document.createTextNode('→')); const x = document.createElement('button'); x.type = 'button'; x.textContent = dn(p); x.onclick = () => goFocus(p.id); ch.appendChild(x); }); s.appendChild(ch); }
+        const col = document.createElement('div'); col.className = 'mcol';
+        near.forEach((p, i) => { if (i) { const ln = document.createElement('div'); ln.className = 'mln'; col.appendChild(ln); } col.appendChild(card(p, t('pdGen', { n: (depthOf.get(p.id) || 0) + 1 }))); });
+        s.appendChild(col); box.appendChild(s);
+        const par = anc[0], gp = anc[1];
+        if (gp) sec(t('secSibsOf', { name: dn(par) }), (kids.get(gp.id) || []).filter(x => x.id !== par.id));
+      }
+      // beech wala insaan
+      const fc = document.createElement('div'); fc.className = 'mfocus'; tagLin(fc, F);
+      const fav = mkAv(F); const ft = document.createElement('div'); ft.style.minWidth = '0';
+      const fn = document.createElement('div'); fn.className = 'fn'; fn.textContent = dn(F); addGs(fn, F); lkNm(fn, F);
+      const fs2 = document.createElement('div'); fs2.className = 'fs'; fs2.textContent = [t('pdGen', { n: (depthOf.get(F.id) || 0) + 1 }), F.spouse_name ? t('relSpouse', { name: F.spouse_name }) : '', F.is_deceased ? '🕊️ ' + t('deceased') : ''].filter(Boolean).join(' · ');
+      ft.append(fn, fs2);
+      if (meId != null) { const fr = document.createElement('div'); fr.className = 'fr'; fr.textContent = fid === meId ? '👤 ' + t('relYou') : '🔗 ' + t('relTo', { r: relTxt(fid) }); ft.appendChild(fr); }
+      const fa = document.createElement('div'); fa.className = 'fa';
+      const di = document.createElement('button'); di.type = 'button'; di.textContent = t('meDetails'); di.onclick = () => openDetail(F); fa.appendChild(di);
+      if (fid !== meId) { const im = document.createElement('button'); im.type = 'button'; im.textContent = t('meIsMe'); im.onclick = () => setMeHere(fid); fa.appendChild(im); }
+      ft.appendChild(fa); fc.append(fav, ft); box.appendChild(fc);
+      // bhai-bahan, santaan, pote-poti
+      if (F.parent_id && byId.has(F.parent_id)) sec(t('secSibsOf', { name: dn(F) }), (kids.get(F.parent_id) || []).filter(x => x.id !== F.id));
+      const ch = kids.get(F.id) || []; sec(t('secKids', { name: dn(F) }), ch);
+      sec(t('secGKids', { name: dn(F) }), ch.flatMap(c => kids.get(c.id) || []));
+      return box;
+    };
+
+    if (view === 'me') {
+      wrap.appendChild(buildMe());
+    } else if (view === 'list') {
       wrap.appendChild(build(kids.get(0) || [], new Set()));
     } else if (view === 'chart') {
       const sc = document.createElement('div'); sc.className = 'chartscroll';
@@ -1708,7 +1876,7 @@
   /* ================= print / PDF (jis view me ho wahi) ================= */
   let printSt = null;
   function preparePrint() {
-    const names = { list: t('tabList'), chart: t('tabChart'), cards: t('tabCards') };
+    const names = { me: t('tabMe'), list: t('tabList'), chart: t('tabChart'), cards: t('tabCards') };
     const hd = $('printHead'); hd.textContent = '';
     const h1 = document.createElement('h1'); h1.textContent = t('prtHeadT');
     const p1 = document.createElement('p');
@@ -1823,6 +1991,25 @@
     s.value = 'next'; renderOcc(); $('occ').showModal();
   }
   $('occBtn').onclick = () => needLogin(openOcc);
+  /* 👤 main kaun hoon */
+  function setMe(id) { meId = id; focusId = id; focusHist.length = 0; try { localStorage.setItem('meId', String(id)); } catch (e) {} render(); }
+  function renderMeList() {
+    const qq = $('meQ').value.trim().toLowerCase(), box = $('meList'); box.textContent = '';
+    const byIdG = new Map(people.map(p => [p.id, p]));
+    people.filter(p => !qq || [p.name, p.name_hi, p.name_en, p.spouse_name].join(' ').toLowerCase().includes(qq))
+      .sort((a, b) => dn(a).localeCompare(dn(b), lang === 'hi' ? 'hi' : 'en')).slice(0, 100)
+      .forEach(p => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'mli';
+        const n = document.createElement('b'); n.textContent = dn(p); b.appendChild(n);
+        const par = byIdG.get(p.parent_id); if (par) { const sm = document.createElement('small'); sm.textContent = '  ·  ' + t('meChildOf', { name: dn(par) }); b.appendChild(sm); }
+        b.onclick = () => { $('meDlg').close(); setMe(p.id); toast(t('meSetOk', { name: dn(p) })); };
+        box.appendChild(b);
+      });
+  }
+  function openMe() { $('meTitle').textContent = t('meTitle'); $('meQ').value = ''; $('meQ').placeholder = t('meQph'); $('meQ').setAttribute('aria-label', t('meQph')); renderMeList(); $('meDlg').showModal(); setTimeout(() => $('meQ').focus(), 60); }
+  $('meQ').addEventListener('input', renderMeList);
+  $('meClose').onclick = () => $('meDlg').close();
+  $('meDlg').addEventListener('click', e => { if (e.target === $('meDlg')) $('meDlg').close(); });
   $('toolsBtn').onclick = () => { const p = $('toolPanel'), o = p.hidden; p.hidden = !o; $('toolsBtn').setAttribute('aria-expanded', String(o)); };
   $('occSel').onchange = renderOcc;
   $('occClose').onclick = () => $('occ').close();
