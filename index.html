@@ -392,6 +392,17 @@
   .admin a { color:var(--accent-d); font-weight:800; text-decoration:none; white-space:nowrap; }
   .admin a:hover { text-decoration:underline; }
   body.authed .admin .as { display:none; }
+  .admin .aedit { display:none; margin:4px 0 0; border:1px dashed #bdb4a2; background:#faf6ec; border-radius:8px; padding:2px 8px; font:inherit; font-size:.75rem; cursor:pointer; color:inherit; }
+  body.is-master .admin .aedit { display:inline-block; }
+  #admDlg { width:min(94vw,420px); }
+  .admform { padding:0 16px 16px; }
+  .admform .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 0 4px; }
+  .admform label { display:block; margin:10px 0 0; font-size:.9rem; font-weight:700; }
+  .admform input { display:block; width:100%; box-sizing:border-box; margin-top:4px; }
+  .admnote { margin:0; padding:8px 10px; border-radius:10px; background:#fff6dc; font-size:.85rem; }
+  .admmsg { min-height:1.2em; margin:8px 0 0; color:#b3261e; font-size:.85rem; }
+  .admbtns { display:flex; gap:8px; justify-content:flex-end; margin-top:6px; }
+  #admDlg button { margin:0; }
   @media (max-width:1100px) { .admin { position:static; margin:8px auto 0; max-width:none; display:inline-flex; flex-wrap:wrap; gap:2px 12px; align-items:center; justify-content:center; text-align:center; } .admin .al { justify-content:center; } }
   .lgadmin { margin:10px 0 0; padding:8px 10px; border-radius:10px; background:#f3efe4; font-size:.85rem; color:var(--ink); text-align:center; }
   .lgadmin a { color:var(--accent-d); font-weight:800; white-space:nowrap; }
@@ -455,9 +466,10 @@
   <p data-i18n="sub"></p>
   <p id="modeNote" class="modenote"></p>
   <div class="admin" id="adminBox">
-    <div class="at" data-i18n="adminT"></div>
+    <div class="at" id="adminT"></div>
     <div class="as" data-i18n="adminSub"></div>
-    <div class="al"><a href="tel:+919199584708" data-i18n-aria="adminCall">📞 9199584708</a><a href="https://wa.me/919199584708" target="_blank" rel="noopener">🟢 WhatsApp</a></div>
+    <div class="al"><a id="adminTel" href="tel:+919199584708">📞 9199584708</a><a id="adminWa" href="https://wa.me/919199584708" target="_blank" rel="noopener">🟢 WhatsApp</a></div>
+    <button type="button" class="aedit" id="adminEdit" data-i18n="adminEditBtn"></button>
   </div>
 </header>
 <button type="button" id="bellFab" class="fab" hidden></button>
@@ -493,6 +505,18 @@
   <div id="mapPeople" class="mappeople" hidden></div>
   <div id="mapList" class="maplist"></div>
 </dialog>
+<dialog id="admDlg" aria-labelledby="admTitle">
+  <form id="admForm" class="admform">
+    <div class="aphd"><h2 id="admTitle" data-i18n="admTitle"></h2><button type="button" id="admClose" class="ib" aria-label="Close">✕</button></div>
+    <p class="admnote" data-i18n="admNote"></p>
+    <label><span data-i18n="admNameHi"></span><input id="admNameHi" maxlength="60" autocomplete="off"></label>
+    <label><span data-i18n="admNameEn"></span><input id="admNameEn" maxlength="60" autocomplete="off"></label>
+    <label><span data-i18n="admPhone"></span><input id="admPhone" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" required></label>
+    <label><span data-i18n="admWa"></span><input id="admWa" type="tel" inputmode="numeric" maxlength="14" autocomplete="off"></label>
+    <p id="admMsg" class="admmsg" role="alert"></p>
+    <div class="admbtns"><button type="button" class="btn ghost" id="admCancel" data-i18n="admCancel"></button><button type="submit" class="btn" id="admSave" data-i18n="admSave"></button></div>
+  </form>
+</dialog>
 <dialog id="login" aria-labelledby="lgTitle">
   <form id="lgForm" method="dialog">
     <h2 id="lgTitle" data-i18n="loginTitle"></h2>
@@ -502,7 +526,7 @@
     <div id="lgMsg" role="alert"></div>
     <div style="display:flex;gap:8px"><button class="btn" id="lgGo" type="submit" data-i18n="loginGo"></button><button class="btn ghost" id="lgCancel" type="button" data-i18n="btnCancel"></button></div>
     <button type="button" id="lgForgot" class="linkbtn" data-i18n="forgot"></button>
-    <p class="lgadmin"><span data-i18n="adminLogin"></span> <a href="tel:+919199584708">📞 9199584708</a> · <a href="https://wa.me/919199584708" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="lgadmin"><span id="adminLoginT"></span> <a id="adminLgTel" href="tel:+919199584708">📞 9199584708</a> · <a id="adminLgWa" href="https://wa.me/919199584708" target="_blank" rel="noopener">WhatsApp</a></p>
   </form>
 </dialog>
 <dialog id="recover" aria-labelledby="rcTitle">
@@ -678,7 +702,7 @@
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
-      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', mapLbl:'Map', mapBtn:'Family map of India — where everyone lives', mapTitle:'🗺️ Family map', mapSum:'{n} people in {d} districts', mapNone:'No addresses on the map yet. Fill the district in a person\'s "District / Address" field and it will show here.', mapUnk:'District not recognised ({n}) — pick it from the district list in Edit:', mapNoAddr:'{n} people have no address yet.', mapPeople:'{place} — {n} people', mapTap:'Tap a dot to see who lives there.', adminT:'👤 Admin: Mitthu', adminSub:'Contact for family login', adminCall:'Call admin Mitthu: 9199584708', adminLogin:'No password? For family login contact admin Mitthu:', lblDist:'🏠 District (type a few letters, then pick)', phDist:'e.g. Haz… → Hazaribag, Jharkhand', distHint:'Pick from the list — later it will show on the India map. Village / full address can go in Notes.', distNone:'Not in the list — what you typed will be saved as it is.', tabMe:'👤 My family', shareBtn:'🔗 Share link', shareWa:'WhatsApp', shareTxt:'See {name}’s family in the Lalpur Pariwar family tree:', shareCopied:'Link copied — paste it in WhatsApp or SMS.', shareFail:'Could not copy. Link: {url}', deepMissing:'That person is no longer in the tree.', meYou:'You: {name}', meChange:'Change', mePick:'👤 Choose your name', mePickHint:'Choose your name once — then every person shows how they are related to you.', meTitle:'Who are you?', meQph:'Type your name…', meChildOf:'child of {name}', meBack:'← Back', meHome:'🏠 Back to me', meIsMe:'👤 This is me', meDetails:'ℹ️ Full details', meSetOk:'Saved — you are {name}', meNotMe:'Not you? Change', secUp:'Elders (up the line)', secSibsOf:'{name}’s brothers & sisters', secKids:'{name}’s children', secGKids:'{name}’s grandchildren', meMoreUp:'+{n} more above:', meRes:'Tap a name to see their family', meNoFocus:'Choose your name above, or search any name.', relYou:'You', relTo:'Relation to you: {r}', relFar:'Distant relative', relNone:'No common ancestor in the tree', relSpouse:'💍 {name}', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', mapLbl:'Map', mapBtn:'Family map of India — where everyone lives', mapTitle:'🗺️ Family map', mapSum:'{n} people in {d} districts', mapNone:'No addresses on the map yet. Fill the district in a person\'s "District / Address" field and it will show here.', mapUnk:'District not recognised ({n}) — pick it from the district list in Edit:', mapNoAddr:'{n} people have no address yet.', mapPeople:'{place} — {n} people', mapTap:'Tap a dot to see who lives there.', adminT:'👤 Admin: {name}', adminSub:'Contact for family login', adminCall:'Call admin {name}: {phone}', adminEditBtn:'✎ Change admin', admTitle:'👤 Change admin', admNote:'There can be only ONE admin at a time. Saving here replaces the current admin everywhere on the site.', admNameHi:'Name (Hindi)', admNameEn:'Name (English)', admPhone:'📞 Mobile number (10 digits)', admWa:'🟢 WhatsApp number (leave empty = same as mobile)', admSave:'Save', admCancel:'Cancel', admOk:'Admin changed to {name}', admErrName:'Enter the admin name (Hindi or English).', admErrPhone:'Enter a valid 10-digit mobile number.', admErrWa:'Enter a valid 10-digit WhatsApp number, or leave it empty.', adminLogin:'No password? For family login contact admin {name}:', lblDist:'🏠 District (type a few letters, then pick)', phDist:'e.g. Haz… → Hazaribag, Jharkhand', distHint:'Pick from the list — later it will show on the India map. Village / full address can go in Notes.', distNone:'Not in the list — what you typed will be saved as it is.', tabMe:'👤 My family', shareBtn:'🔗 Share link', shareWa:'WhatsApp', shareTxt:'See {name}’s family in the Lalpur Pariwar family tree:', shareCopied:'Link copied — paste it in WhatsApp or SMS.', shareFail:'Could not copy. Link: {url}', deepMissing:'That person is no longer in the tree.', meYou:'You: {name}', meChange:'Change', mePick:'👤 Choose your name', mePickHint:'Choose your name once — then every person shows how they are related to you.', meTitle:'Who are you?', meQph:'Type your name…', meChildOf:'child of {name}', meBack:'← Back', meHome:'🏠 Back to me', meIsMe:'👤 This is me', meDetails:'ℹ️ Full details', meSetOk:'Saved — you are {name}', meNotMe:'Not you? Change', secUp:'Elders (up the line)', secSibsOf:'{name}’s brothers & sisters', secKids:'{name}’s children', secGKids:'{name}’s grandchildren', meMoreUp:'+{n} more above:', meRes:'Tap a name to see their family', meNoFocus:'Choose your name above, or search any name.', relYou:'You', relTo:'Relation to you: {r}', relFar:'Distant relative', relNone:'No common ancestor in the tree', relSpouse:'💍 {name}', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
@@ -742,7 +766,7 @@
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
-      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', mapLbl:'नक्शा', mapBtn:'भारत का परिवार नक्शा — कौन कहाँ रहता है', mapTitle:'🗺️ परिवार का नक्शा', mapSum:'{n} लोग, {d} ज़िलों में', mapNone:'अभी नक्शे पर कोई पता नहीं है। किसी के "ज़िला / पता" में ज़िला चुनें, वो यहाँ दिखेगा।', mapUnk:'ज़िला पहचाना नहीं गया ({n}) — बदलाव में ज़िला सूची से चुनें:', mapNoAddr:'{n} लोगों का पता अभी नहीं भरा है।', mapPeople:'{place} — {n} लोग', mapTap:'किसी बिंदु पर टैप करें — वहाँ कौन रहता है दिखेगा।', adminT:'👤 एडमिन: मिट्ठू', adminSub:'फ़ैमिली लॉगिन के लिए संपर्क करें', adminCall:'एडमिन मिट्ठू को कॉल करें: 9199584708', adminLogin:'पासवर्ड नहीं पता? फ़ैमिली लॉगिन के लिए एडमिन मिट्ठू से संपर्क करें:', lblDist:'🏠 ज़िला (कुछ अक्षर लिखें, फिर चुनें)', phDist:'जैसे Haz… या हज़ा… → Hazaribag, Jharkhand', distHint:'सूची से चुनें — बाद में भारत के नक्शे पर दिखेगा। गाँव / पूरा पता टिप्पणी (Notes) में लिखें।', distNone:'सूची में नहीं — जो लिखा है वही सेव होगा।', tabMe:'👤 मेरा परिवार', shareBtn:'🔗 लिंक शेयर करें', shareWa:'WhatsApp', shareTxt:'लालपुर परिवार की वंशावली में {name} का परिवार देखें:', shareCopied:'लिंक कॉपी हो गया — WhatsApp या SMS में पेस्ट करें।', shareFail:'कॉपी नहीं हुआ। लिंक: {url}', deepMissing:'वह व्यक्ति अब वृक्ष में नहीं है।', meYou:'आप: {name}', meChange:'बदलें', mePick:'👤 अपना नाम चुनें', mePickHint:'एक बार अपना नाम चुनें — फिर हर व्यक्ति के साथ आपका रिश्ता दिखेगा।', meTitle:'आप कौन हैं?', meQph:'अपना नाम लिखें…', meChildOf:'{name} की संतान', meBack:'← वापस', meHome:'🏠 मुझ पर लौटें', meIsMe:'👤 ये मैं हूँ', meDetails:'ℹ️ पूरा विवरण', meSetOk:'सेव हुआ — आप {name} हैं', meNotMe:'आप नहीं? बदलें', secUp:'बड़े-बुज़ुर्ग (ऊपर की पीढ़ियाँ)', secSibsOf:'{name} के भाई-बहन', secKids:'{name} की संतान', secGKids:'{name} के पोते-पोती / नाती-नातिन', meMoreUp:'+{n} और ऊपर:', meRes:'किसी नाम पर टैप करें — उसका परिवार दिखेगा', meNoFocus:'ऊपर अपना नाम चुनें, या किसी का भी नाम खोजें।', relYou:'आप', relTo:'आपसे रिश्ता: {r}', relFar:'दूर के रिश्तेदार', relNone:'वृक्ष में कोई साझा पूर्वज नहीं', relSpouse:'💍 {name}', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', mapLbl:'नक्शा', mapBtn:'भारत का परिवार नक्शा — कौन कहाँ रहता है', mapTitle:'🗺️ परिवार का नक्शा', mapSum:'{n} लोग, {d} ज़िलों में', mapNone:'अभी नक्शे पर कोई पता नहीं है। किसी के "ज़िला / पता" में ज़िला चुनें, वो यहाँ दिखेगा।', mapUnk:'ज़िला पहचाना नहीं गया ({n}) — बदलाव में ज़िला सूची से चुनें:', mapNoAddr:'{n} लोगों का पता अभी नहीं भरा है।', mapPeople:'{place} — {n} लोग', mapTap:'किसी बिंदु पर टैप करें — वहाँ कौन रहता है दिखेगा।', adminT:'👤 एडमिन: {name}', adminSub:'फ़ैमिली लॉगिन के लिए संपर्क करें', adminCall:'एडमिन {name} को कॉल करें: {phone}', adminEditBtn:'✎ एडमिन बदलें', admTitle:'👤 एडमिन बदलें', admNote:'एक समय में सिर्फ़ एक ही एडमिन हो सकता है। यहाँ सेव करते ही पूरी साइट पर पुराने एडमिन की जगह नया एडमिन दिखेगा।', admNameHi:'नाम (हिंदी)', admNameEn:'नाम (अंग्रेज़ी)', admPhone:'📞 मोबाइल नंबर (10 अंक)', admWa:'🟢 WhatsApp नंबर (ख़ाली छोड़ें = मोबाइल वाला ही)', admSave:'सेव करें', admCancel:'रद्द करें', admOk:'एडमिन बदल गए: {name}', admErrName:'एडमिन का नाम लिखें (हिंदी या अंग्रेज़ी)।', admErrPhone:'सही 10 अंकों का मोबाइल नंबर लिखें।', admErrWa:'सही 10 अंकों का WhatsApp नंबर लिखें, या ख़ाली छोड़ें।', adminLogin:'पासवर्ड नहीं पता? फ़ैमिली लॉगिन के लिए एडमिन {name} से संपर्क करें:', lblDist:'🏠 ज़िला (कुछ अक्षर लिखें, फिर चुनें)', phDist:'जैसे Haz… या हज़ा… → Hazaribag, Jharkhand', distHint:'सूची से चुनें — बाद में भारत के नक्शे पर दिखेगा। गाँव / पूरा पता टिप्पणी (Notes) में लिखें।', distNone:'सूची में नहीं — जो लिखा है वही सेव होगा।', tabMe:'👤 मेरा परिवार', shareBtn:'🔗 लिंक शेयर करें', shareWa:'WhatsApp', shareTxt:'लालपुर परिवार की वंशावली में {name} का परिवार देखें:', shareCopied:'लिंक कॉपी हो गया — WhatsApp या SMS में पेस्ट करें।', shareFail:'कॉपी नहीं हुआ। लिंक: {url}', deepMissing:'वह व्यक्ति अब वृक्ष में नहीं है।', meYou:'आप: {name}', meChange:'बदलें', mePick:'👤 अपना नाम चुनें', mePickHint:'एक बार अपना नाम चुनें — फिर हर व्यक्ति के साथ आपका रिश्ता दिखेगा।', meTitle:'आप कौन हैं?', meQph:'अपना नाम लिखें…', meChildOf:'{name} की संतान', meBack:'← वापस', meHome:'🏠 मुझ पर लौटें', meIsMe:'👤 ये मैं हूँ', meDetails:'ℹ️ पूरा विवरण', meSetOk:'सेव हुआ — आप {name} हैं', meNotMe:'आप नहीं? बदलें', secUp:'बड़े-बुज़ुर्ग (ऊपर की पीढ़ियाँ)', secSibsOf:'{name} के भाई-बहन', secKids:'{name} की संतान', secGKids:'{name} के पोते-पोती / नाती-नातिन', meMoreUp:'+{n} और ऊपर:', meRes:'किसी नाम पर टैप करें — उसका परिवार दिखेगा', meNoFocus:'ऊपर अपना नाम चुनें, या किसी का भी नाम खोजें।', relYou:'आप', relTo:'आपसे रिश्ता: {r}', relFar:'दूर के रिश्तेदार', relNone:'वृक्ष में कोई साझा पूर्वज नहीं', relSpouse:'💍 {name}', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
@@ -880,6 +904,7 @@
     setEditUI(editingId != null);
     if (window.__authRefresh) window.__authRefresh();
     if (window.__applyMode) window.__applyMode();
+    if (window.__renderAdmin) window.__renderAdmin();
   }
 
   if (!window.SUPABASE_URL || window.SUPABASE_URL.includes('YOUR-PROJECT')) {
@@ -1020,11 +1045,47 @@
     setFormNote();
   }
   window.__applyMode = applyMode;
+  let adminInfo = { name_hi: 'मिट्ठू', name_en: 'Mitthu', phone: '9199584708', wa: '9199584708' };
   async function loadSetting() {
-    const { data } = await sb.from('app_settings').select('value').eq('key', 'require_approval').maybeSingle();
-    if (data) requireApproval = data.value !== false;
-    applyMode();
+    const { data } = await sb.from('app_settings').select('key,value').in('key', ['require_approval', 'admin']);
+    (data || []).forEach(r => {
+      if (r.key === 'require_approval') requireApproval = r.value !== false;
+      if (r.key === 'admin' && r.value && r.value.phone) adminInfo = r.value;
+    });
+    applyMode(); renderAdmin();
   }
+  /* 👤 ek hi admin: naam/number DB (app_settings 'admin') se; Master badal sakta hai */
+  const adminName = () => (lang === 'hi' ? (adminInfo.name_hi || adminInfo.name_en) : (adminInfo.name_en || adminInfo.name_hi)) || '';
+  function renderAdmin() {
+    const nm = adminName(), ph = adminInfo.phone, wa = adminInfo.wa || ph;
+    $('adminT').textContent = t('adminT', { name: nm });
+    $('adminLoginT').textContent = t('adminLogin', { name: nm });
+    [['adminTel', '📞 '], ['adminLgTel', '📞 ']].forEach(([id, ic]) => { const a = $(id); a.href = 'tel:+91' + ph; a.textContent = ic + ph; a.setAttribute('aria-label', t('adminCall', { name: nm, phone: ph })); });
+    ['adminWa', 'adminLgWa'].forEach(id => { $(id).href = 'https://wa.me/91' + wa; });
+  }
+  window.__renderAdmin = renderAdmin; renderAdmin();
+  function openAdmEdit() {
+    if (role !== 'master') return;
+    $('admNameHi').value = adminInfo.name_hi || ''; $('admNameEn').value = adminInfo.name_en || '';
+    $('admPhone').value = adminInfo.phone || ''; $('admWa').value = adminInfo.wa && adminInfo.wa !== adminInfo.phone ? adminInfo.wa : '';
+    $('admMsg').textContent = ''; $('admDlg').showModal(); setTimeout(() => $('admNameHi').focus(), 60);
+  }
+  const num10 = v => { v = String(v || '').replace(/\D/g, ''); if (v.length === 12 && v.startsWith('91')) v = v.slice(2); return v; };
+  $('adminEdit').onclick = openAdmEdit;
+  $('admClose').onclick = $('admCancel').onclick = () => $('admDlg').close();
+  $('admForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const hi = $('admNameHi').value.trim(), en = $('admNameEn').value.trim(), ph = num10($('admPhone').value), waRaw = $('admWa').value.trim(), wa = waRaw ? num10(waRaw) : '';
+    const bad = k => { $('admMsg').textContent = t(k); };
+    if (!hi && !en) return bad('admErrName');
+    if (!/^[6-9]\d{9}$/.test(ph)) return bad('admErrPhone');
+    if (wa && !/^[6-9]\d{9}$/.test(wa)) return bad('admErrWa');
+    $('admSave').disabled = true;
+    const { data, error } = await sb.rpc('set_admin', { p_name_hi: hi, p_name_en: en, p_phone: ph, p_wa: wa || null });
+    $('admSave').disabled = false;
+    if (error) { $('admMsg').textContent = error.message; return; }
+    adminInfo = data; renderAdmin(); $('admDlg').close(); toast(t('admOk', { name: adminName() }));
+  });
   $('reqAppr').addEventListener('change', async () => {
     const want = $('reqAppr').checked;
     const { error } = await sb.rpc('set_require_approval', { p_on: want });
