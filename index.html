@@ -301,6 +301,25 @@
   .pdr a, .pdr .plk { color:#7a4b00; font-weight:700; cursor:pointer; text-decoration:underline; background:none; border:0; padding:0; font:inherit; }
   .pda { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
   @media print { #pd { display:none !important; } }
+  /* dekhne (view) vs badalne (edit) mode */
+  body:not(.edit) #addPanel, body:not(.edit) .legend, body:not(.edit) .modenote { display:none; }
+  body:not(.edit) .acts .ib:not(.lnb), body:not(.edit) .kid > .ib:not(.lnb), body:not(.edit) .dh { display:none; }
+  body.authed header > p[data-i18n="sub"] { display:none; }
+  body.authed .authbtn.editbtn { background:#fff; color:var(--ink); border-color:#bdb4a2; }
+  body.authed.edit .authbtn.editbtn { background:#e0a100; color:#fff; border-color:#e0a100; }
+  .editbtn[hidden] { display:none; }
+  /* toolbar: search + 🎂 + 🖨️ + "aur vikalp" panel */
+  #tools .btn { min-height:44px; padding:0 12px; white-space:nowrap; }
+  #tools .ico { font-size:1.05rem; }
+  #toolsBtn.on { background:var(--hit); border-color:#e0a100; font-weight:700; }
+  #toolPanel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:0 0 10px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 4px #0001; }
+  #toolPanel[hidden] { display:none; }
+  #toolPanel #tools2 { margin:0; }
+  #toolPanel .tprow { display:flex; gap:8px; flex-wrap:wrap; }
+  #toolPanel .gentools, #toolPanel .lin-legend { margin:0; }
+  body.tree-min #toolPanel { display:none; }
+  @media print { #toolPanel { display:none !important; } }
+  @media (max-width:600px) { #tools .lbl { display:none; } #count { flex-basis:100%; } }
   #occ { width:min(94vw,520px); }
   #occ .aphd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
   #occ select { margin:0 14px 8px; width:calc(100% - 28px); }
@@ -321,6 +340,7 @@
       <button type="button" class="authbtn" id="famBtn" data-i18n="famBtn"></button>
       <button type="button" class="authbtn mst" id="mstBtn" data-i18n="mstBtn"></button>
       <button type="button" class="authbtn" id="authBtn" hidden></button>
+      <button type="button" class="authbtn editbtn" id="editBtn" hidden aria-pressed="false"></button>
       <button type="button" class="authbtn bellbtn" id="bell" hidden>🔔<span id="bellN" class="bn" hidden>0</span></button>
     </div>
   </div>
@@ -435,19 +455,25 @@
 
   <div id="tools">
     <input id="search" type="search" data-i18n-ph="phSearch" data-i18n-aria="phSearch">
-    <button class="btn ghost" id="expAll" type="button" data-i18n="expAll"></button>
-    <button class="btn ghost" id="colAll" type="button" data-i18n="colAll"></button>
-    <button class="btn" id="prtBtn" type="button" data-i18n="prtBtn"></button>
+    <button class="btn ghost" id="occBtn" type="button" data-i18n-aria="occBtn" data-i18n-title="occBtn"><span class="ico" aria-hidden="true">🎂</span> <span class="lbl" data-i18n="occLbl"></span></button>
+    <button class="btn ghost" id="prtBtn" type="button" data-i18n-aria="prtBtn" data-i18n-title="prtBtn"><span class="ico" aria-hidden="true">🖨️</span> <span class="lbl" data-i18n="prtLbl"></span></button>
+    <button class="btn ghost" id="toolsBtn" type="button" aria-expanded="false" aria-controls="toolPanel"></button>
     <span id="count" aria-live="polite"></span>
   </div>
 
-  <div id="tools2">
-    <span class="fl" data-i18n="fltTitle"></span>
-    <select id="fGender" data-i18n-aria="fltGender"></select>
-    <select id="fStatus" data-i18n-aria="fltStatus"></select>
-    <select id="fGen" data-i18n-aria="fltGen"></select>
-    <button class="btn ghost" id="fClear" type="button" data-i18n="fltClear" hidden></button>
-    <button class="btn ghost" id="occBtn" type="button" data-i18n="occBtn"></button>
+  <div id="toolPanel" hidden>
+    <div id="tools2">
+      <span class="fl" data-i18n="fltTitle"></span>
+      <select id="fGender" data-i18n-aria="fltGender"></select>
+      <select id="fStatus" data-i18n-aria="fltStatus"></select>
+      <select id="fGen" data-i18n-aria="fltGen"></select>
+      <button class="btn ghost" id="fClear" type="button" data-i18n="fltClear" hidden></button>
+    </div>
+    <div class="tprow">
+      <button class="btn ghost" id="expAll" type="button" data-i18n="expAll"></button>
+      <button class="btn ghost" id="colAll" type="button" data-i18n="colAll"></button>
+    </div>
+    <div id="dynTools"></div>
   </div>
 
   <div id="treeWrap"><div id="state"></div></div>
@@ -522,7 +548,7 @@
       occB:'🎂 {name} turns {n}', occB0:'🎂 {name}\'s birthday', occD:'🕊️ Barsi of {name} ({n} years)', occD0:'🕊️ Barsi of {name}',
       occToday:'Today', occTom:'Tomorrow', occIn:'in {n} days',
       fltTitle:'Filter:', fltGender:'Filter by gender', fltStatus:'Filter by status', fltGen:'Filter by generation', fltClear:'✕ Clear filters',
-      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people',
+      fAllG:'Gender: all', fAllS:'Status: all', fAllGen:'Generation: all', fAlive:'Living', fDead:'Deceased', fGenN:'Generation {n}', cntFilt:'{m} shown / {n}', cntFilt2:'{what}: {m} out of {n} people', occLbl:'Birthdays', prtLbl:'Print / PDF', toolsBtn:'☰ More options', editOn:'✎ Edit mode', editDone:'✓ Done editing', editTip:'Turn on to add, edit or remove names',
       linTip:'Show direct lineage of {name}', linBarTxt:'Direct lineage', linClear:'✕ Clear', linDesc:'(and all descendants)',
       dupSame:'⚠️ Same name already exists under this parent: {name}. Please check before adding.', dupSim:'ℹ️ Similar name already in the tree: {names}', dupAsk:'The name "{name}" already exists under this parent. Add it anyway?',
       prtBtn:'🖨️ Print / PDF', prtHeadT:'🌳 Lalpur Pariwar – Family tree', prtView:'View: {v}', prtFilt:'Search applied',
@@ -586,7 +612,7 @@
       occB:'🎂 {name} — {n} वर्ष के होंगे', occB0:'🎂 {name} का जन्मदिन', occD:'🕊️ {name} की बरसी ({n} वर्ष)', occD0:'🕊️ {name} की बरसी',
       occToday:'आज', occTom:'कल', occIn:'{n} दिन में',
       fltTitle:'फ़िल्टर:', fltGender:'लिंग से फ़िल्टर', fltStatus:'स्थिति से फ़िल्टर', fltGen:'पीढ़ी से फ़िल्टर', fltClear:'✕ फ़िल्टर हटाएँ',
-      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग',
+      fAllG:'लिंग: सभी', fAllS:'स्थिति: सभी', fAllGen:'पीढ़ी: सभी', fAlive:'जीवित', fDead:'स्वर्गवासी', fGenN:'पीढ़ी {n}', cntFilt:'{m} दिख रहे / {n}', cntFilt2:'{what}: {n} में से {m} लोग', occLbl:'जन्मदिन', prtLbl:'प्रिंट / PDF', toolsBtn:'☰ और विकल्प', editOn:'✎ बदलाव मोड', editDone:'✓ बदलाव पूरा', editTip:'नाम जोड़ने, बदलने या हटाने के लिए चालू करें',
       linTip:'{name} की सीधी वंश-रेखा दिखाएँ', linBarTxt:'सीधी वंश-रेखा', linClear:'✕ हटाएँ', linDesc:'(और सभी वंशज)',
       dupSame:'⚠️ इसी माता-पिता के नीचे यह नाम पहले से है: {name}। जोड़ने से पहले देख लें।', dupSim:'ℹ️ वृक्ष में मिलता-जुलता नाम पहले से है: {names}', dupAsk:'"{name}" नाम इसी माता-पिता के नीचे पहले से है। फिर भी जोड़ें?',
       prtBtn:'🖨️ प्रिंट / PDF', prtHeadT:'🌳 लालपुर परिवार – वंश-वृक्ष', prtView:'दृश्य: {v}', prtFilt:'खोज लगी है',
@@ -717,6 +743,8 @@
     document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
     document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+    document.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = t(e.dataset.i18nTitle); });
+    if (window.__applyEdit) window.__applyEdit();
     $('preview').alt = t('photoAlt');
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     setEditUI(editingId != null);
@@ -739,6 +767,17 @@
   let chartFit = false; try { chartFit = localStorage.getItem('chartFit') === '1'; } catch (e) {}
   let editingId = null;
   let drag = null;
+  // ✎ edit mode: login ke baad bhi default "dekhne" wala saaf page; button se ✎ ＋ ✕ aur form khulte hain
+  let editMode = false; try { editMode = localStorage.getItem('editMode') === '1'; } catch (e) {}
+  const applyEdit = () => {
+    const on = authed && editMode, b = $('editBtn');
+    document.body.classList.toggle('edit', on);
+    b.hidden = !authed; b.textContent = t(on ? 'editDone' : 'editOn'); b.title = t('editTip'); b.setAttribute('aria-pressed', String(on));
+    if (!on) document.body.classList.remove('tree-min');
+  };
+  window.__applyEdit = () => applyEdit();
+  const setEdit = on => { editMode = on; try { localStorage.setItem('editMode', on ? '1' : '0'); } catch (e) {} applyEdit(); };
+  $('editBtn').onclick = () => { setEdit(!editMode); if (!editMode && editingId != null) cancelEdit(); };
 
   /* ================= login (sirf Lala badal sakta hai; asli rok Supabase RLS me hai) ================= */
   let recovering = /type=recovery/.test(location.hash);   // email ke reset link se aaye hain
@@ -752,6 +791,7 @@
     $('authBtn').textContent = t('btnLogout') + (authed ? ' · ' + t(role === 'master' ? 'roleMaster' : 'roleFamily') : '');
     $('bell').hidden = role !== 'master'; setFormNote();
     if (role === 'master') loadPending(); else { pending_list = []; updateBell(); }
+    applyEdit();
     if (lastAuthed !== null && lastAuthed !== authed) load();   // login/logout par data dobara (private columns ke saath ya bina)
     lastAuthed = authed;
   };
@@ -1043,6 +1083,9 @@
     }
     const wrap = $('treeWrap');
     wrap.innerHTML = '';
+    const dyn = $('dynTools'); dyn.textContent = '';
+    { const n = [fG, fS, fD].filter(Boolean).length + (hiBranch != null ? 1 : 0), tb = $('toolsBtn');
+      tb.textContent = t('toolsBtn') + (n ? ' (' + n + ')' : ''); tb.classList.toggle('on', !!n); }
     if (linSet) {
       const lb = document.createElement('div'); lb.id = 'linBar';
       const tt = document.createElement('b'); tt.textContent = '🧬 ' + t('linBarTxt') + ':';
@@ -1197,7 +1240,7 @@
       const dn2 = document.createElement('button'); dn2.type = 'button'; dn2.textContent = t('genDown'); dn2.disabled = shown >= N; dn2.onclick = () => setLimit(shown + 1);
       const full = document.createElement('button'); full.type = 'button'; full.className = 'gfull'; full.textContent = t('genFull'); full.onclick = () => setLimit(N);
       const now = document.createElement('span'); now.className = 'gnow'; now.textContent = t('genNow', { k: shown, N });
-      gt.append(sel, up, dn2, full, now); wrap.appendChild(gt);
+      gt.append(sel, up, dn2, full, now); dyn.appendChild(gt);
     }
     if (brHeads.length > 1) {
       const lg = document.createElement('div'); lg.className = 'lin-legend';
@@ -1210,7 +1253,7 @@
         chip.onclick = () => { hiBranch = (hiBranch === i) ? null : i; render(); };
         lg.appendChild(chip);
       });
-      wrap.appendChild(lg);
+      dyn.appendChild(lg);
     }
     const applyHi = () => wrap.querySelectorAll('[data-b]').forEach(el => {
       const pid = Number(el.dataset.pid);
@@ -1546,6 +1589,7 @@
   }
   function openEdit(p) {
     if (!authed) { needLogin(() => openEdit(p)); return; }
+    if (!editMode) setEdit(true);
     editingId = p.id; setEditUI(true); msg('');
     render();
     $('nameHi').value = nameHiOf(p); $('nameEn').value = nameEnOf(p);
@@ -1565,6 +1609,7 @@
   }
   function openAdd(parentId) {
     if (!authed) { needLogin(() => openAdd(parentId)); return; }
+    if (!editMode) setEdit(true);
     if (editingId != null) cancelEdit();
     $('addPanel').open = true;
     $('parent').value = parentId == null ? '' : String(parentId);
@@ -1776,6 +1821,7 @@
     s.value = 'next'; renderOcc(); $('occ').showModal();
   }
   $('occBtn').onclick = () => needLogin(openOcc);
+  $('toolsBtn').onclick = () => { const p = $('toolPanel'), o = p.hidden; p.hidden = !o; $('toolsBtn').setAttribute('aria-expanded', String(o)); };
   $('occSel').onchange = renderOcc;
   $('occClose').onclick = () => $('occ').close();
   $('pdClose').onclick = () => $('pd').close();
